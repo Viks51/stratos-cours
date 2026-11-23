@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Le modèle de Thomas — s’entraîner</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: #f8fafd; --encre: #1a2430; --gris: #5b6472; --filet: #c5d0de; --carte: #ffffff;
+    --pale: #eef3fa; --bleu: #2058a8; --nuit: #143a66; --sur-bleu: #ffffff;
+    --vert: #24704a; --vert-pale: #e6f4ec; --rouge: #b03a2e; --rouge-pale: #fbeceb;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0f1722; --encre: #e4eaf2; --gris: #9ba7b7; --filet: #2d3b4f; --carte: #162131;
+      --pale: #1c2a3e; --bleu: #7eaef0; --nuit: #b4d0f5; --sur-bleu: #0f1722;
+      --vert: #74d39e; --vert-pale: #15302a; --rouge: #f29186; --rouge-pale: #3a1f22;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.55 var(--sans); }
+  main { max-width: 50rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.2; color: var(--nuit); letter-spacing: -.01em; }
+  code { font-family: var(--mono); font-size: .9em; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; border-bottom: 2px solid var(--bleu); padding-bottom: .6rem; }
+  .entete .reperes { color: var(--gris); font-size: .9rem; white-space: nowrap; }
+  .intro { margin-top: .9rem; color: var(--gris); }
+  .sans-js { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); background: var(--carte); }
+  .sans-js a { color: var(--bleu); font-weight: 600; }
+
+  section.mission { margin-top: 2.2rem; }
+  .mission h2 { font-size: 1.2rem; color: var(--nuit); display: flex; gap: .6rem; align-items: baseline; }
+  .mission h2 .num { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--bleu); color: var(--sur-bleu); font-size: .95rem; }
+  .question { margin-top: .5rem; font-weight: 600; }
+  .consigne { margin-top: .35rem; color: var(--gris); font-size: .93rem; }
+
+  ol.lignes { list-style: none; margin: .9rem 0 0; padding: 0; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  ol.lignes > li { padding: .65rem .8rem; border-left: 4px solid transparent; }
+  ol.lignes > li + li { border-top: 1px solid var(--filet); }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+  .mention { flex: 1 1 15rem; min-width: 0; font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; }
+  .mention small { font-family: var(--sans); color: var(--gris); font-size: .8rem; }
+  .verdicts { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .choix { border: 1px solid var(--filet); background: var(--fond); border-radius: 999px; padding: .28rem .7rem; font-size: .85rem; line-height: 1.3; }
+  .choix:hover { border-color: var(--bleu); }
+  .choix[aria-pressed="true"] { background: var(--bleu); border-color: var(--bleu); color: var(--sur-bleu); font-weight: 600; }
+  label.type { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--gris); }
+  select { border: 1px solid var(--filet); background: var(--fond); border-radius: 4px; padding: .25rem .4rem; font-size: .88rem; max-width: 100%; }
+  .justification { margin-top: .45rem; font-size: .9rem; }
+  li[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  li[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+  li[data-etat="vide"] { border-left-color: var(--gris); }
+  li[data-etat="juste"] .justification { color: var(--vert); }
+  li[data-etat="faux"] .justification { color: var(--rouge); }
+  li[data-etat="vide"] .justification { color: var(--gris); font-style: italic; }
+  .justification .corps { color: var(--encre); }
+
+  .barre { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .action { border: 0; background: var(--bleu); color: var(--sur-bleu); border-radius: 6px; padding: .5rem 1.1rem; font-weight: 600; }
+  .action:hover { filter: brightness(1.08); }
+  .action.discret { background: transparent; color: var(--bleu); border: 1px solid var(--bleu); }
+  .score { font-weight: 700; font-size: 1.05rem; color: var(--nuit); font-variant-numeric: tabular-nums; }
+
+  .boutons { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .boutons .choix { font-size: .92rem; padding: .4rem .9rem; font-family: var(--mono); }
+  .retour { margin-top: .8rem; padding: .7rem .9rem; border-radius: 6px; border-left: 4px solid var(--filet); background: var(--carte); }
+  .retour[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  .retour[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+
+  textarea { display: block; width: 100%; min-height: 7rem; margin-top: .4rem; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); padding: .6rem .7rem; resize: vertical; }
+  .zone label { font-size: .9rem; color: var(--gris); }
+  .reponse { margin-top: .9rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); border-radius: 6px; background: var(--carte); }
+  .reponse p + p { margin-top: .5rem; }
+  .reponse fieldset { margin: .9rem 0 0; padding: .6rem .8rem; border: 1px dashed var(--filet); border-radius: 6px; }
+  .reponse legend { font-weight: 600; padding: 0 .3rem; }
+  .reponse fieldset label { display: flex; gap: .55rem; align-items: flex-start; margin-top: .35rem; }
+  .reponse input[type=checkbox] { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--bleu); flex: none; }
+
+  .fin { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--filet); display: flex; justify-content: center; }
+
+  @media (max-width: 34rem) {
+    main { padding-top: 1rem; }
+    ol.lignes > li { padding: .6rem .65rem; }
+    .mention { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  .cadre-modele { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--filet); background: var(--carte); border-radius: 6px; }
+  pre.modele { margin: 0; padding: .9rem 1rem; font: 400 .84rem/1.7 var(--mono); width: max-content; }
+  pre.modele b { color: var(--nuit); }
+  .sous-titre { margin-top: 1.4rem; font-size: 1.02rem; color: var(--nuit); }
+  .reponse table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .5rem; }
+  .reponse th, .reponse td { text-align: left; vertical-align: top; padding: .35rem .5rem .35rem 0; border-bottom: 1px solid var(--filet); }
+  figure.corrige { margin: 1rem 0 0; border: 1px solid var(--filet); border-left: 4px solid var(--vert); border-radius: 6px; background: var(--carte); padding: .7rem .9rem; }
+  figure.corrige figcaption { font-weight: 600; color: var(--nuit); }
+  figure.corrige .cadre-modele { border: 0; margin-top: .4rem; }
+  figure.corrige pre.modele { padding: .3rem 0; }
+  figure.corrige p { margin-top: .4rem; font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="entete">
+    <h1>Le modèle de Thomas — s’entraîner</h1>
+    <span class="reperes">UE8 SIG · 2.1 · cas 3</span>
+  </header>
+  <p class="intro">Refaites le cas pratique, puis vérifiez : la page compare vos réponses à la correction et vous dit pourquoi. Rien n’est enregistré — rechargez la page ou cliquez sur « Tout recommencer ».</p>
+  <noscript>
+    <p class="sans-js">Cette page a besoin de JavaScript pour corriger vos réponses. Sans lui, lisez l’énoncé ci-dessous et comparez avec la correction : <a href="/static/corrections/correction-2-1-cas-3-le-modele-de-thomas.pdf">Télécharger la correction (PDF)</a></p>
+  </noscript>
+
+  <p class="consigne" style="margin-top:1.2rem">Thomas Lemoine a pris de l’avance : il propose le modèle suivant pour la future base. Dans <code>CHANTIER</code>, l’attribut <code>Poseurs</code> contient les noms des poseurs intervenus, séparés par des virgules (« Mercier, Aubry »). La clé primaire de <code>LIGNE_POSE</code> est le couple (<code>NumChantier</code>, <code>RefProduit</code>).</p>
+  <div class="cadre-modele" tabindex="0" aria-label="Le modèle de Thomas">
+<pre class="modele"><b>CLIENT</b>     (<u>NumClient</u>, NomClient, Categorie, VilleClient)
+<b>CHANTIER</b>   (<u>NumChantier</u>, DateDebut, VilleChantier, #NumClient, NomClient,
+            Poseurs, MontantHT, MontantTTC)
+<b>LIGNE_POSE</b> (<u>NumChantier</u>, <u>RefProduit</u>, Designation, Matiere, Quantite)</pre>
+  </div>
+
+  <!-- Mission 1 -->
+  <section class="mission" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span> Les manquements aux formes normales</h2>
+    <p class="question">Relevez les manquements aux trois formes normales. Pour chacun, nommez la forme normale en cause, expliquez la dépendance fautive et décrivez l’anomalie concrète qu’elle provoque.</p>
+    <p class="consigne">Pour chaque attribut du modèle, décidez : il est <strong>correct</strong>, ou il enfreint une forme normale — <strong>laquelle</strong> ? Une donnée calculée stockée se range avec la 3FN, comme dans le cours.</p>
+    <ol class="lignes" data-mission="1">
+      <li data-attr="cl-num"><div class="ligne"><span class="mention">NumClient <small>(CLIENT)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="cl-nom"><div class="ligne"><span class="mention">NomClient <small>(CLIENT)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="cl-cat"><div class="ligne"><span class="mention">Categorie <small>(CLIENT)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="cl-ville"><div class="ligne"><span class="mention">VilleClient <small>(CLIENT)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-num"><div class="ligne"><span class="mention">NumChantier <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-date"><div class="ligne"><span class="mention">DateDebut <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-ville"><div class="ligne"><span class="mention">VilleChantier <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-numcli"><div class="ligne"><span class="mention">#NumClient <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-nomcli"><div class="ligne"><span class="mention">NomClient <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-poseurs"><div class="ligne"><span class="mention">Poseurs <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-ht"><div class="ligne"><span class="mention">MontantHT <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="ch-ttc"><div class="ligne"><span class="mention">MontantTTC <small>(CHANTIER)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="lp-num"><div class="ligne"><span class="mention">NumChantier <small>(LIGNE_POSE)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="lp-ref"><div class="ligne"><span class="mention">RefProduit <small>(LIGNE_POSE)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="lp-desig"><div class="ligne"><span class="mention">Designation <small>(LIGNE_POSE)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="lp-mat"><div class="ligne"><span class="mention">Matiere <small>(LIGNE_POSE)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-attr="lp-qte"><div class="ligne"><span class="mention">Quantite <small>(LIGNE_POSE)</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="ok" aria-pressed="false">Correct</button><button type="button" class="choix" data-verdict="1fn" aria-pressed="false">1FN</button><button type="button" class="choix" data-verdict="2fn" aria-pressed="false">2FN</button><button type="button" class="choix" data-verdict="3fn" aria-pressed="false">3FN</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="1">Vérifier</button><span class="score" data-score="1" aria-live="polite"></span></div>
+
+    <h3 class="sous-titre">L’anomalie concrète</h3>
+    <div class="zone">
+      <label for="r1">Pour chaque faute, l’anomalie qu’elle provoque chez Vasseur (votre réponse n’est pas corrigée automatiquement : comparez-la à la réponse)</label>
+      <textarea id="r1"></textarea>
+    </div>
+    <div class="barre"><button type="button" class="action discret" data-voir="1" aria-expanded="false" aria-controls="rep1">Voir la réponse</button></div>
+    <div class="reponse" id="rep1" data-reponse="1" hidden>
+      <table>
+        <tr><th>Forme</th><th>Anomalie concrète</th></tr>
+        <tr><td><strong>1FN</strong></td><td>Impossible de compter les chantiers de Léa Aubry, ou de rattacher des heures à un poseur. Toute recherche devient du texte à découper à la main, et « Mercier » s’écrira un jour « MERCIER ».</td></tr>
+        <tr><td><strong>2FN</strong></td><td>La désignation de la F-210 est recopiée sur chaque chantier où elle est posée. Corrigée sur une ligne, elle reste fausse sur les autres.</td></tr>
+        <tr><td><strong>3FN</strong></td><td>Le nom du client figure déjà dans <code>CLIENT</code>. Si Rivière &amp; Fils change de raison sociale, il faut corriger chacun de ses chantiers.</td></tr>
+        <tr><td><strong>3FN</strong></td><td><strong>Donnée calculée</strong> stockée : rien ne garantit qu’elle reste cohérente. Un TTC modifié à la main devient indétectable.</td></tr>
+      </table>
+      <p style="margin-top:.6rem">Les poseurs sont désignés par leur <strong>nom</strong>, comme dans le tableur du cas 1 : même faute, même conséquence.</p>
+      <fieldset data-autoeval>
+        <legend>Ma réponse disait que…</legend>
+        <label><input type="checkbox"> avec <code>Poseurs</code>, on ne peut ni compter ni rechercher les chantiers d’un poseur ;</label>
+        <label><input type="checkbox"> la désignation d’un produit est recopiée sur chaque chantier, et peut se contredire ;</label>
+        <label><input type="checkbox"> un changement de nom du client est à reporter sur chacun de ses chantiers ;</label>
+        <label><input type="checkbox"> un TTC stocké peut cesser de correspondre au HT.</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- Mission 2 -->
+  <section class="mission" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span> Le modèle corrigé</h2>
+    <p class="question">Proposez un modèle relationnel corrigé, en respectant la notation vue en cours (clé primaire soulignée et en tête, clé étrangère précédée d’un <code>#</code>).</p>
+    <p class="consigne">Le modèle corrigé compte six tables : <code>CLIENT</code>, <code>CHANTIER</code>, <code>PRODUIT</code>, <code>POSER</code> (l’ancienne <code>LIGNE_POSE</code>), <code>SALARIE</code> et <code>INTERVENIR</code>. D’abord, où va chaque attribut — certains disparaissent, d’autres arrivent avec les poseurs ; ensuite, la clé primaire de chaque table. Le modèle s’affiche après la vérification.</p>
+    <ol class="lignes" data-mission="2a">
+      <li data-ligne="p-nomcli-client"><div class="ligne"><span class="mention">NomClient <small>(de CLIENT)</small></span><label>va dans <select data-place="p-nomcli-client"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-cat"><div class="ligne"><span class="mention">Categorie</span><label>va dans <select data-place="p-cat"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-villecli"><div class="ligne"><span class="mention">VilleClient</span><label>va dans <select data-place="p-villecli"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-date"><div class="ligne"><span class="mention">DateDebut</span><label>va dans <select data-place="p-date"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-villech"><div class="ligne"><span class="mention">VilleChantier</span><label>va dans <select data-place="p-villech"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-numcli"><div class="ligne"><span class="mention">#NumClient</span><label>va dans <select data-place="p-numcli"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-nomcli-ch"><div class="ligne"><span class="mention">NomClient <small>(de CHANTIER)</small></span><label>va dans <select data-place="p-nomcli-ch"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-poseurs"><div class="ligne"><span class="mention">Poseurs</span><label>va dans <select data-place="p-poseurs"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-ht"><div class="ligne"><span class="mention">MontantHT</span><label>va dans <select data-place="p-ht"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-ttc"><div class="ligne"><span class="mention">MontantTTC</span><label>va dans <select data-place="p-ttc"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-desig"><div class="ligne"><span class="mention">Designation</span><label>va dans <select data-place="p-desig"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-mat"><div class="ligne"><span class="mention">Matiere</span><label>va dans <select data-place="p-mat"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-qte"><div class="ligne"><span class="mention">Quantite</span><label>va dans <select data-place="p-qte"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-nomsal"><div class="ligne"><span class="mention">NomSalarie <small>(nouveau)</small></span><label>va dans <select data-place="p-nomsal"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-prenom"><div class="ligne"><span class="mention">PrenomSalarie <small>(nouveau)</small></span><label>va dans <select data-place="p-prenom"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="p-fonction"><div class="ligne"><span class="mention">Fonction <small>(nouveau)</small></span><label>va dans <select data-place="p-fonction"><option value="">—</option><option value="CLIENT">CLIENT</option><option value="CHANTIER">CHANTIER</option><option value="PRODUIT">PRODUIT</option><option value="POSER">POSER</option><option value="SALARIE">SALARIE</option><option value="INTERVENIR">INTERVENIR</option><option value="retire">retiré du modèle</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <ol class="lignes" data-mission="2b">
+      <li data-ligne="k-client"><div class="ligne"><span class="mention">CLIENT</span><label>clé primaire : <select data-cle="k-client"><option value="">—</option><option value="NumClient">NumClient</option><option value="NumChantier">NumChantier</option><option value="RefProduit">RefProduit</option><option value="NumSalarie">NumSalarie</option><option value="couple-prod">(#NumChantier, #RefProduit)</option><option value="couple-sal">(#NumChantier, #NumSalarie)</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="k-chantier"><div class="ligne"><span class="mention">CHANTIER</span><label>clé primaire : <select data-cle="k-chantier"><option value="">—</option><option value="NumClient">NumClient</option><option value="NumChantier">NumChantier</option><option value="RefProduit">RefProduit</option><option value="NumSalarie">NumSalarie</option><option value="couple-prod">(#NumChantier, #RefProduit)</option><option value="couple-sal">(#NumChantier, #NumSalarie)</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="k-produit"><div class="ligne"><span class="mention">PRODUIT</span><label>clé primaire : <select data-cle="k-produit"><option value="">—</option><option value="NumClient">NumClient</option><option value="NumChantier">NumChantier</option><option value="RefProduit">RefProduit</option><option value="NumSalarie">NumSalarie</option><option value="couple-prod">(#NumChantier, #RefProduit)</option><option value="couple-sal">(#NumChantier, #NumSalarie)</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="k-poser"><div class="ligne"><span class="mention">POSER</span><label>clé primaire : <select data-cle="k-poser"><option value="">—</option><option value="NumClient">NumClient</option><option value="NumChantier">NumChantier</option><option value="RefProduit">RefProduit</option><option value="NumSalarie">NumSalarie</option><option value="couple-prod">(#NumChantier, #RefProduit)</option><option value="couple-sal">(#NumChantier, #NumSalarie)</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="k-salarie"><div class="ligne"><span class="mention">SALARIE</span><label>clé primaire : <select data-cle="k-salarie"><option value="">—</option><option value="NumClient">NumClient</option><option value="NumChantier">NumChantier</option><option value="RefProduit">RefProduit</option><option value="NumSalarie">NumSalarie</option><option value="couple-prod">(#NumChantier, #RefProduit)</option><option value="couple-sal">(#NumChantier, #NumSalarie)</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-ligne="k-intervenir"><div class="ligne"><span class="mention">INTERVENIR</span><label>clé primaire : <select data-cle="k-intervenir"><option value="">—</option><option value="NumClient">NumClient</option><option value="NumChantier">NumChantier</option><option value="RefProduit">RefProduit</option><option value="NumSalarie">NumSalarie</option><option value="couple-prod">(#NumChantier, #RefProduit)</option><option value="couple-sal">(#NumChantier, #NumSalarie)</option></select></label></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="2">Vérifier</button><span class="score" data-score="2" aria-live="polite"></span></div>
+    <figure class="corrige" data-figure-corrige hidden>
+      <figcaption>Le modèle corrigé</figcaption>
+      <div class="cadre-modele"><pre class="modele"><b>CLIENT</b>     (<u>NumClient</u>, NomClient, Categorie, VilleClient)
+<b>CHANTIER</b>   (<u>NumChantier</u>, DateDebut, VilleChantier, MontantHT, #NumClient)
+<b>PRODUIT</b>    (<u>RefProduit</u>, Designation, Matiere)
+<b>POSER</b>      (<u>#NumChantier</u>, <u>#RefProduit</u>, Quantite)
+<b>SALARIE</b>    (<u>NumSalarie</u>, NomSalarie, PrenomSalarie, Fonction)
+<b>INTERVENIR</b> (<u>#NumChantier</u>, <u>#NumSalarie</u>)</pre></div>
+      <p>Clés primaires composées : <code>POSER</code> (<code>#NumChantier</code>, <code>#RefProduit</code>) ; <code>INTERVENIR</code> (<code>#NumChantier</code>, <code>#NumSalarie</code>). Une date dans la clé d’<code>INTERVENIR</code> serait même mieux : le chapitre 2.2 y conduit.</p>
+    </figure>
+  </section>
+
+  <!-- Mission 3 -->
+  <section class="mission" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span> La table des produits posés</h2>
+    <p class="question">Dans votre modèle, quelle est la clé primaire de la table qui enregistre les produits posés ? Pourquoi la quantité s’y trouve-t-elle, et nulle part ailleurs ?</p>
+    <p class="consigne">La clé primaire de <code>POSER</code> :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m3a" data-o="numchantier" aria-pressed="false">#NumChantier</button><button type="button" class="choix" data-q="m3a" data-o="refproduit" aria-pressed="false">#RefProduit</button><button type="button" class="choix" data-q="m3a" data-o="couple" aria-pressed="false">(#NumChantier, #RefProduit)</button></div>
+    <p class="retour" data-retour="m3a" aria-live="polite" hidden></p>
+    <p class="consigne" style="margin-top:1.2rem">Les quatre fenêtres F-210 posées sur un chantier : où ranger ce « 4 » ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m3b" data-o="chantier" aria-pressed="false">Dans CHANTIER</button><button type="button" class="choix" data-q="m3b" data-o="produit" aria-pressed="false">Dans PRODUIT</button><button type="button" class="choix" data-q="m3b" data-o="poser" aria-pressed="false">Dans POSER</button></div>
+    <p class="retour" data-retour="m3b" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- Mission 4 -->
+  <section class="mission" aria-labelledby="t4">
+    <h2 id="t4"><span class="num">4</span> Ajouter la facturation</h2>
+    <p class="question">Camille Vasseur veut suivre la facturation : un chantier donne lieu à une ou plusieurs factures (un acompte à la commande, le solde à la fin du chantier), chacune avec un numéro, une date, un type et un montant. Adaptez votre modèle.</p>
+    <p class="consigne">Une table <code>FACTURE</code> (<code>NumFacture</code>, <code>DateFacture</code>, <code>TypeFacture</code>, <code>MontantFactureHT</code>). Comment la relier au chantier ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4a" data-o="fk-facture" aria-pressed="false">#NumChantier dans FACTURE</button><button type="button" class="choix" data-q="m4a" data-o="fk-chantier" aria-pressed="false">#NumFacture dans CHANTIER</button><button type="button" class="choix" data-q="m4a" data-o="liaison" aria-pressed="false">Une table de liaison entre CHANTIER et FACTURE</button></div>
+    <p class="retour" data-retour="m4a" aria-live="polite" hidden></p>
+    <p class="consigne" style="margin-top:1.2rem">Le client facturé :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4b" data-o="dans-facture" aria-pressed="false">Un #NumClient dans FACTURE</button><button type="button" class="choix" data-q="m4b" data-o="par-chantier" aria-pressed="false">Retrouvé par le chantier</button></div>
+    <p class="retour" data-retour="m4b" aria-live="polite" hidden></p>
+    <p class="consigne" style="margin-top:1.2rem">Le montant de la facture :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4c" data-o="stocke" aria-pressed="false">Stocké dans FACTURE</button><button type="button" class="choix" data-q="m4c" data-o="recalcule" aria-pressed="false">Recalculé à partir du chantier</button></div>
+    <p class="retour" data-retour="m4c" aria-live="polite" hidden></p>
+    <p class="consigne" style="margin-top:1.2rem">Le type (« acompte », « solde ») :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4d" data-o="attribut" aria-pressed="false">Un attribut TypeFacture</button><button type="button" class="choix" data-q="m4d" data-o="table" aria-pressed="false">Une table de référence des types</button></div>
+    <p class="retour" data-retour="m4d" aria-live="polite" hidden></p>
+  </section>
+
+  <div class="fin"><button type="button" class="action discret" data-recommencer>Tout recommencer</button></div>
+</main>
+
+<script type="application/json" id="corrige">
+{
+ "verdicts": {
+  "ok": "Correct",
+  "1fn": "1FN",
+  "2fn": "2FN",
+  "3fn": "3FN"
+ },
+ "tables": {
+  "CLIENT": "CLIENT",
+  "CHANTIER": "CHANTIER",
+  "PRODUIT": "PRODUIT",
+  "POSER": "POSER",
+  "SALARIE": "SALARIE",
+  "INTERVENIR": "INTERVENIR",
+  "retire": "retiré du modèle"
+ },
+ "cles": {
+  "NumClient": "NumClient",
+  "NumChantier": "NumChantier",
+  "RefProduit": "RefProduit",
+  "NumSalarie": "NumSalarie",
+  "couple-prod": "(#NumChantier, #RefProduit)",
+  "couple-sal": "(#NumChantier, #NumSalarie)"
+ },
+ "m1": [
+  {
+   "id": "cl-num",
+   "verdict": "ok",
+   "justification": "La clé de CLIENT : elle identifie le client."
+  },
+  {
+   "id": "cl-nom",
+   "verdict": "ok",
+   "justification": "Dans CLIENT, le nom dépend du numéro du client : il est à sa place. C’est dans CHANTIER qu’il pose problème."
+  },
+  {
+   "id": "cl-cat",
+   "verdict": "ok",
+   "justification": "Elle décrit le client et dépend de son numéro."
+  },
+  {
+   "id": "cl-ville",
+   "verdict": "ok",
+   "justification": "Elle décrit le client et dépend de son numéro."
+  },
+  {
+   "id": "ch-num",
+   "verdict": "ok",
+   "justification": "La clé de CHANTIER."
+  },
+  {
+   "id": "ch-date",
+   "verdict": "ok",
+   "justification": "Elle dépend du chantier, et de lui seul."
+  },
+  {
+   "id": "ch-ville",
+   "verdict": "ok",
+   "justification": "Elle dépend du chantier ; elle peut différer de la ville du client."
+  },
+  {
+   "id": "ch-numcli",
+   "verdict": "ok",
+   "justification": "La clé étrangère qui relie le chantier à son client : indispensable."
+  },
+  {
+   "id": "ch-nomcli",
+   "verdict": "3fn",
+   "justification": "NomClient dépend de #NumClient, attribut non-clé — une dépendance transitive. Le nom figure déjà dans CLIENT."
+  },
+  {
+   "id": "ch-poseurs",
+   "verdict": "1fn",
+   "justification": "Plusieurs valeurs (« Mercier, Aubry ») dans une seule case."
+  },
+  {
+   "id": "ch-ht",
+   "verdict": "ok",
+   "justification": "Un fait du chantier : il ne se déduit d’aucun autre attribut."
+  },
+  {
+   "id": "ch-ttc",
+   "verdict": "3fn",
+   "justification": "Il se déduit de MontantHT, attribut non-clé, et du taux de TVA. Une donnée calculée ne se stocke pas."
+  },
+  {
+   "id": "lp-num",
+   "verdict": "ok",
+   "justification": "Une moitié de la clé, le couple (NumChantier, RefProduit)."
+  },
+  {
+   "id": "lp-ref",
+   "verdict": "ok",
+   "justification": "Une moitié de la clé, le couple (NumChantier, RefProduit)."
+  },
+  {
+   "id": "lp-desig",
+   "verdict": "2fn",
+   "justification": "Elle dépend de RefProduit seul, une partie de la clé."
+  },
+  {
+   "id": "lp-mat",
+   "verdict": "2fn",
+   "justification": "Elle dépend de RefProduit seul, une partie de la clé."
+  },
+  {
+   "id": "lp-qte",
+   "verdict": "ok",
+   "justification": "Elle dépend de toute la clé : ni du chantier seul, ni du produit seul."
+  }
+ ],
+ "m2a": [
+  {
+   "id": "p-nomcli-client",
+   "table": "CLIENT",
+   "justification": "Il dépend du numéro du client : il reste dans CLIENT.",
+   "retours": {}
+  },
+  {
+   "id": "p-cat",
+   "table": "CLIENT",
+   "justification": "Elle décrit le client : elle reste dans CLIENT.",
+   "retours": {}
+  },
+  {
+   "id": "p-villecli",
+   "table": "CLIENT",
+   "justification": "Elle décrit le client : elle reste dans CLIENT.",
+   "retours": {}
+  },
+  {
+   "id": "p-date",
+   "table": "CHANTIER",
+   "justification": "Elle dépend du chantier : elle reste dans CHANTIER.",
+   "retours": {}
+  },
+  {
+   "id": "p-villech",
+   "table": "CHANTIER",
+   "justification": "Elle dépend du chantier : elle reste dans CHANTIER.",
+   "retours": {}
+  },
+  {
+   "id": "p-numcli",
+   "table": "CHANTIER",
+   "justification": "La clé étrangère vers CLIENT reste dans CHANTIER : c’est elle qui permet de retirer NomClient.",
+   "retours": {}
+  },
+  {
+   "id": "p-nomcli-ch",
+   "table": "retire",
+   "justification": "Il est déjà dans CLIENT, et #NumClient y mène.",
+   "retours": {
+    "CLIENT": "Il y est déjà : la copie de CHANTIER disparaît, tout simplement."
+   }
+  },
+  {
+   "id": "p-poseurs",
+   "table": "retire",
+   "justification": "Remplacé par SALARIE et la table de liaison INTERVENIR, une ligne par poseur et par chantier.",
+   "retours": {
+    "INTERVENIR": "Presque : INTERVENIR remplace Poseurs, mais elle ne contient que #NumChantier et #NumSalarie. L’attribut Poseurs, lui, disparaît.",
+    "SALARIE": "Les poseurs deviennent des lignes de SALARIE, mais l’attribut Poseurs, lui, disparaît."
+   }
+  },
+  {
+   "id": "p-ht",
+   "table": "CHANTIER",
+   "justification": "Un fait du chantier : il reste dans CHANTIER.",
+   "retours": {}
+  },
+  {
+   "id": "p-ttc",
+   "table": "retire",
+   "justification": "Il se recalcule à partir du montant HT et du taux de TVA.",
+   "retours": {}
+  },
+  {
+   "id": "p-desig",
+   "table": "PRODUIT",
+   "justification": "Elle dépend de RefProduit seul : elle part dans PRODUIT, une fois pour toutes.",
+   "retours": {}
+  },
+  {
+   "id": "p-mat",
+   "table": "PRODUIT",
+   "justification": "Elle dépend de RefProduit seul : elle part dans PRODUIT.",
+   "retours": {}
+  },
+  {
+   "id": "p-qte",
+   "table": "POSER",
+   "justification": "Elle dépend du couple (chantier, produit) : elle reste dans la table de liaison, POSER.",
+   "retours": {}
+  },
+  {
+   "id": "p-nomsal",
+   "table": "SALARIE",
+   "justification": "Il décrit un salarié : SALARIE.",
+   "retours": {}
+  },
+  {
+   "id": "p-prenom",
+   "table": "SALARIE",
+   "justification": "Il décrit un salarié : SALARIE.",
+   "retours": {}
+  },
+  {
+   "id": "p-fonction",
+   "table": "SALARIE",
+   "justification": "Elle décrit un salarié : SALARIE.",
+   "retours": {}
+  }
+ ],
+ "m2b": [
+  {
+   "id": "k-client",
+   "table": "CLIENT",
+   "cle": "NumClient",
+   "justification": "NumClient identifie le client.",
+   "retours": {}
+  },
+  {
+   "id": "k-chantier",
+   "table": "CHANTIER",
+   "cle": "NumChantier",
+   "justification": "NumChantier identifie le chantier.",
+   "retours": {
+    "NumClient": "Un client a plusieurs chantiers : NumClient ne les distingue pas."
+   }
+  },
+  {
+   "id": "k-produit",
+   "table": "PRODUIT",
+   "cle": "RefProduit",
+   "justification": "RefProduit suffit à connaître la désignation et la matière.",
+   "retours": {
+    "couple-prod": "Une désignation ne dépend que du produit : la clé de PRODUIT est RefProduit seule."
+   }
+  },
+  {
+   "id": "k-poser",
+   "table": "POSER",
+   "cle": "couple-prod",
+   "justification": "Le couple : chacune de ses deux parties est une clé étrangère, vers CHANTIER et vers PRODUIT.",
+   "retours": {
+    "NumChantier": "Un chantier compte plusieurs produits : NumChantier seul se répéterait.",
+    "RefProduit": "Un produit est posé sur plusieurs chantiers : RefProduit seul se répéterait."
+   }
+  },
+  {
+   "id": "k-salarie",
+   "table": "SALARIE",
+   "cle": "NumSalarie",
+   "justification": "Un numéro, parce que deux salariés peuvent être homonymes.",
+   "retours": {}
+  },
+  {
+   "id": "k-intervenir",
+   "table": "INTERVENIR",
+   "cle": "couple-sal",
+   "justification": "Le couple : c’est la table de liaison entre CHANTIER et SALARIE.",
+   "retours": {
+    "NumChantier": "Un chantier mobilise plusieurs poseurs : NumChantier seul se répéterait.",
+    "NumSalarie": "Un poseur travaille sur plusieurs chantiers : NumSalarie seul se répéterait."
+   }
+  }
+ ],
+ "choix": {
+  "m3a": {
+   "bonnes": [
+    "couple"
+   ],
+   "retours": {
+    "numchantier": "Un chantier compte plusieurs produits : NumChantier seul se répéterait.",
+    "refproduit": "Un produit est posé sur plusieurs chantiers : RefProduit seul se répéterait.",
+    "couple": "C’est POSER, et sa clé primaire est le couple (#NumChantier, #RefProduit). Un chantier compte plusieurs produits, un produit est posé sur plusieurs chantiers : l’association est n:n, et elle impose une table de liaison."
+   }
+  },
+  "m3b": {
+   "bonnes": [
+    "poser"
+   ],
+   "retours": {
+    "chantier": "Il faudrait une colonne par produit, et une de plus à chaque produit nouveau.",
+    "produit": "Il faudrait une colonne par chantier, et une de plus à chaque chantier nouveau.",
+    "poser": "La quantité ne dépend ni du chantier seul, ni du produit seul : du couple, comme au cas 2. Dans CHANTIER, il faudrait une colonne par produit ; dans PRODUIT, une colonne par chantier."
+   }
+  },
+  "m4a": {
+   "bonnes": [
+    "fk-facture"
+   ],
+   "retours": {
+    "fk-facture": "Un chantier peut avoir plusieurs factures : la clé étrangère va dans FACTURE, côté « plusieurs ». FACTURE (NumFacture, DateFacture, TypeFacture, MontantFactureHT, #NumChantier).",
+    "fk-chantier": "Un chantier n’aurait alors qu’une facture : l’acompte ou le solde, pas les deux.",
+    "liaison": "Une facture ne concerne qu’un chantier : l’association n’est pas n:n, une table de liaison est inutile."
+   }
+  },
+  "m4b": {
+   "bonnes": [
+    "par-chantier"
+   ],
+   "retours": {
+    "dans-facture": "Le client se déduit du chantier, via CHANTIER.#NumClient : le recopier dans FACTURE créerait une dépendance transitive.",
+    "par-chantier": "Le client se déduit du chantier, via CHANTIER.#NumClient : rien à recopier."
+   }
+  },
+  "m4c": {
+   "bonnes": [
+    "stocke"
+   ],
+   "retours": {
+    "stocke": "Ce n’est pas une donnée calculée : un acompte de 30 % se calcule, mais le solde peut intégrer des avenants ou des retenues. Ce qui est facturé est un fait, qui se conserve.",
+    "recalcule": "Un acompte de 30 % se calcule, mais le solde peut intégrer des avenants ou des retenues. Ce qui est facturé est un fait : on le conserve."
+   }
+  },
+  "m4d": {
+   "bonnes": [
+    "attribut",
+    "table"
+   ],
+   "retours": {
+    "attribut": "Les deux solutions se défendent. Un attribut TypeFacture (« acompte », « solde ») suffit tant que la liste reste courte.",
+    "table": "Les deux solutions se défendent. Une petite table de référence vaut mieux si la liste des types doit être contrôlée."
+   }
+  }
+ }
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = JSON.parse(document.getElementById("corrige").textContent);
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function effacer(li) {
+    li.removeAttribute("data-etat");
+    var j = $(".justification", li);
+    j.hidden = true;
+    j.textContent = "";
+  }
+  function juger(li, etat, marque, retour) {
+    li.setAttribute("data-etat", etat);
+    var j = $(".justification", li);
+    j.textContent = "";
+    j.appendChild(document.createTextNode(marque + " "));
+    var corps = document.createElement("span");
+    corps.className = "corps";
+    corps.textContent = retour;
+    j.appendChild(corps);
+    j.hidden = false;
+  }
+  function vide(li, texte) {
+    li.setAttribute("data-etat", "vide");
+    var j = $(".justification", li);
+    j.textContent = texte || "– Sans réponse.";
+    j.hidden = false;
+  }
+  function presser(groupe, bouton) {
+    $$("button", groupe).forEach(function (b) { b.setAttribute("aria-pressed", b === bouton ? "true" : "false"); });
+  }
+
+  // Mission 1 : correct, 1FN, 2FN ou 3FN
+  $$("li[data-attr]").forEach(function (li) {
+    $$("button[data-verdict]", li).forEach(function (b) {
+      b.addEventListener("click", function () {
+        li.dataset.choix = b.dataset.verdict;
+        presser($(".verdicts", li), b);
+        effacer(li);
+      });
+    });
+  });
+  $('button[data-verifier="1"]').addEventListener("click", function () {
+    var justes = 0;
+    C.m1.forEach(function (it) {
+      var li = $('li[data-attr="' + it.id + '"]');
+      var choix = li.dataset.choix;
+      if (!choix) vide(li, "– Sans réponse : choisissez un verdict, puis vérifiez à nouveau.");
+      else if (choix !== it.verdict) juger(li, "faux", "✗", "Attendu : " + C.verdicts[it.verdict] + ". " + it.justification);
+      else { juger(li, "juste", "✓", it.justification); justes++; }
+    });
+    $('[data-score="1"]').textContent = justes + "/" + C.m1.length;
+  });
+
+  // Reponses a reveler (missions 1)
+  $$("button[data-voir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $('[data-reponse="' + b.dataset.voir + '"]').hidden = false;
+      b.setAttribute("aria-expanded", "true");
+    });
+  });
+
+  // Mission 2 : ou va chaque attribut, et la cle de chaque table
+  $$("li[data-ligne] select").forEach(function (s) {
+    s.addEventListener("change", function () { effacer(s.closest("li")); });
+  });
+  $('button[data-verifier="2"]').addEventListener("click", function () {
+    var justes = 0, total = 0;
+    C.m2a.forEach(function (it) {
+      total++;
+      var li = $('li[data-ligne="' + it.id + '"]'), v = $("select", li).value;
+      if (!v) vide(li);
+      else if (v === it.table) { juger(li, "juste", "✓", it.justification); justes++; }
+      else juger(li, "faux", "✗", (it.retours[v] ? it.retours[v] + " " : "") + "Réponse : " + C.tables[it.table] + ". " + it.justification);
+    });
+    C.m2b.forEach(function (it) {
+      total++;
+      var li = $('li[data-ligne="' + it.id + '"]'), v = $("select", li).value;
+      if (!v) vide(li);
+      else if (v === it.cle) { juger(li, "juste", "✓", it.justification); justes++; }
+      else juger(li, "faux", "✗", (it.retours[v] || "Ce n’est pas l’identifiant de " + it.table + ".") + " Réponse : " + C.cles[it.cle] + ".");
+    });
+    $('[data-score="2"]').textContent = justes + "/" + total;
+    $("[data-figure-corrige]").hidden = false;
+  });
+
+  // Missions 3 et 4 : un ou plusieurs bons boutons, retour immediat
+  $$("button[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.dataset.q, cfg = C.choix[q], r = $('[data-retour="' + q + '"]');
+      presser(b.parentNode, b);
+      var bon = cfg.bonnes.indexOf(b.dataset.o) >= 0;
+      r.setAttribute("data-etat", bon ? "juste" : "faux");
+      r.textContent = (bon ? "✓ " : "✗ ") + cfg.retours[b.dataset.o];
+      r.hidden = false;
+    });
+  });
+
+  // Tout recommencer
+  $("button[data-recommencer]").addEventListener("click", function () {
+    $$("li[data-attr]").forEach(function (li) { delete li.dataset.choix; effacer(li); });
+    $$("li[data-ligne]").forEach(effacer);
+    $$("select").forEach(function (s) { s.value = ""; });
+    $$('[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    $$("[data-retour]").forEach(function (r) { r.removeAttribute("data-etat"); r.textContent = ""; r.hidden = true; });
+    $$("[data-score]").forEach(function (s) { s.textContent = ""; });
+    $("[data-figure-corrige]").hidden = true;
+    $$("textarea").forEach(function (t) { t.value = ""; });
+    $$("[data-reponse]").forEach(function (r) { r.hidden = true; });
+    $$("button[data-voir]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    $$("input[type=checkbox]").forEach(function (c) { c.checked = false; });
+    window.scrollTo(0, 0);
+  });
+
+  // Typographie francaise : espaces insecables, y compris dans les retours affiches.
+  var typo = function (t) { return t.replace(/ ([:;?!»])/g, "\u202f$1").replace(/« /g, "«\u202f"); };
+  var passe = function (racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n, v;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest && n.parentNode.closest("script,style,pre")) continue;
+      v = typo(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
+  passe(document.body);
+  new MutationObserver(function (l) {
+    l.forEach(function (m) { m.addedNodes.forEach(function (n) {
+      if (n.nodeType === 1) passe(n);
+      else if (n.nodeType === 3) { var v = typo(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
