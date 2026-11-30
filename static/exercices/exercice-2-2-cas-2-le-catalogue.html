@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Le catalogue — s’entraîner</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: #f8fafd; --encre: #1a2430; --gris: #5b6472; --filet: #c5d0de; --carte: #ffffff;
+    --pale: #eef3fa; --bleu: #2058a8; --nuit: #143a66; --sur-bleu: #ffffff;
+    --vert: #24704a; --vert-pale: #e6f4ec; --rouge: #b03a2e; --rouge-pale: #fbeceb;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0f1722; --encre: #e4eaf2; --gris: #9ba7b7; --filet: #2d3b4f; --carte: #162131;
+      --pale: #1c2a3e; --bleu: #7eaef0; --nuit: #b4d0f5; --sur-bleu: #0f1722;
+      --vert: #74d39e; --vert-pale: #15302a; --rouge: #f29186; --rouge-pale: #3a1f22;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.55 var(--sans); }
+  main { max-width: 50rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.2; color: var(--nuit); letter-spacing: -.01em; }
+  code { font-family: var(--mono); font-size: .9em; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; border-bottom: 2px solid var(--bleu); padding-bottom: .6rem; }
+  .entete .reperes { color: var(--gris); font-size: .9rem; white-space: nowrap; }
+  .intro { margin-top: .9rem; color: var(--gris); }
+  .sans-js { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); background: var(--carte); }
+  .sans-js a { color: var(--bleu); font-weight: 600; }
+
+  section.mission { margin-top: 2.2rem; }
+  .mission h2 { font-size: 1.2rem; color: var(--nuit); display: flex; gap: .6rem; align-items: baseline; }
+  .mission h2 .num { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--bleu); color: var(--sur-bleu); font-size: .95rem; }
+  .question { margin-top: .5rem; font-weight: 600; }
+  .consigne { margin-top: .35rem; color: var(--gris); font-size: .93rem; }
+
+  ol.lignes { list-style: none; margin: .9rem 0 0; padding: 0; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  ol.lignes > li { padding: .65rem .8rem; border-left: 4px solid transparent; }
+  ol.lignes > li + li { border-top: 1px solid var(--filet); }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+  .mention { flex: 1 1 15rem; min-width: 0; font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; }
+  .mention small { font-family: var(--sans); color: var(--gris); font-size: .8rem; }
+  .verdicts { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .choix { border: 1px solid var(--filet); background: var(--fond); border-radius: 999px; padding: .28rem .7rem; font-size: .85rem; line-height: 1.3; }
+  .choix:hover { border-color: var(--bleu); }
+  .choix[aria-pressed="true"] { background: var(--bleu); border-color: var(--bleu); color: var(--sur-bleu); font-weight: 600; }
+  label.type { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--gris); }
+  select { border: 1px solid var(--filet); background: var(--fond); border-radius: 4px; padding: .25rem .4rem; font-size: .88rem; max-width: 100%; }
+  .justification { margin-top: .45rem; font-size: .9rem; }
+  li[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  li[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+  li[data-etat="vide"] { border-left-color: var(--gris); }
+  li[data-etat="juste"] .justification { color: var(--vert); }
+  li[data-etat="faux"] .justification { color: var(--rouge); }
+  li[data-etat="vide"] .justification { color: var(--gris); font-style: italic; }
+  .justification .corps { color: var(--encre); }
+
+  .barre { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .action { border: 0; background: var(--bleu); color: var(--sur-bleu); border-radius: 6px; padding: .5rem 1.1rem; font-weight: 600; }
+  .action:hover { filter: brightness(1.08); }
+  .action.discret { background: transparent; color: var(--bleu); border: 1px solid var(--bleu); }
+  .score { font-weight: 700; font-size: 1.05rem; color: var(--nuit); font-variant-numeric: tabular-nums; }
+
+  .boutons { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .boutons .choix { font-size: .92rem; padding: .4rem .9rem; font-family: var(--mono); }
+  .retour { margin-top: .8rem; padding: .7rem .9rem; border-radius: 6px; border-left: 4px solid var(--filet); background: var(--carte); }
+  .retour[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  .retour[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+
+  textarea { display: block; width: 100%; min-height: 7rem; margin-top: .4rem; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); padding: .6rem .7rem; resize: vertical; }
+  .zone label { font-size: .9rem; color: var(--gris); }
+  .reponse { margin-top: .9rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); border-radius: 6px; background: var(--carte); }
+  .reponse p + p { margin-top: .5rem; }
+  .reponse fieldset { margin: .9rem 0 0; padding: .6rem .8rem; border: 1px dashed var(--filet); border-radius: 6px; }
+  .reponse legend { font-weight: 600; padding: 0 .3rem; }
+  .reponse fieldset label { display: flex; gap: .55rem; align-items: flex-start; margin-top: .35rem; }
+  .reponse input[type=checkbox] { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--bleu); flex: none; }
+
+  .fin { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--filet); display: flex; justify-content: center; }
+
+  @media (max-width: 34rem) {
+    main { padding-top: 1rem; }
+    ol.lignes > li { padding: .6rem .65rem; }
+    .mention { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  .cadre-modele { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--filet); background: var(--carte); border-radius: 6px; }
+  pre.modele { margin: 0; padding: .9rem 1rem; font: 400 .84rem/1.7 var(--mono); width: max-content; }
+  pre.modele b { color: var(--nuit); }
+  .sous-titre { margin-top: 1.4rem; font-size: 1.02rem; color: var(--nuit); }
+  .etiquette { margin-top: 1.2rem; }
+  .reponse table, table.extrait { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .5rem; }
+  .reponse th, .reponse td { text-align: left; vertical-align: top; padding: .35rem .5rem .35rem 0; border-bottom: 1px solid var(--filet); }
+  .cadre-extrait { margin-top: .6rem; overflow-x: auto; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  table.extrait { margin: 0; font-family: var(--mono); font-size: .84rem; }
+  table.extrait th, table.extrait td { padding: .35rem .7rem; border-bottom: 1px solid var(--filet); text-align: left; white-space: nowrap; }
+  table.extrait td.n { text-align: right; }
+  table.extrait td.vide { background: repeating-linear-gradient(135deg, rgba(200,80,60,.13) 0 6px, transparent 6px 12px); }
+  table.extrait.serre th, table.extrait.serre td { padding: .3rem .45rem; font-size: .76rem; }
+  table.extrait th { font-family: var(--sans); }
+  .nombre { margin-top: .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+  .nombre input { width: 7.5rem; border: 1px solid var(--filet); background: var(--carte); border-radius: 4px; padding: .35rem .5rem; font: inherit; color: inherit; text-align: right; }
+  .boutons .choix { text-align: left; font-family: var(--sans); }
+  [data-liste] .mention { font-family: var(--sans); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="entete">
+    <h1>Le catalogue — s’entraîner</h1>
+    <span class="reperes">UE8 SIG · 2.2 · cas 2</span>
+  </header>
+  <p class="intro">Refaites le cas pratique, puis vérifiez : la page compare vos réponses à la correction et vous dit pourquoi. Rien n’est enregistré — rechargez la page ou cliquez sur « Tout recommencer ».</p>
+  <noscript>
+    <p class="sans-js">Cette page a besoin de JavaScript pour corriger vos réponses. Sans lui, lisez l’énoncé ci-dessous et comparez avec la correction : <a href="/static/corrections/correction-2-2-cas-2-le-catalogue.pdf">Télécharger la correction (PDF)</a></p>
+  </noscript>
+
+  <p class="consigne" style="margin-top:1.2rem">Le catalogue de Menuiseries Vasseur tient dans une table unique. Il comprend des <strong>fenêtres</strong> (largeur, hauteur, nombre de vantaux, type de vitrage), des <strong>portes</strong> (largeur, hauteur, sens d’ouverture, nombre de points de fermeture) et des <strong>vérandas</strong> (surface, type de toiture). Sur la plupart des lignes, plus de la moitié des colonnes sont vides.</p>
+  <div class="cadre-modele" tabindex="0" aria-label="La table PRODUIT">
+<pre class="modele"><b>PRODUIT</b> (<u>RefProduit</u>, Designation, Matiere, PrixHT,
+         Largeur, Hauteur, NbVantaux, TypeVitrage,
+         SensOuverture, NbPointsFermeture,
+         SurfaceM2, TypeToiture)</pre>
+  </div>
+  <p class="consigne etiquette">Un extrait du catalogue (références, désignations, matières et prix de la base du chapitre 2.3) ; hachurées, les cases vides :</p>
+  <div class="cadre-extrait" tabindex="0" aria-label="Extrait du catalogue"><table class="extrait serre"><thead><tr><th><u>RefProduit</u></th><th>Designation</th><th>Matiere</th><th>PrixHT</th><th>Largeur</th><th>Hauteur</th><th>NbVantaux</th><th>TypeVitrage</th><th>SensOuverture</th><th>NbPointsFermeture</th><th>SurfaceM2</th><th>TypeToiture</th></tr></thead><tbody><tr><td>F-210</td><td>Fenêtre 2 vantaux</td><td>aluminium</td><td class="n">420,00</td><td class="n">1,20</td><td class="n">1,35</td><td class="n">2</td><td>double</td><td class="vide"></td><td class="n vide"></td><td class="n vide"></td><td class="vide"></td></tr><tr><td>F-315</td><td>Fenêtre 1 vantail</td><td>aluminium</td><td class="n">310,00</td><td class="n">0,60</td><td class="n">0,75</td><td class="n">1</td><td class="vide"></td><td class="vide"></td><td class="n vide"></td><td class="n vide"></td><td class="vide"></td></tr><tr><td>P-530</td><td>Porte d’entrée</td><td>PVC</td><td class="n">540,00</td><td class="n">0,90</td><td class="n">2,15</td><td class="n vide"></td><td class="vide"></td><td>gauche</td><td class="n">3</td><td class="n vide"></td><td class="vide"></td></tr><tr><td>V-400</td><td>Véranda 12 m²</td><td>aluminium</td><td class="n">8 400,00</td><td class="n vide"></td><td class="n vide"></td><td class="n vide"></td><td class="vide"></td><td class="vide"></td><td class="n vide"></td><td class="n">12</td><td>verre</td></tr></tbody></table></div>
+
+  <!-- Mission 1 -->
+  <section class="mission" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span> Le défaut et la structure corrigée</h2>
+    <p class="question">Nommez le défaut de ce modèle et proposez une structure corrigée, en précisant les clés primaires.</p>
+    <p class="consigne">Quatre cases vides de l’extrait : pour chacune, la valeur est-elle sans objet, ou a-t-elle été oubliée ?</p>
+    <ol class="lignes" data-liste="m1a">
+      <li data-item="m1a:c1"><div class="ligne"><span class="mention">Le sens d’ouverture de la F-210 <small>SensOuverture</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="sans-objet" aria-pressed="false">Sans objet</button><button type="button" class="choix" data-verdict="oubliee" aria-pressed="false">Oubliée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:c2"><div class="ligne"><span class="mention">Le type de vitrage de la F-315 <small>TypeVitrage</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="sans-objet" aria-pressed="false">Sans objet</button><button type="button" class="choix" data-verdict="oubliee" aria-pressed="false">Oubliée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:c3"><div class="ligne"><span class="mention">Le type de toiture de la P-530 <small>TypeToiture</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="sans-objet" aria-pressed="false">Sans objet</button><button type="button" class="choix" data-verdict="oubliee" aria-pressed="false">Oubliée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:c4"><div class="ligne"><span class="mention">La largeur de la V-400 <small>Largeur</small></span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="sans-objet" aria-pressed="false">Sans objet</button><button type="button" class="choix" data-verdict="oubliee" aria-pressed="false">Oubliée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m1a">Vérifier</button><span class="score" data-score="m1a" aria-live="polite"></span></div>
+    <p class="consigne etiquette">Le défaut de ce modèle :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m1b" data-o="repetee" aria-pressed="false">La même information est répétée sur plusieurs lignes</button><button type="button" class="choix" data-q="m1b" data-o="vides" aria-pressed="false">Des attributs non renseignés : la table rassemble des objets qui ne se ressemblent qu’à moitié</button><button type="button" class="choix" data-q="m1b" data-o="cle" aria-pressed="false">La clé primaire RefProduit est mal choisie</button></div>
+    <p class="retour" data-retour="m1b" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">On corrige par l’héritage : une table générique, <code>PRODUIT</code>, et trois tables spécialisées. Où va chaque attribut ? (<code>Largeur</code> et <code>Hauteur</code> attendent la question 2.)</p>
+    <ol class="lignes" data-liste="m1c">
+      <li data-item="m1c:a1"><div class="ligne"><span class="mention">Designation</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a2"><div class="ligne"><span class="mention">Matiere</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a3"><div class="ligne"><span class="mention">PrixHT</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a4"><div class="ligne"><span class="mention">NbVantaux</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a5"><div class="ligne"><span class="mention">TypeVitrage</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a6"><div class="ligne"><span class="mention">SensOuverture</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a7"><div class="ligne"><span class="mention">NbPointsFermeture</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a8"><div class="ligne"><span class="mention">SurfaceM2</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1c:a9"><div class="ligne"><span class="mention">TypeToiture</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fenetre" aria-pressed="false">FENETRE</button><button type="button" class="choix" data-verdict="porte" aria-pressed="false">PORTE</button><button type="button" class="choix" data-verdict="veranda" aria-pressed="false">VERANDA</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m1c">Vérifier</button><span class="score" data-score="m1c" aria-live="polite"></span></div>
+    <p class="consigne etiquette">La clé primaire de <code>FENETRE</code>, <code>PORTE</code> et <code>VERANDA</code> :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m1d" data-o="numero" aria-pressed="false">Un numéro propre à chaque table : NumFenetre, NumPorte, NumVeranda</button><button type="button" class="choix" data-q="m1d" data-o="reference" aria-pressed="false">La référence du produit, à la fois clé primaire et clé étrangère vers PRODUIT</button><button type="button" class="choix" data-q="m1d" data-o="couple" aria-pressed="false">Le couple (RefProduit, NbVantaux) pour FENETRE</button></div>
+    <p class="retour" data-retour="m1d" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- Mission 2 -->
+  <section class="mission" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span> Largeur et Hauteur</h2>
+    <p class="question"><code>Largeur</code> et <code>Hauteur</code> doivent-elles rester dans la table générique ? Discutez le cas de la véranda.</p>
+    <p class="consigne">Doivent-elles rester dans <code>PRODUIT</code> ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m2a" data-o="oui" aria-pressed="false">Oui : fenêtres et portes en ont toutes les deux</button><button type="button" class="choix" data-q="m2a" data-o="non" aria-pressed="false">Non : les vérandas n’en ont pas, elles se décrivent par une surface</button></div>
+    <p class="retour" data-retour="m2a" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">Quand un attribut va-t-il dans la table générique ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m2b" data-o="plupart" aria-pressed="false">Quand il concerne la plupart des sous-catégories</button><button type="button" class="choix" data-q="m2b" data-o="toutes" aria-pressed="false">Quand il concerne toutes les sous-catégories</button><button type="button" class="choix" data-q="m2b" data-o="nombre" aria-pressed="false">Quand c’est un nombre</button></div>
+    <p class="retour" data-retour="m2b" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">Trois façons de placer <code>Largeur</code> et <code>Hauteur</code> :</p>
+    <ol class="lignes" data-liste="m2c">
+      <li data-item="m2c:p1"><div class="ligne"><span class="mention">Les répéter dans FENETRE et dans PORTE</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defendable" aria-pressed="false">Défendable</button><button type="button" class="choix" data-verdict="ecarter" aria-pressed="false">À écarter</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m2c:p2"><div class="ligne"><span class="mention">Créer un niveau intermédiaire MENUISERIE (#RefProduitMEN, Largeur, Hauteur), dont héritent FENETRE et PORTE</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defendable" aria-pressed="false">Défendable</button><button type="button" class="choix" data-verdict="ecarter" aria-pressed="false">À écarter</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m2c:p3"><div class="ligne"><span class="mention">Les garder dans PRODUIT, vides pour les vérandas</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defendable" aria-pressed="false">Défendable</button><button type="button" class="choix" data-verdict="ecarter" aria-pressed="false">À écarter</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m2c">Vérifier</button><span class="score" data-score="m2c" aria-live="polite"></span></div>
+  </section>
+
+  <!-- Mission 3 -->
+  <section class="mission" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span> Les coloris</h2>
+    <p class="question">Chaque modèle existe en plusieurs coloris, numérotés à partir de 1 pour chaque modèle (coloris n° 1, 2, 3 de la F-210 ; coloris n° 1, 2 de la P-530), avec un supplément de prix propre à chacun. Complétez le modèle.</p>
+    <p class="consigne">Sur un bon de commande, on lit seulement « coloris n° 2 ». Ce numéro désigne :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m3a" data-o="un" aria-pressed="false">Un seul coloris</button><button type="button" class="choix" data-q="m3a" data-o="rien" aria-pressed="false">Rien, tant qu’on ne sait pas de quel modèle il s’agit</button></div>
+    <p class="retour" data-retour="m3a" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">La clé primaire de la table <code>COLORIS</code> :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m3b" data-o="num" aria-pressed="false">NumColoris</button><button type="button" class="choix" data-q="m3b" data-o="ref" aria-pressed="false">#RefProduit</button><button type="button" class="choix" data-q="m3b" data-o="couple" aria-pressed="false">(#RefProduit, NumColoris)</button></div>
+    <p class="retour" data-retour="m3b" aria-live="polite" hidden></p>
+    <p class="consigne etiquette"><code>SupplementHT</code> se range dans :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m3c" data-o="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-q="m3c" data-o="coloris" aria-pressed="false">COLORIS</button></div>
+    <p class="retour" data-retour="m3c" aria-live="polite" hidden></p>
+    <div class="nombre"><label for="n-m3d">Pour la F-210 et la P-530, la table COLORIS compte</label><input id="n-m3d" data-nombre="m3d" type="text" inputmode="decimal" autocomplete="off"> <span>lignes</span><button type="button" class="action" data-verifier-nombre="m3d">Vérifier</button></div>
+    <p class="retour" data-retour="m3d" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- Mission 4 -->
+  <section class="mission" aria-labelledby="t4">
+    <h2 id="t4"><span class="num">4</span> Les fournisseurs</h2>
+    <p class="question">Un même produit peut être acheté auprès de plusieurs fournisseurs de profilés, et un fournisseur en fournit plusieurs. Le prix d’achat est négocié produit par produit avec chaque fournisseur. Adaptez votre modèle et justifiez la structure retenue.</p>
+    <p class="consigne">Comment représenter le lien entre produits et fournisseurs ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4a" data-o="dans-produit" aria-pressed="false">Une clé étrangère #NumFournisseur dans PRODUIT</button><button type="button" class="choix" data-q="m4a" data-o="dans-fournisseur" aria-pressed="false">Une clé étrangère #RefProduit dans FOURNISSEUR</button><button type="button" class="choix" data-q="m4a" data-o="liaison" aria-pressed="false">Une association n:n, donc une table de liaison FOURNIR</button></div>
+    <p class="retour" data-retour="m4a" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">Où va chaque attribut ?</p>
+    <ol class="lignes" data-liste="m4b">
+      <li data-item="m4b:f1"><div class="ligne"><span class="mention">NomFournisseur</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fournisseur" aria-pressed="false">FOURNISSEUR</button><button type="button" class="choix" data-verdict="fournir" aria-pressed="false">FOURNIR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f2"><div class="ligne"><span class="mention">VilleFournisseur</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fournisseur" aria-pressed="false">FOURNISSEUR</button><button type="button" class="choix" data-verdict="fournir" aria-pressed="false">FOURNIR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f3"><div class="ligne"><span class="mention">PrixAchatHT</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fournisseur" aria-pressed="false">FOURNISSEUR</button><button type="button" class="choix" data-verdict="fournir" aria-pressed="false">FOURNIR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f4"><div class="ligne"><span class="mention">PrixHT, le prix de vente du catalogue</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="produit" aria-pressed="false">PRODUIT</button><button type="button" class="choix" data-verdict="fournisseur" aria-pressed="false">FOURNISSEUR</button><button type="button" class="choix" data-verdict="fournir" aria-pressed="false">FOURNIR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m4b">Vérifier</button><span class="score" data-score="m4b" aria-live="polite"></span></div>
+    <h3 class="sous-titre">Justifier la structure</h3>
+    <div class="zone">
+      <label for="r4">Justifiez la structure retenue (votre réponse n’est pas corrigée automatiquement : comparez-la à la réponse)</label>
+      <textarea id="r4"></textarea>
+    </div>
+    <div class="barre"><button type="button" class="action discret" data-voir="4" aria-expanded="false" aria-controls="rep4">Voir la réponse</button></div>
+    <div class="reponse" id="rep4" data-reponse="4" hidden>
+      <p>Un produit a plusieurs fournisseurs, un fournisseur fournit plusieurs produits : l’association est <strong>n:n</strong>, donc une <strong>table de liaison</strong>.</p>
+      <p><code>FOURNISSEUR (<u>NumFournisseur</u>, NomFournisseur, VilleFournisseur)</code><br><code>FOURNIR (<u>#RefProduit</u>, <u>#NumFournisseur</u>, PrixAchatHT)</code></p>
+      <p><code>PrixAchatHT</code> trouve sa place dans <code>FOURNIR</code>, et nulle part ailleurs : il dépend du <strong>couple</strong>. Prolongement possible : si le prix d’achat est renégocié chaque année, la date rejoint la clé, comme au cas 2.2-1.</p>
+      <fieldset data-autoeval>
+        <legend>Ma réponse disait que…</legend>
+        <label><input type="checkbox"> l’association est n:n, d’où une table de liaison ;</label>
+        <label><input type="checkbox"> la clé de <code>FOURNIR</code> est le couple (<code>#RefProduit</code>, <code>#NumFournisseur</code>) ;</label>
+        <label><input type="checkbox"> le prix d’achat dépend du couple, ni du produit seul ni du fournisseur seul.</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <div class="fin"><button type="button" class="action discret" data-recommencer>Tout recommencer</button></div>
+</main>
+
+<script type="application/json" id="corrige">
+{
+ "listes": {
+  "m1a": {
+   "options": {
+    "sans-objet": "Sans objet",
+    "oubliee": "Oubliée"
+   },
+   "items": [
+    {
+     "id": "c1",
+     "bon": "sans-objet",
+     "justification": "La F-210 est une fenêtre : le sens d’ouverture est une donnée des portes."
+    },
+    {
+     "id": "c2",
+     "bon": "oubliee",
+     "justification": "La F-315 est une fenêtre, et toute fenêtre a un vitrage : la case aurait dû être remplie. Pourtant, rien ne la distingue des autres cases vides."
+    },
+    {
+     "id": "c3",
+     "bon": "sans-objet",
+     "justification": "Seule une véranda a une toiture : pour une porte, la case est sans objet."
+    },
+    {
+     "id": "c4",
+     "bon": "sans-objet",
+     "justification": "Une véranda se décrit par une surface, pas par une largeur et une hauteur."
+    }
+   ]
+  },
+  "m1c": {
+   "options": {
+    "produit": "PRODUIT",
+    "fenetre": "FENETRE",
+    "porte": "PORTE",
+    "veranda": "VERANDA"
+   },
+   "items": [
+    {
+     "id": "a1",
+     "bon": "produit",
+     "justification": "Tout produit a une désignation : elle reste dans la table générique."
+    },
+    {
+     "id": "a2",
+     "bon": "produit",
+     "justification": "Fenêtre, porte ou véranda : tout produit a une matière, aluminium ou PVC."
+    },
+    {
+     "id": "a3",
+     "bon": "produit",
+     "justification": "Tout produit a un prix : il reste dans PRODUIT."
+    },
+    {
+     "id": "a4",
+     "bon": "fenetre",
+     "justification": "Les vantaux sont propres aux fenêtres."
+    },
+    {
+     "id": "a5",
+     "bon": "fenetre",
+     "justification": "Le type de vitrage est une donnée des fenêtres."
+    },
+    {
+     "id": "a6",
+     "bon": "porte",
+     "justification": "Le sens d’ouverture est une donnée des portes."
+    },
+    {
+     "id": "a7",
+     "bon": "porte",
+     "justification": "Les points de fermeture sont une donnée des portes."
+    },
+    {
+     "id": "a8",
+     "bon": "veranda",
+     "justification": "Seule la véranda se décrit par une surface."
+    },
+    {
+     "id": "a9",
+     "bon": "veranda",
+     "justification": "Seule la véranda a une toiture."
+    }
+   ]
+  },
+  "m2c": {
+   "options": {
+    "defendable": "Défendable",
+    "ecarter": "À écarter"
+   },
+   "items": [
+    {
+     "id": "p1",
+     "bon": "defendable",
+     "justification": "C’est simple, et ce n’est pas une redondance, puisqu’un même produit n’est pas à la fois fenêtre et porte."
+    },
+    {
+     "id": "p2",
+     "bon": "defendable",
+     "justification": "C’est plus rigoureux, et plus lourd."
+    },
+    {
+     "id": "p3",
+     "bon": "ecarter",
+     "justification": "Le défaut de la question 1 réapparaîtrait : deux cases vides sur chaque véranda."
+    }
+   ]
+  },
+  "m4b": {
+   "options": {
+    "produit": "PRODUIT",
+    "fournisseur": "FOURNISSEUR",
+    "fournir": "FOURNIR"
+   },
+   "items": [
+    {
+     "id": "f1",
+     "bon": "fournisseur",
+     "justification": "Le nom ne dépend que du fournisseur."
+    },
+    {
+     "id": "f2",
+     "bon": "fournisseur",
+     "justification": "La ville ne dépend que du fournisseur."
+    },
+    {
+     "id": "f3",
+     "bon": "fournir",
+     "justification": "Il ne dépend ni du produit seul (deux fournisseurs, deux prix), ni du fournisseur seul (il vend plusieurs produits à des prix différents) : il dépend du couple."
+    },
+    {
+     "id": "f4",
+     "bon": "produit",
+     "justification": "Le prix de vente est celui du produit, quel que soit le fournisseur : il reste dans PRODUIT."
+    }
+   ]
+  }
+ },
+ "choix": {
+  "m1b": {
+   "bonnes": [
+    "vides"
+   ],
+   "retours": {
+    "repetee": "Aucune valeur n’est répétée ici : chaque ligne décrit un produit différent. Regardez plutôt les cases vides.",
+    "vides": "Une case vide n’y dit plus si la valeur est « sans objet » ou « oubliée ». Aucun contrôle n’est possible : on ne peut pas rendre TypeVitrage obligatoire, puisqu’il doit rester vide pour une véranda.",
+    "cle": "RefProduit identifie bien chaque produit : F-210, F-315, P-530, V-400. Le problème est dans les colonnes."
+   }
+  },
+  "m1d": {
+   "bonnes": [
+    "reference"
+   ],
+   "retours": {
+    "numero": "La F-210 aurait deux identifiants, sa référence et un numéro de fenêtre, et rien ne relierait sa ligne de FENETRE à sa ligne de PRODUIT.",
+    "reference": "Une fenêtre est un produit : elle en partage la référence. PRODUIT (RefProduit, Designation, Matiere, PrixHT) ; FENETRE (#RefProduitFEN, Largeur, Hauteur, NbVantaux, TypeVitrage) ; PORTE (#RefProduitPOR, Largeur, Hauteur, SensOuverture, NbPointsFermeture) ; VERANDA (#RefProduitVER, SurfaceM2, TypeToiture).",
+    "couple": "RefProduit suffit déjà à désigner une fenêtre : ajouter NbVantaux à la clé n’apporte rien."
+   }
+  },
+  "m2a": {
+   "bonnes": [
+    "non"
+   ],
+   "retours": {
+    "oui": "Les vérandas n’en ont pas : la V-400 aurait deux cases vides, et le défaut de la question 1 reviendrait.",
+    "non": "Elles sont communes aux fenêtres et aux portes, mais pas aux vérandas. Les laisser dans PRODUIT recréerait des cases vides sur chaque véranda."
+   }
+  },
+  "m2b": {
+   "bonnes": [
+    "toutes"
+   ],
+   "retours": {
+    "plupart": "Fenêtres et portes, deux sur trois, c’est la plupart : la V-400 aurait quand même ses cases vides.",
+    "toutes": "Un attribut va dans la table générique seulement s’il concerne toutes les sous-catégories.",
+    "nombre": "Le type n’y fait rien : SurfaceM2 est un nombre, et ne concerne que les vérandas."
+   }
+  },
+  "m3a": {
+   "bonnes": [
+    "rien"
+   ],
+   "retours": {
+    "un": "Le numéro repart à 1 pour chaque modèle : la F-210 et la P-530 ont chacune un coloris n° 2.",
+    "rien": "Le numéro de coloris repart à 1 pour chaque modèle : seul, « coloris n° 2 » ne désigne rien, il en existe un par produit."
+   }
+  },
+  "m3b": {
+   "bonnes": [
+    "couple"
+   ],
+   "retours": {
+    "num": "Le n° 2 existe pour la F-210 et pour la P-530 : deux lignes auraient la même clé.",
+    "ref": "La F-210 a trois coloris : trois lignes auraient la même clé.",
+    "couple": "COLORIS (#RefProduit, NumColoris, LibelleColoris, SupplementHT). Le couple désigne un coloris et un seul : c’est une identification relative, l’objet de la section 2.2.3."
+   }
+  },
+  "m3c": {
+   "bonnes": [
+    "coloris"
+   ],
+   "retours": {
+    "produit": "La F-210 a trois coloris, donc trois suppléments : une seule case dans PRODUIT ne suffit pas.",
+    "coloris": "Chaque coloris a son supplément : il se range avec le coloris."
+   }
+  },
+  "m4a": {
+   "bonnes": [
+    "liaison"
+   ],
+   "retours": {
+    "dans-produit": "Un produit a plusieurs fournisseurs : une seule case #NumFournisseur ne suffit pas.",
+    "dans-fournisseur": "Un fournisseur fournit plusieurs produits : même impasse, dans l’autre sens.",
+    "liaison": "FOURNISSEUR (NumFournisseur, NomFournisseur, VilleFournisseur) ; FOURNIR (#RefProduit, #NumFournisseur, PrixAchatHT), clé primaire (#RefProduit, #NumFournisseur)."
+   }
+  }
+ },
+ "nombres": {
+  "m3d": {
+   "bon": 5,
+   "unite": "lignes",
+   "juste": "3 coloris pour la F-210 + 2 pour la P-530 = 5 lignes : une par couple (produit, coloris).",
+   "retours": {
+    "2": "Deux produits, mais cinq coloris : une ligne par couple (produit, coloris).",
+    "3": "C’est le nombre de coloris de la F-210 : ajoutez ceux de la P-530."
+   },
+   "faux": "Attendu : 3 + 2 = 5 lignes."
+  }
+ }
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = JSON.parse(document.getElementById("corrige").textContent);
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function effacer(li) {
+    li.removeAttribute("data-etat");
+    var j = $(".justification", li);
+    j.hidden = true;
+    j.textContent = "";
+  }
+  function juger(li, etat, marque, retour) {
+    li.setAttribute("data-etat", etat);
+    var j = $(".justification", li);
+    j.textContent = "";
+    j.appendChild(document.createTextNode(marque + " "));
+    var corps = document.createElement("span");
+    corps.className = "corps";
+    corps.textContent = retour;
+    j.appendChild(corps);
+    j.hidden = false;
+  }
+  function presser(groupe, bouton) {
+    $$("button", groupe).forEach(function (b) { b.setAttribute("aria-pressed", b === bouton ? "true" : "false"); });
+  }
+  function dire(cle, etat, texte) {
+    var r = $('[data-retour="' + cle + '"]');
+    r.setAttribute("data-etat", etat);
+    r.textContent = texte;
+    r.hidden = false;
+  }
+
+  // Listes : chaque ligne a juger, un bouton Verifier par liste
+  $$("li[data-item]").forEach(function (li) {
+    $$("button[data-verdict]", li).forEach(function (b) {
+      b.addEventListener("click", function () {
+        li.dataset.choix = b.dataset.verdict;
+        presser($(".verdicts", li), b);
+        effacer(li);
+      });
+    });
+  });
+  $$("button[data-verifier]").forEach(function (bouton) {
+    var cle = bouton.dataset.verifier, L = C.listes[cle];
+    bouton.addEventListener("click", function () {
+      var justes = 0;
+      L.items.forEach(function (it) {
+        var li = $('li[data-item="' + cle + ":" + it.id + '"]'), c = li.dataset.choix;
+        if (!c) {
+          li.setAttribute("data-etat", "vide");
+          var j = $(".justification", li);
+          j.textContent = "– Sans réponse : choisissez, puis vérifiez à nouveau.";
+          j.hidden = false;
+        } else if (c !== it.bon) juger(li, "faux", "✗", "Attendu : " + L.options[it.bon] + ". " + it.justification);
+        else { juger(li, "juste", "✓", it.justification); justes++; }
+      });
+      $('[data-score="' + cle + '"]').textContent = justes + "/" + L.items.length;
+    });
+  });
+
+  // Choix : une ou plusieurs bonnes reponses, retour immediat
+  $$("button[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.dataset.q, cfg = C.choix[q];
+      presser(b.parentNode, b);
+      var bon = cfg.bonnes.indexOf(b.dataset.o) >= 0;
+      dire(q, bon ? "juste" : "faux", (bon ? "✓ " : "✗ ") + cfg.retours[b.dataset.o]);
+    });
+  });
+
+  // Nombres : virgule, espaces et unite toleres
+  function lire(v) {
+    var s = String(v).replace(/lignes?/gi, "").replace(/[\s\u00a0\u202f€h]/gi, "").replace(",", ".");
+    return s === "" ? null : Number(s);
+  }
+  $$("button[data-verifier-nombre]").forEach(function (b) {
+    var cle = b.dataset.verifierNombre, n = C.nombres[cle], champ = $('[data-nombre="' + cle + '"]');
+    champ.addEventListener("input", function () { var r = $('[data-retour="' + cle + '"]'); r.hidden = true; r.removeAttribute("data-etat"); });
+    champ.addEventListener("keydown", function (ev) { if (ev.key === "Enter") b.click(); });
+    b.addEventListener("click", function () {
+      var v = lire(champ.value);
+      if (v === null || isNaN(v)) return dire(cle, "faux", "✗ Saisissez un nombre.");
+      if (Math.abs(v - n.bon) < 0.005) return dire(cle, "juste", "✓ " + n.juste);
+      var k = String(v);
+      dire(cle, "faux", "✗ " + (n.retours[k] ? n.retours[k] + " " : "") + n.faux);
+    });
+  });
+
+  // Reponses a reveler
+  $$("button[data-voir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $('[data-reponse="' + b.dataset.voir + '"]').hidden = false;
+      b.setAttribute("aria-expanded", "true");
+    });
+  });
+
+  // Tout recommencer
+  $("button[data-recommencer]").addEventListener("click", function () {
+    $$("li[data-item]").forEach(function (li) { delete li.dataset.choix; effacer(li); });
+    $$('[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    $$("[data-retour]").forEach(function (r) { r.removeAttribute("data-etat"); r.textContent = ""; r.hidden = true; });
+    $$("[data-score]").forEach(function (s) { s.textContent = ""; });
+    $$("input[data-nombre], textarea").forEach(function (t) { t.value = ""; });
+    $$("[data-reponse]").forEach(function (r) { r.hidden = true; });
+    $$("button[data-voir]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    $$("input[type=checkbox]").forEach(function (c) { c.checked = false; });
+    window.scrollTo(0, 0);
+  });
+
+  // Typographie francaise : espaces insecables, y compris dans les retours affiches.
+  var typo = function (t) { return t.replace(/ ([:;?!»])/g, "\u202f$1").replace(/« /g, "«\u202f"); };
+  var passe = function (racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n, v;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest && n.parentNode.closest("script,style,pre")) continue;
+      v = typo(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
+  passe(document.body);
+  new MutationObserver(function (l) {
+    l.forEach(function (m) { m.addedNodes.forEach(function (n) {
+      if (n.nodeType === 1) passe(n);
+      else if (n.nodeType === 3) { var v = typo(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
