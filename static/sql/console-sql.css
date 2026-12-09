@@ -7,6 +7,14 @@
  *  disparait, la console reste lisible.
  * ===================================================================== */
 
+/* Les regles « display » ci-dessous (zone d'edition, resultat)
+   l'emporteraient sur l'attribut hidden, qui n'est qu'un display: none
+   de la feuille du navigateur : sans cette regle, la zone d'edition
+   masquee s'affichait sous chaque console, sur deux lignes. */
+.console-sql [hidden] {
+  display: none !important;
+}
+
 .console-sql {
   margin: -0.6rem 0 1.6rem;
   border: 1px solid var(--lightgray, #d8d8d8);
