@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Ce que la base sait des poseurs — s’entraîner</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: #f8fafd; --encre: #1a2430; --gris: #5b6472; --filet: #c5d0de; --carte: #ffffff;
+    --pale: #eef3fa; --bleu: #2058a8; --nuit: #143a66; --sur-bleu: #ffffff;
+    --vert: #24704a; --vert-pale: #e6f4ec; --rouge: #b03a2e; --rouge-pale: #fbeceb;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0f1722; --encre: #e4eaf2; --gris: #9ba7b7; --filet: #2d3b4f; --carte: #162131;
+      --pale: #1c2a3e; --bleu: #7eaef0; --nuit: #b4d0f5; --sur-bleu: #0f1722;
+      --vert: #74d39e; --vert-pale: #15302a; --rouge: #f29186; --rouge-pale: #3a1f22;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.55 var(--sans); }
+  main { max-width: 50rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.2; color: var(--nuit); letter-spacing: -.01em; }
+  code { font-family: var(--mono); font-size: .9em; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; border-bottom: 2px solid var(--bleu); padding-bottom: .6rem; }
+  .entete .reperes { color: var(--gris); font-size: .9rem; white-space: nowrap; }
+  .intro { margin-top: .9rem; color: var(--gris); }
+  .sans-js { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); background: var(--carte); }
+  .sans-js a { color: var(--bleu); font-weight: 600; }
+
+  section.mission { margin-top: 2.2rem; }
+  .mission h2 { font-size: 1.2rem; color: var(--nuit); display: flex; gap: .6rem; align-items: baseline; }
+  .mission h2 .num { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--bleu); color: var(--sur-bleu); font-size: .95rem; }
+  .question { margin-top: .5rem; font-weight: 600; }
+  .consigne { margin-top: .35rem; color: var(--gris); font-size: .93rem; }
+
+  ol.lignes { list-style: none; margin: .9rem 0 0; padding: 0; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  ol.lignes > li { padding: .65rem .8rem; border-left: 4px solid transparent; }
+  ol.lignes > li + li { border-top: 1px solid var(--filet); }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+  .mention { flex: 1 1 15rem; min-width: 0; font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; }
+  .mention small { font-family: var(--sans); color: var(--gris); font-size: .8rem; }
+  .verdicts { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .choix { border: 1px solid var(--filet); background: var(--fond); border-radius: 999px; padding: .28rem .7rem; font-size: .85rem; line-height: 1.3; }
+  .choix:hover { border-color: var(--bleu); }
+  .choix[aria-pressed="true"] { background: var(--bleu); border-color: var(--bleu); color: var(--sur-bleu); font-weight: 600; }
+  label.type { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--gris); }
+  select { border: 1px solid var(--filet); background: var(--fond); border-radius: 4px; padding: .25rem .4rem; font-size: .88rem; max-width: 100%; }
+  .justification { margin-top: .45rem; font-size: .9rem; }
+  li[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  li[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+  li[data-etat="vide"] { border-left-color: var(--gris); }
+  li[data-etat="juste"] .justification { color: var(--vert); }
+  li[data-etat="faux"] .justification { color: var(--rouge); }
+  li[data-etat="vide"] .justification { color: var(--gris); font-style: italic; }
+  .justification .corps { color: var(--encre); }
+
+  .barre { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .action { border: 0; background: var(--bleu); color: var(--sur-bleu); border-radius: 6px; padding: .5rem 1.1rem; font-weight: 600; }
+  .action:hover { filter: brightness(1.08); }
+  .action.discret { background: transparent; color: var(--bleu); border: 1px solid var(--bleu); }
+  .score { font-weight: 700; font-size: 1.05rem; color: var(--nuit); font-variant-numeric: tabular-nums; }
+
+  .boutons { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .boutons .choix { font-size: .92rem; padding: .4rem .9rem; font-family: var(--mono); }
+  .retour { margin-top: .8rem; padding: .7rem .9rem; border-radius: 6px; border-left: 4px solid var(--filet); background: var(--carte); }
+  .retour[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  .retour[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+
+  textarea { display: block; width: 100%; min-height: 7rem; margin-top: .4rem; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); padding: .6rem .7rem; resize: vertical; }
+  .zone label { font-size: .9rem; color: var(--gris); }
+  .reponse { margin-top: .9rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); border-radius: 6px; background: var(--carte); }
+  .reponse p + p { margin-top: .5rem; }
+  .reponse fieldset { margin: .9rem 0 0; padding: .6rem .8rem; border: 1px dashed var(--filet); border-radius: 6px; }
+  .reponse legend { font-weight: 600; padding: 0 .3rem; }
+  .reponse fieldset label { display: flex; gap: .55rem; align-items: flex-start; margin-top: .35rem; }
+  .reponse input[type=checkbox] { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--bleu); flex: none; }
+
+  .fin { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--filet); display: flex; justify-content: center; }
+
+  @media (max-width: 34rem) {
+    main { padding-top: 1rem; }
+    ol.lignes > li { padding: .6rem .65rem; }
+    .mention { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  .cadre-modele { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--filet); background: var(--carte); border-radius: 6px; }
+  pre.modele { margin: 0; padding: .9rem 1rem; font: 400 .84rem/1.7 var(--mono); width: max-content; }
+  pre.modele b { color: var(--nuit); }
+  .etiquette { margin-top: 1.2rem; }
+  .reponse table, table.extrait { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .5rem; }
+  .cadre-extrait { margin-top: .6rem; overflow-x: auto; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  table.extrait { margin: 0; font-family: var(--mono); font-size: .82rem; }
+  table.extrait th, table.extrait td { padding: .3rem .65rem; border-bottom: 1px solid var(--filet); text-align: left; white-space: nowrap; }
+  table.extrait th { font-family: var(--sans); color: var(--nuit); }
+  table.extrait td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.extrait td.nul { color: var(--gris); font-style: italic; }
+  table.extrait caption { caption-side: bottom; text-align: left; padding: .35rem .65rem; color: var(--gris); font: italic .8rem var(--sans); }
+  .nombre { margin-top: .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+  .nombre input { width: 7.5rem; border: 1px solid var(--filet); background: var(--carte); border-radius: 4px; padding: .35rem .5rem; font: inherit; color: inherit; text-align: right; }
+  .boutons .choix { text-align: left; font-family: var(--sans); }
+  [data-liste] .mention { font-family: var(--sans); font-size: .95rem; }
+  pre.sql { margin: .5rem 0 0; padding: .7rem .9rem; overflow-x: auto; border: 1px solid var(--filet); border-radius: 6px; background: var(--pale); font: 400 .82rem/1.55 var(--mono); }
+  .requete { margin-top: .9rem; }
+  .requete label { font-size: .9rem; color: var(--gris); }
+  textarea.sql { font: 400 .88rem/1.5 var(--mono); min-height: 6.5rem; tab-size: 4; }
+  .requete .aide { font-size: .8rem; color: var(--gris); }
+  .retour[data-etat="info"] { border-left-color: var(--bleu); }
+  .retour .sgbd { display: block; margin-top: .3rem; font: .8rem var(--mono); color: var(--gris); overflow-wrap: anywhere; }
+  details.solution { margin-top: .7rem; }
+  details.solution > summary { display: inline-block; cursor: pointer; color: var(--bleu); border: 1px solid var(--bleu); border-radius: 6px; padding: .4rem 1rem; font-weight: 600; font-size: .92rem; list-style: none; }
+  details.solution > summary::-webkit-details-marker { display: none; }
+  details.solution[open] > summary { margin-bottom: .2rem; }
+  details.solution .corps-solution { padding: .2rem 0 0; }
+  details.solution p { margin-top: .5rem; font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="entete">
+    <h1>Ce que la base sait des poseurs — s’entraîner</h1>
+    <span class="reperes">UE8 SIG · 2.3 · cas 2</span>
+  </header>
+  <p class="intro">Refaites le cas pratique, puis vérifiez : la page compare vos réponses à la correction et vous dit pourquoi. Rien n’est enregistré — rechargez la page ou cliquez sur « Tout recommencer ». Vos requêtes s’exécutent dans votre navigateur, sur une copie de la base Vasseur : rien n’est modifié en ligne, et chaque exécution repart d’une base neuve. C’est le résultat qui est jugé : une requête juste, écrite autrement que le corrigé, est acceptée.</p>
+  <noscript>
+    <p class="sans-js">Cette page a besoin de JavaScript pour corriger vos réponses. Sans lui, lisez l’énoncé ci-dessous et comparez avec la correction : <a href="/static/corrections/correction-2-3-cas-2-ce-que-la-base-sait-des-poseurs.pdf">Télécharger la correction (PDF)</a></p>
+  </noscript>
+
+  <p class="consigne" style="margin-top:1.2rem">Sur la base de Menuiseries Vasseur, écrivez les requêtes répondant aux besoins suivants. <strong>Une requête par question, en syntaxe SQL-92.</strong></p>
+  <div class="cadre-modele" tabindex="0" aria-label="Le schéma de la base">
+<pre class="modele"><b>CLIENT</b>     (<u>id_client</u>, nom_client, categorie, ville, date_creation)
+<b>CHANTIER</b>   (<u>id_chantier</u>, #id_client, ville_chantier, date_debut, date_fin, montant_ht)
+<b>PRODUIT</b>    (<u>ref_produit</u>, designation, matiere, prix_ht)
+<b>POSER</b>      (<u>#id_chantier</u>, <u>#ref_produit</u>, quantite)
+<b>SALARIE</b>    (<u>id_salarie</u>, nom_salarie, prenom_salarie, fonction, site, date_embauche)
+<b>INTERVENIR</b> (<u>#id_chantier</u>, <u>#id_salarie</u>, <u>date_intervention</u>, nb_heures)</pre>
+  </div>
+
+  <section class="mission" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span> Les salariés de Tours</h2>
+    <p class="question">Les salariés du site de Tours : nom, prénom, fonction.</p>
+    <div class="requete" data-requete="r1">
+      <label for="sql-r1">Votre requête</label>
+      <textarea id="sql-r1" class="sql" data-sql="r1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r1">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r1" aria-live="polite" hidden></p>
+      <div data-resultat="r1" hidden></div>
+      <details class="solution" data-solution="r1"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT nom_salarie, prenom_salarie, fonction
+FROM   salarie
+WHERE  site = &#x27;Tours&#x27; ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>6 lignes</caption><thead><tr><th>nom_salarie</th><th>prenom_salarie</th><th>fonction</th></tr></thead><tbody><tr><td>Belkacem</td><td>Sofiane</td><td>responsable administratif</td></tr><tr><td>Perrot</td><td>Nadia</td><td>responsable atelier</td></tr><tr><td>Lemoine</td><td>Thomas</td><td>technicien informatique</td></tr><tr><td>Mercier</td><td>Yann</td><td>poseur</td></tr><tr><td>Aubry</td><td>Léa</td><td>poseuse</td></tr><tr><td>Vasseur</td><td>Camille</td><td>gérante</td></tr></tbody></table></div><p>Six salariés : seule Élodie Fournier est à Blois.</p></div></details>
+    </div>
+  </section>
+  <section class="mission" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span> Les chantiers commencés en 2026</h2>
+    <p class="question">Les chantiers commencés en 2026 : numéro, ville, date de début, montant.</p>
+    <div class="requete" data-requete="r2">
+      <label for="sql-r2">Votre requête</label>
+      <textarea id="sql-r2" class="sql" data-sql="r2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r2">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r2" aria-live="polite" hidden></p>
+      <div data-resultat="r2" hidden></div>
+      <details class="solution" data-solution="r2"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT id_chantier, ville_chantier, date_debut, montant_ht
+FROM   chantier
+WHERE  date_debut &gt;= &#x27;2026-01-01&#x27; ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>5 lignes</caption><thead><tr><th>id_chantier</th><th>ville_chantier</th><th>date_debut</th><th>montant_ht</th></tr></thead><tbody><tr><td class="n">102</td><td>Blois</td><td>2026-01-12</td><td class="n">61 200,00</td></tr><tr><td class="n">106</td><td>Chambray-lès-Tours</td><td>2026-02-02</td><td class="n">96 750,00</td></tr><tr><td class="n">107</td><td>Amboise</td><td>2026-03-09</td><td class="n">12 300,00</td></tr><tr><td class="n">109</td><td>Tours</td><td>2026-04-06</td><td class="n">5 400,00</td></tr><tr><td class="n">110</td><td>Blois</td><td>2026-02-16</td><td class="n">14 750,00</td></tr></tbody></table></div><p>Cinq chantiers. La comparaison fonctionne parce que les dates sont écrites année-mois-jour : dans cet ordre, l’ordre alphabétique est aussi l’ordre chronologique.</p></div></details>
+    </div>
+  </section>
+  <section class="mission" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span> Les communes qui contiennent « Tours »</h2>
+    <p class="question">Les chantiers situés dans une commune dont le nom contient « Tours » : numéro, ville, montant. Dites pourquoi <code>ville_chantier = 'Tours'</code> ne répond pas à la question.</p>
+    <div class="requete" data-requete="r3">
+      <label for="sql-r3">Votre requête</label>
+      <textarea id="sql-r3" class="sql" data-sql="r3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r3">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r3" aria-live="polite" hidden></p>
+      <div data-resultat="r3" hidden></div>
+      <details class="solution" data-solution="r3"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT id_chantier, ville_chantier, montant_ht
+FROM   chantier
+WHERE  ville_chantier LIKE &#x27;%Tours%&#x27; ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>5 lignes</caption><thead><tr><th>id_chantier</th><th>ville_chantier</th><th>montant_ht</th></tr></thead><tbody><tr><td class="n">103</td><td>Joué-lès-Tours</td><td class="n">47 800,00</td></tr><tr><td class="n">104</td><td>Tours</td><td class="n">8 900,00</td></tr><tr><td class="n">105</td><td>Tours</td><td class="n">128 400,00</td></tr><tr><td class="n">106</td><td>Chambray-lès-Tours</td><td class="n">96 750,00</td></tr><tr><td class="n">109</td><td>Tours</td><td class="n">5 400,00</td></tr></tbody></table></div><p>Cinq chantiers, dont Joué-lès-Tours et Chambray-lès-Tours : LIKE avec % avant et après retient toute ville qui contient le mot.</p></div></details>
+    </div>
+    <p class="consigne etiquette"><code>ville_chantier = 'Tours'</code> ne répond pas à la question, parce que :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="q3" data-o="exacte" aria-pressed="false">L’égalité exige la chaîne exacte</button><button type="button" class="choix" data-q="q3" data-o="accents" aria-pressed="false">Le SGBD ne connaît pas les accents</button><button type="button" class="choix" data-q="q3" data-o="reserve" aria-pressed="false">« Tours » est un mot réservé du SQL</button></div>
+    <p class="retour" data-retour="q3" aria-live="polite" hidden></p>
+  </section>
+  <section class="mission" aria-labelledby="t4">
+    <h2 id="t4"><span class="num">4</span> Chaque intervention, avec le salarié</h2>
+    <p class="question">Pour chaque intervention : nom et prénom du salarié, numéro du chantier, date et nombre d’heures.</p>
+    <div class="requete" data-requete="r4">
+      <label for="sql-r4">Votre requête</label>
+      <textarea id="sql-r4" class="sql" data-sql="r4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r4">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r4" aria-live="polite" hidden></p>
+      <div data-resultat="r4" hidden></div>
+      <details class="solution" data-solution="r4"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT     s.nom_salarie, s.prenom_salarie, i.id_chantier,
+           i.date_intervention, i.nb_heures
+FROM       intervenir i
+INNER JOIN salarie s ON i.id_salarie = s.id_salarie ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>12 lignes</caption><thead><tr><th>nom_salarie</th><th>prenom_salarie</th><th>id_chantier</th><th>date_intervention</th><th>nb_heures</th></tr></thead><tbody><tr><td>Mercier</td><td>Yann</td><td class="n">101</td><td>2025-09-02</td><td class="n">7</td></tr><tr><td>Mercier</td><td>Yann</td><td class="n">101</td><td>2025-09-03</td><td class="n">7</td></tr><tr><td>Aubry</td><td>Léa</td><td class="n">101</td><td>2025-09-03</td><td class="n">6,5</td></tr><tr><td>Mercier</td><td>Yann</td><td class="n">103</td><td>2025-10-07</td><td class="n">8</td></tr><tr><td>Aubry</td><td>Léa</td><td class="n">103</td><td>2025-10-08</td><td class="n">7,5</td></tr><tr><td>Aubry</td><td>Léa</td><td class="n">104</td><td>2025-11-04</td><td class="n">4</td></tr><tr><td>Mercier</td><td>Yann</td><td class="n">105</td><td>2025-06-17</td><td class="n">8</td></tr><tr><td>Mercier</td><td>Yann</td><td class="n">105</td><td>2025-06-18</td><td class="n">8</td></tr><tr><td>Aubry</td><td>Léa</td><td class="n">105</td><td>2025-06-18</td><td class="n">7</td></tr><tr><td>Mercier</td><td>Yann</td><td class="n">108</td><td>2025-08-26</td><td class="n">6</td></tr><tr><td>Aubry</td><td>Léa</td><td class="n">110</td><td>2026-02-17</td><td class="n">7,5</td></tr><tr><td>Aubry</td><td>Léa</td><td class="n">110</td><td>2026-02-18</td><td class="n">5</td></tr></tbody></table></div><p>Douze lignes : une par intervention.</p></div></details>
+    </div>
+  </section>
+  <section class="mission" aria-labelledby="t5">
+    <h2 id="t5"><span class="num">5</span> Les interventions à Blois</h2>
+    <p class="question">Les interventions réalisées sur les chantiers de Blois : nom du salarié, date et nombre d’heures.</p>
+    <div class="requete" data-requete="r5">
+      <label for="sql-r5">Votre requête</label>
+      <textarea id="sql-r5" class="sql" data-sql="r5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r5">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r5" aria-live="polite" hidden></p>
+      <div data-resultat="r5" hidden></div>
+      <details class="solution" data-solution="r5"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT     s.nom_salarie, i.date_intervention, i.nb_heures
+FROM       intervenir i
+INNER JOIN salarie  s  ON i.id_salarie  = s.id_salarie
+INNER JOIN chantier ch ON i.id_chantier = ch.id_chantier
+WHERE      ch.ville_chantier = &#x27;Blois&#x27; ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>5 lignes</caption><thead><tr><th>nom_salarie</th><th>date_intervention</th><th>nb_heures</th></tr></thead><tbody><tr><td>Mercier</td><td>2025-09-02</td><td class="n">7</td></tr><tr><td>Mercier</td><td>2025-09-03</td><td class="n">7</td></tr><tr><td>Aubry</td><td>2025-09-03</td><td class="n">6,5</td></tr><tr><td>Aubry</td><td>2026-02-17</td><td class="n">7,5</td></tr><tr><td>Aubry</td><td>2026-02-18</td><td class="n">5</td></tr></tbody></table></div><p>Chantiers 101 et 110. Le chantier 102, à Blois aussi, n’a encore aucune intervention enregistrée.</p></div></details>
+    </div>
+  </section>
+  <section class="mission" aria-labelledby="t6">
+    <h2 id="t6"><span class="num">6</span> L’aluminium chez Rivière & Fils</h2>
+    <p class="question">Les produits en aluminium posés sur les chantiers de Rivière & Fils : numéro du chantier, désignation et quantité.</p>
+    <div class="requete" data-requete="r6">
+      <label for="sql-r6">Votre requête</label>
+      <textarea id="sql-r6" class="sql" data-sql="r6" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r6">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r6" aria-live="polite" hidden></p>
+      <div data-resultat="r6" hidden></div>
+      <details class="solution" data-solution="r6"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT     ch.id_chantier, p.designation, po.quantite
+FROM       client c
+INNER JOIN chantier ch ON c.id_client    = ch.id_client
+INNER JOIN poser    po ON ch.id_chantier = po.id_chantier
+INNER JOIN produit  p  ON po.ref_produit = p.ref_produit
+WHERE      c.nom_client = &#x27;Rivière &amp; Fils&#x27;
+AND        p.matiere = &#x27;aluminium&#x27; ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>3 lignes</caption><thead><tr><th>id_chantier</th><th>designation</th><th>quantite</th></tr></thead><tbody><tr><td class="n">101</td><td>Fenêtre 2 vantaux</td><td class="n">38</td></tr><tr><td class="n">101</td><td>Porte-fenêtre</td><td class="n">6</td></tr><tr><td class="n">102</td><td>Fenêtre 2 vantaux</td><td class="n">24</td></tr></tbody></table></div><p>Quatre tables, trois conditions de jointure : le chemin tracé au cas 2.3-1. Les 12 fenêtres PVC du chantier 102 sont écartées par la condition sur la matière.</p></div></details>
+    </div>
+  </section>
+  <section class="mission" aria-labelledby="t7">
+    <h2 id="t7"><span class="num">7</span> Question de réflexion</h2>
+    <p class="question">La requête 4 fait-elle apparaître les salariés qui ne sont jamais intervenus sur un chantier ? Justifiez, et écrivez la requête qui les fait apparaître.</p>
+    <p class="consigne">La requête 4 les fait-elle apparaître ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="q7" data-o="oui" aria-pressed="false">Oui</button><button type="button" class="choix" data-q="q7" data-o="non" aria-pressed="false">Non</button></div>
+    <p class="retour" data-retour="q7" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">La requête qui fait apparaître les salariés jamais intervenus :</p>
+    <div class="requete" data-requete="r7">
+      <label for="sql-r7">Votre requête</label>
+      <textarea id="sql-r7" class="sql" data-sql="r7" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="barre"><button type="button" class="action" data-executer="r7">Exécuter et vérifier</button><span class="aide">ou Ctrl + Entrée</span></div>
+      <p class="retour" data-retour="r7" aria-live="polite" hidden></p>
+      <div data-resultat="r7" hidden></div>
+      <details class="solution" data-solution="r7"><summary>Voir la requête du corrigé</summary><div class="corps-solution">
+<pre class="sql">SELECT          s.nom_salarie, s.prenom_salarie
+FROM            salarie s
+LEFT OUTER JOIN intervenir i ON s.id_salarie = i.id_salarie
+WHERE           i.id_chantier IS NULL ;</pre>
+      <div class="cadre-extrait" tabindex="0"><table class="extrait brut"><caption>5 lignes</caption><thead><tr><th>nom_salarie</th><th>prenom_salarie</th></tr></thead><tbody><tr><td>Belkacem</td><td>Sofiane</td></tr><tr><td>Perrot</td><td>Nadia</td></tr><tr><td>Lemoine</td><td>Thomas</td></tr><tr><td>Fournier</td><td>Élodie</td></tr><tr><td>Vasseur</td><td>Camille</td></tr></tbody></table></div><p>Cinq salariés sur sept. Le signal de l’énoncé : « jamais intervenus », soit « et ceux qui n’en ont pas ».</p></div></details>
+    </div>
+  </section>
+
+  <div class="fin"><button type="button" class="action discret" data-recommencer>Tout recommencer</button></div>
+</main>
+
+<script type="application/json" id="corrige">
+{
+ "listes": {},
+ "choix": {
+  "q3": {
+   "bonnes": [
+    "exacte"
+   ],
+   "retours": {
+    "exacte": "= 'Tours' ne retient que les trois chantiers de la ville de Tours (104, 105, 109). LIKE '%Tours%' retient toute ville qui contient le mot, à n’importe quelle position.",
+    "accents": "Les accents ne sont pas en cause : l’égalité compare la chaîne entière, et « Joué-lès-Tours » n’est pas « Tours ».",
+    "reserve": "Entre apostrophes, 'Tours' est une simple chaîne de caractères. C’est l’égalité qui exige la chaîne exacte."
+   }
+  },
+  "q7": {
+   "bonnes": [
+    "non"
+   ],
+   "retours": {
+    "oui": "La jointure interne ne garde que les lignes qui ont une correspondance des deux côtés : un salarié sans intervention disparaît.",
+    "non": "La jointure interne ne garde que ce qui correspond des deux côtés : cinq salariés sur sept disparaissent. Il faut une jointure externe qui part de SALARIE."
+   }
+  }
+ },
+ "nombres": {},
+ "requetes": {
+  "r1": {
+   "type": "select",
+   "corrige": "SELECT nom_salarie, prenom_salarie, fonction\nFROM   salarie\nWHERE  site = 'Tours' ;",
+   "juste": "Six salariés : seule Élodie Fournier est à Blois.",
+   "retours": [
+    {
+     "si": {
+      "lignes": 7
+     },
+     "dire": "Les sept salariés sont là : il manque la restriction sur le site."
+    },
+    {
+     "si": {
+      "colonnes": 6
+     },
+     "dire": "La question demande le nom, le prénom et la fonction : choisissez ces colonnes (une projection), pas l’étoile."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "nom_salarie",
+      "prenom_salarie",
+      "fonction"
+     ],
+     "lignes": [
+      [
+       "Belkacem",
+       "Sofiane",
+       "responsable administratif"
+      ],
+      [
+       "Perrot",
+       "Nadia",
+       "responsable atelier"
+      ],
+      [
+       "Lemoine",
+       "Thomas",
+       "technicien informatique"
+      ],
+      [
+       "Mercier",
+       "Yann",
+       "poseur"
+      ],
+      [
+       "Aubry",
+       "Léa",
+       "poseuse"
+      ],
+      [
+       "Vasseur",
+       "Camille",
+       "gérante"
+      ]
+     ]
+    }
+   ]
+  },
+  "r2": {
+   "type": "select",
+   "corrige": "SELECT id_chantier, ville_chantier, date_debut, montant_ht\nFROM   chantier\nWHERE  date_debut >= '2026-01-01' ;",
+   "juste": "Cinq chantiers. La comparaison fonctionne parce que les dates sont écrites année-mois-jour : dans cet ordre, l’ordre alphabétique est aussi l’ordre chronologique.",
+   "retours": [
+    {
+     "si": {
+      "lignes": 10
+     },
+     "dire": "Les dix chantiers sont là. Vos dates sont-elles écrites 'AAAA-MM-JJ' ? '01/01/2026' laisse tout passer : la comparaison se fait caractère par caractère."
+    },
+    {
+     "si": {
+      "lignes": 0,
+      "texte": "=\\s*'2026'"
+     },
+     "dire": "= '2026' exige la chaîne exacte : aucune date n’est égale à « 2026 ». Comparez à '2026-01-01'."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "id_chantier",
+      "ville_chantier",
+      "date_debut",
+      "montant_ht"
+     ],
+     "lignes": [
+      [
+       102,
+       "Blois",
+       "2026-01-12",
+       61200.0
+      ],
+      [
+       106,
+       "Chambray-lès-Tours",
+       "2026-02-02",
+       96750.0
+      ],
+      [
+       107,
+       "Amboise",
+       "2026-03-09",
+       12300.0
+      ],
+      [
+       109,
+       "Tours",
+       "2026-04-06",
+       5400.0
+      ],
+      [
+       110,
+       "Blois",
+       "2026-02-16",
+       14750.0
+      ]
+     ]
+    }
+   ]
+  },
+  "r3": {
+   "type": "select",
+   "corrige": "SELECT id_chantier, ville_chantier, montant_ht\nFROM   chantier\nWHERE  ville_chantier LIKE '%Tours%' ;",
+   "juste": "Cinq chantiers, dont Joué-lès-Tours et Chambray-lès-Tours : LIKE avec % avant et après retient toute ville qui contient le mot.",
+   "retours": [
+    {
+     "si": {
+      "lignes": 3
+     },
+     "dire": "Joué-lès-Tours et Chambray-lès-Tours manquent : = 'Tours' exige la chaîne exacte, et 'Tours%' ne retient que ce qui commence par « Tours ». Il faut % avant et après."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "id_chantier",
+      "ville_chantier",
+      "montant_ht"
+     ],
+     "lignes": [
+      [
+       103,
+       "Joué-lès-Tours",
+       47800.0
+      ],
+      [
+       104,
+       "Tours",
+       8900.0
+      ],
+      [
+       105,
+       "Tours",
+       128400.0
+      ],
+      [
+       106,
+       "Chambray-lès-Tours",
+       96750.0
+      ],
+      [
+       109,
+       "Tours",
+       5400.0
+      ]
+     ]
+    }
+   ]
+  },
+  "r4": {
+   "type": "select",
+   "corrige": "SELECT     s.nom_salarie, s.prenom_salarie, i.id_chantier,\n           i.date_intervention, i.nb_heures\nFROM       intervenir i\nINNER JOIN salarie s ON i.id_salarie = s.id_salarie ;",
+   "juste": "Douze lignes : une par intervention.",
+   "retours": [
+    {
+     "si": {
+      "lignes": 84
+     },
+     "dire": "84 lignes = 12 interventions × 7 salariés : c’est le produit cartésien. Il manque la condition de jointure (ON i.id_salarie = s.id_salarie)."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "nom_salarie",
+      "prenom_salarie",
+      "id_chantier",
+      "date_intervention",
+      "nb_heures"
+     ],
+     "lignes": [
+      [
+       "Mercier",
+       "Yann",
+       101,
+       "2025-09-02",
+       7.0
+      ],
+      [
+       "Mercier",
+       "Yann",
+       101,
+       "2025-09-03",
+       7.0
+      ],
+      [
+       "Aubry",
+       "Léa",
+       101,
+       "2025-09-03",
+       6.5
+      ],
+      [
+       "Mercier",
+       "Yann",
+       103,
+       "2025-10-07",
+       8.0
+      ],
+      [
+       "Aubry",
+       "Léa",
+       103,
+       "2025-10-08",
+       7.5
+      ],
+      [
+       "Aubry",
+       "Léa",
+       104,
+       "2025-11-04",
+       4.0
+      ],
+      [
+       "Mercier",
+       "Yann",
+       105,
+       "2025-06-17",
+       8.0
+      ],
+      [
+       "Mercier",
+       "Yann",
+       105,
+       "2025-06-18",
+       8.0
+      ],
+      [
+       "Aubry",
+       "Léa",
+       105,
+       "2025-06-18",
+       7.0
+      ],
+      [
+       "Mercier",
+       "Yann",
+       108,
+       "2025-08-26",
+       6.0
+      ],
+      [
+       "Aubry",
+       "Léa",
+       110,
+       "2026-02-17",
+       7.5
+      ],
+      [
+       "Aubry",
+       "Léa",
+       110,
+       "2026-02-18",
+       5.0
+      ]
+     ]
+    }
+   ]
+  },
+  "r5": {
+   "type": "select",
+   "corrige": "SELECT     s.nom_salarie, i.date_intervention, i.nb_heures\nFROM       intervenir i\nINNER JOIN salarie  s  ON i.id_salarie  = s.id_salarie\nINNER JOIN chantier ch ON i.id_chantier = ch.id_chantier\nWHERE      ch.ville_chantier = 'Blois' ;",
+   "juste": "Chantiers 101 et 110. Le chantier 102, à Blois aussi, n’a encore aucune intervention enregistrée.",
+   "retours": [
+    {
+     "si": {
+      "lignes": 0,
+      "texte": "site"
+     },
+     "dire": "Le site est l’agence du salarié : c’est la ville du chantier qu’on filtre (ch.ville_chantier = 'Blois')."
+    },
+    {
+     "si": {
+      "lignes": 12
+     },
+     "dire": "Les douze interventions sont là : il manque la restriction sur la ville du chantier."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "nom_salarie",
+      "date_intervention",
+      "nb_heures"
+     ],
+     "lignes": [
+      [
+       "Mercier",
+       "2025-09-02",
+       7.0
+      ],
+      [
+       "Mercier",
+       "2025-09-03",
+       7.0
+      ],
+      [
+       "Aubry",
+       "2025-09-03",
+       6.5
+      ],
+      [
+       "Aubry",
+       "2026-02-17",
+       7.5
+      ],
+      [
+       "Aubry",
+       "2026-02-18",
+       5.0
+      ]
+     ]
+    }
+   ]
+  },
+  "r6": {
+   "type": "select",
+   "corrige": "SELECT     ch.id_chantier, p.designation, po.quantite\nFROM       client c\nINNER JOIN chantier ch ON c.id_client    = ch.id_client\nINNER JOIN poser    po ON ch.id_chantier = po.id_chantier\nINNER JOIN produit  p  ON po.ref_produit = p.ref_produit\nWHERE      c.nom_client = 'Rivière & Fils'\nAND        p.matiere = 'aluminium' ;",
+   "juste": "Quatre tables, trois conditions de jointure : le chemin tracé au cas 2.3-1. Les 12 fenêtres PVC du chantier 102 sont écartées par la condition sur la matière.",
+   "retours": [
+    {
+     "si": {
+      "lignes": 4,
+      "contient": [
+       102,
+       12
+      ]
+     },
+     "dire": "Les 12 F-510 en PVC du chantier 102 restent : il manque la condition sur la matière."
+    },
+    {
+     "si": {
+      "lignesPlusDe": 4,
+      "texte": "\\bOR\\b"
+     },
+     "dire": "OR au lieu de AND ? Les deux conditions doivent être vraies ensemble."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "id_chantier",
+      "designation",
+      "quantite"
+     ],
+     "lignes": [
+      [
+       101,
+       "Fenêtre 2 vantaux",
+       38
+      ],
+      [
+       101,
+       "Porte-fenêtre",
+       6
+      ],
+      [
+       102,
+       "Fenêtre 2 vantaux",
+       24
+      ]
+     ]
+    }
+   ]
+  },
+  "r7": {
+   "type": "select",
+   "corrige": "SELECT          s.nom_salarie, s.prenom_salarie\nFROM            salarie s\nLEFT OUTER JOIN intervenir i ON s.id_salarie = i.id_salarie\nWHERE           i.id_chantier IS NULL ;",
+   "juste": "Cinq salariés sur sept. Le signal de l’énoncé : « jamais intervenus », soit « et ceux qui n’en ont pas ».",
+   "retours": [
+    {
+     "si": {
+      "lignes": 0
+     },
+     "dire": "La jointure interne a déjà écarté ces salariés avant le WHERE : il faut une jointure externe qui part de SALARIE (LEFT OUTER JOIN)."
+    }
+   ],
+   "avant": [],
+   "remarques": [],
+   "attendus": [
+    {
+     "colonnes": [
+      "nom_salarie",
+      "prenom_salarie"
+     ],
+     "lignes": [
+      [
+       "Belkacem",
+       "Sofiane"
+      ],
+      [
+       "Perrot",
+       "Nadia"
+      ],
+      [
+       "Lemoine",
+       "Thomas"
+      ],
+      [
+       "Fournier",
+       "Élodie"
+      ],
+      [
+       "Vasseur",
+       "Camille"
+      ]
+     ]
+    },
+    {
+     "colonnes": [
+      "nom_salarie"
+     ],
+     "lignes": [
+      [
+       "Belkacem"
+      ],
+      [
+       "Perrot"
+      ],
+      [
+       "Lemoine"
+      ],
+      [
+       "Fournier"
+      ],
+      [
+       "Vasseur"
+      ]
+     ]
+    },
+    {
+     "colonnes": [
+      "nom_salarie",
+      "prenom_salarie",
+      "fonction"
+     ],
+     "lignes": [
+      [
+       "Belkacem",
+       "Sofiane",
+       "responsable administratif"
+      ],
+      [
+       "Perrot",
+       "Nadia",
+       "responsable atelier"
+      ],
+      [
+       "Lemoine",
+       "Thomas",
+       "technicien informatique"
+      ],
+      [
+       "Fournier",
+       "Élodie",
+       "assistante commerciale"
+      ],
+      [
+       "Vasseur",
+       "Camille",
+       "gérante"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = JSON.parse(document.getElementById("corrige").textContent);
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function effacer(li) {
+    li.removeAttribute("data-etat");
+    var j = $(".justification", li);
+    j.hidden = true;
+    j.textContent = "";
+  }
+  function juger(li, etat, marque, retour) {
+    li.setAttribute("data-etat", etat);
+    var j = $(".justification", li);
+    j.textContent = "";
+    j.appendChild(document.createTextNode(marque + " "));
+    var corps = document.createElement("span");
+    corps.className = "corps";
+    corps.textContent = retour;
+    j.appendChild(corps);
+    j.hidden = false;
+  }
+  function presser(groupe, bouton) {
+    $$("button", groupe).forEach(function (b) { b.setAttribute("aria-pressed", b === bouton ? "true" : "false"); });
+  }
+  function dire(cle, etat, texte, sgbd) {
+    var r = $('[data-retour="' + cle + '"]');
+    if (etat) r.setAttribute("data-etat", etat); else r.removeAttribute("data-etat");
+    r.textContent = texte;
+    if (sgbd) {
+      var s = document.createElement("span");
+      s.className = "sgbd";
+      s.textContent = "Message du SGBD : " + sgbd;
+      r.appendChild(s);
+    }
+    r.hidden = false;
+  }
+
+  // Listes : chaque ligne a juger, un bouton Verifier par liste
+  $$("li[data-item]").forEach(function (li) {
+    $$("button[data-verdict]", li).forEach(function (b) {
+      b.addEventListener("click", function () {
+        li.dataset.choix = b.dataset.verdict;
+        presser($(".verdicts", li), b);
+        effacer(li);
+      });
+    });
+  });
+  $$("button[data-verifier]").forEach(function (bouton) {
+    var cle = bouton.dataset.verifier, L = C.listes[cle];
+    bouton.addEventListener("click", function () {
+      var justes = 0;
+      L.items.forEach(function (it) {
+        var li = $('li[data-item="' + cle + ":" + it.id + '"]'), c = li.dataset.choix;
+        if (!c) {
+          li.setAttribute("data-etat", "vide");
+          var j = $(".justification", li);
+          j.textContent = "– Sans réponse : choisissez, puis vérifiez à nouveau.";
+          j.hidden = false;
+        } else if (c !== it.bon) juger(li, "faux", "✗", "Attendu : " + L.options[it.bon] + ". " + it.justification);
+        else { juger(li, "juste", "✓", it.justification); justes++; }
+      });
+      $('[data-score="' + cle + '"]').textContent = justes + "/" + L.items.length;
+    });
+  });
+
+  // Choix : une ou plusieurs bonnes reponses, retour immediat
+  $$("button[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.dataset.q, cfg = C.choix[q];
+      presser(b.parentNode, b);
+      var bon = cfg.bonnes.indexOf(b.dataset.o) >= 0;
+      dire(q, bon ? "juste" : "faux", (bon ? "✓ " : "✗ ") + cfg.retours[b.dataset.o]);
+    });
+  });
+
+  // Nombres : virgule, espaces et unite toleres
+  function lire(v) {
+    var s = String(v).replace(/[a-zà-ÿ€]+/gi, "").replace(/[\s  ]/g, "").replace(",", ".");
+    return s === "" ? null : Number(s);
+  }
+  $$("button[data-verifier-nombre]").forEach(function (b) {
+    var cle = b.dataset.verifierNombre, n = C.nombres[cle], champ = $('[data-nombre="' + cle + '"]');
+    champ.addEventListener("input", function () { var r = $('[data-retour="' + cle + '"]'); r.hidden = true; r.removeAttribute("data-etat"); });
+    champ.addEventListener("keydown", function (ev) { if (ev.key === "Enter") b.click(); });
+    b.addEventListener("click", function () {
+      var v = lire(champ.value);
+      if (v === null || isNaN(v)) return dire(cle, "faux", "✗ Saisissez un nombre.");
+      if (Math.abs(v - n.bon) < 0.005) return dire(cle, "juste", "✓ " + n.juste);
+      var k = String(v);
+      dire(cle, "faux", "✗ " + (n.retours[k] ? n.retours[k] + " " : "") + n.faux);
+    });
+  });
+
+  // Reponses a reveler
+  $$("button[data-voir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $('[data-reponse="' + b.dataset.voir + '"]').hidden = false;
+      b.setAttribute("aria-expanded", "true");
+    });
+  });
+
+  // ---------------------------------------------------------------------------------
+  // Requetes : la page execute la requete de l'etudiant avec sql.js et la compare.
+  // Le moteur (celui de la console du cours) n'est charge qu'au premier clic.
+  // ---------------------------------------------------------------------------------
+  var MOTEUR = "/static/sql/", TABLES = ["client", "chantier", "produit", "poser", "salarie", "intervenir"];
+  var promesse = null;
+  function chargerScript(url) {
+    return new Promise(function (ok, ko) {
+      var s = document.createElement("script");
+      s.src = url;
+      s.onload = function () { ok(); };
+      s.onerror = function () { ko(new Error("script introuvable")); };
+      document.head.appendChild(s);
+    });
+  }
+  function moteur() {
+    if (!promesse) {
+      promesse = (typeof window.initSqlJs === "function" ? Promise.resolve() : chargerScript(MOTEUR + "sql-wasm.js"))
+        .then(function () {
+          return Promise.all([
+            window.initSqlJs({ locateFile: function (f) { return MOTEUR + f; } }),
+            fetch(MOTEUR + "base-vasseur.sql").then(function (r) { if (!r.ok) throw new Error("base introuvable"); return r.text(); })
+          ]);
+        })
+        .then(function (t) { return { SQL: t[0], seed: t[1] }; })
+        .catch(function (err) {
+          promesse = null;               // la tentative suivante repart de zero
+          window.initSqlJs = undefined;  // glue neuve : Emscripten memorise l'echec du .wasm
+          throw err;
+        });
+    }
+    return promesse;
+  }
+  function neuve(M, avant) {
+    var db = new M.SQL.Database();
+    db.exec(M.seed);
+    db.exec("PRAGMA foreign_keys = ON;");
+    (avant || []).forEach(function (s) { db.exec(s); });
+    return db;
+  }
+  function total(db) { return db.exec("SELECT total_changes()")[0].values[0][0]; }
+  function executer(db, sql) {
+    var r = { res: null, err: null, n: 0 }, t0 = total(db);
+    try {
+      var it = db.iterateStatements(sql), st;
+      while (!(st = it.next()).done) {
+        var cols = st.value.getColumnNames(), vals = [];
+        while (st.value.step()) vals.push(st.value.get());
+        if (cols.length) r.res = { colonnes: cols, lignes: vals };
+      }
+    } catch (err) { r.err = String(err && err.message || err); }
+    r.n = total(db) - t0;
+    return r;
+  }
+
+  // Valeurs comparees : nombres a 0,01 pres (un nombre ecrit en texte vaut le nombre)
+  function norm(v) {
+    if (v === null || v === undefined) return "∅";
+    if (typeof v === "number") return "n" + Math.round(v * 100) / 100;
+    var s = String(v);
+    if (/^\s*-?\d+(\.\d+)?\s*$/.test(s)) return "n" + Math.round(Number(s) * 100) / 100;
+    return "s" + s;
+  }
+  function cles(lignes, perm) {
+    return lignes.map(function (l) { return perm.map(function (i) { return norm(l[i]); }).join("\u0001"); });
+  }
+  // Cherche une correspondance de colonnes (l'ordre des colonnes n'est pas juge) :
+  // renvoie {perm, ordreFaux} ou null.
+  function correspondre(att, res, ordre) {
+    var n = att.colonnes.length;
+    if (!res || res.colonnes.length !== n || res.lignes.length !== att.lignes.length) return null;
+    var ident = att.colonnes.map(function (_, i) { return i; });
+    var a = cles(att.lignes, ident), aTri = a.slice().sort();
+    var colA = ident.map(function (j) { return att.lignes.map(function (l) { return norm(l[j]); }).sort().join("\u0002"); });
+    var colS = ident.map(function (j) { return res.lignes.map(function (l) { return norm(l[j]); }).sort().join("\u0002"); });
+    var trouve = null, ordreFaux = false;
+    (function essayer(j, perm, pris) {
+      if (trouve) return;
+      if (j === n) {
+        var b = cles(res.lignes, perm);
+        if (b.slice().sort().join("\u0003") !== aTri.join("\u0003")) return;
+        if (ordre && b.join("\u0003") !== a.join("\u0003")) { ordreFaux = true; return; }
+        trouve = perm.slice();
+        return;
+      }
+      var cand = ident.filter(function (k) { return !pris[k] && colS[k] === colA[j]; });
+      if (cand.indexOf(j) > 0) { cand.splice(cand.indexOf(j), 1); cand.unshift(j); }
+      cand.forEach(function (k) { pris[k] = true; perm.push(k); essayer(j + 1, perm, pris); perm.pop(); pris[k] = false; });
+    })(0, [], {});
+    if (trouve) return { perm: trouve, permutee: trouve.some(function (k, i) { return k !== i; }) };
+    return ordreFaux ? { ordreFaux: true } : null;
+  }
+
+  function verifie(si, x) {
+    return Object.keys(si).every(function (k) {
+      var v = si[k];
+      switch (k) {
+        case "lignes": return x.lignes === v;
+        case "lignesPlusDe": return x.lignes !== null && x.lignes > v;
+        case "colonnes": return x.colonnes === v;
+        case "contient": return !!x.res && x.res.lignes.some(function (l) {
+          var vus = l.map(norm);
+          return v.every(function (w) { return vus.indexOf(norm(w)) >= 0; });
+        });
+        case "texte": return new RegExp(v, "i").test(x.sql);
+        case "pasTexte": return !new RegExp(v, "i").test(x.sql);
+        case "erreur": return !!x.err && new RegExp(v, "i").test(x.err);
+        case "modifiees": return !x.err && x.n === v;
+        case "ordre": return x.ordreFaux === v;
+      }
+      return false;
+    });
+  }
+  function regle(liste, x) {
+    for (var i = 0; i < (liste || []).length; i++) if (verifie(liste[i].si, x)) return liste[i];
+    return null;
+  }
+  var TRADUCTIONS = [
+    [/no such column: (\S+)/, "colonne inconnue : $1"],
+    [/no such table: (\S+)/, "table inconnue : $1"],
+    [/ambiguous column name: (\S+)/, "colonne ambiguë : $1 (précisez la table ou son alias)"],
+    [/near "(.*)": syntax error/, "erreur de syntaxe près de « $1 »"],
+    [/incomplete input/, "requête incomplète (une parenthèse ou une apostrophe non fermée ?)"],
+    [/unrecognized token: "?(.*?)"?$/, "symbole non reconnu : $1 (une apostrophe non fermée ?)"],
+    [/FOREIGN KEY constraint failed/, "refus au nom de l’intégrité référentielle (clé étrangère)"],
+    [/UNIQUE constraint failed: (\S+)/, "la clé primaire existe déjà ($1)"],
+    [/NOT NULL constraint failed: (\S+)/, "valeur obligatoire manquante : $1"],
+    [/(\d+) values for (\d+) columns/, "$1 valeurs pour $2 colonnes"],
+    [/misuse of aggregate/, "fonction d’agrégat mal placée (une condition sur un SUM ou un COUNT va dans le HAVING)"],
+    [/wrong number of arguments/, "mauvais nombre d’arguments dans une fonction"]
+  ];
+  function traduire(m) {
+    for (var i = 0; i < TRADUCTIONS.length; i++) if (TRADUCTIONS[i][0].test(m)) return m.replace(TRADUCTIONS[i][0], TRADUCTIONS[i][1]);
+    return m;
+  }
+  function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+  function fr(v) {
+    if (typeof v === "number") return v.toLocaleString("fr-FR", { maximumFractionDigits: 6 });
+    return String(v);
+  }
+  function afficher(cle, res) {
+    var z = $('[data-resultat="' + cle + '"]');
+    z.textContent = "";
+    if (!res) { z.hidden = true; return; }
+    var cadre = document.createElement("div"), t = document.createElement("table");
+    cadre.className = "cadre-extrait";
+    cadre.tabIndex = 0;
+    t.className = "extrait brut";
+    var cap = t.createCaption();
+    cap.textContent = "Votre résultat : " + pluriel(res.lignes.length, "ligne") + (res.lignes.length > 30 ? " (les 30 premières)" : "");
+    var tr = t.createTHead().insertRow();
+    res.colonnes.forEach(function (c) { var th = document.createElement("th"); th.textContent = c; tr.appendChild(th); });
+    var tb = t.createTBody();
+    res.lignes.slice(0, 30).forEach(function (l) {
+      var r = tb.insertRow();
+      l.forEach(function (v) {
+        var td = r.insertCell();
+        if (v === null) { td.className = "nul"; td.textContent = "NULL"; }
+        else { if (typeof v === "number") td.className = "n"; td.textContent = fr(v); }
+      });
+    });
+    cadre.appendChild(t);
+    z.appendChild(cadre);
+    z.hidden = false;
+  }
+  function etatBase(db) {
+    var o = {};
+    TABLES.forEach(function (t) {
+      var r = db.exec("SELECT * FROM " + t);
+      o[t] = r.length ? r[0].values.map(function (l) {
+        return { cle: l.map(norm).join("\u0001"), texte: "(" + l.map(function (v) { return v === null ? "NULL" : typeof v === "number" ? String(v) : "'" + v + "'"; }).join(", ") + ")" };
+      }) : [];
+    });
+    return o;
+  }
+  function ecarts(att, obt) {
+    var lignes = [];
+    TABLES.forEach(function (t) {
+      var a = att[t].map(function (x) { return x.cle; }), manque = [], trop = [], restants = a.slice();
+      obt[t].forEach(function (x) { var i = restants.indexOf(x.cle); if (i >= 0) restants.splice(i, 1); else trop.push(x.texte); });
+      var o = obt[t].map(function (x) { return x.cle; });
+      att[t].forEach(function (x) { var i = o.indexOf(x.cle); if (i >= 0) o.splice(i, 1); else manque.push(x.texte); });
+      if (manque.length) lignes.push("dans " + t.toUpperCase() + ", ligne attendue absente : " + manque.slice(0, 2).join(" ; "));
+      if (trop.length) lignes.push("dans " + t.toUpperCase() + ", ligne en trop ou différente : " + trop.slice(0, 2).join(" ; "));
+    });
+    return lignes;
+  }
+
+  function juger_select(Q, x) {
+    var trouve = null, ordreFaux = false;
+    if (x.err) {
+      var r0 = regle(Q.retours, x);
+      return ["faux", "✗ " + (r0 ? r0.dire : "Le SGBD refuse la requête : " + traduire(x.err) + "."), x.err];
+    }
+    if (!x.res) return ["faux", "✗ Votre requête ne renvoie aucun tableau : une requête d’extraction commence par SELECT."];
+    Q.attendus.forEach(function (att) {
+      if (trouve) return;
+      var m = correspondre(att, x.res, Q.ordre);
+      if (m && m.perm) trouve = m; else if (m && m.ordreFaux) ordreFaux = true;
+    });
+    x.ordreFaux = ordreFaux;
+    if (trouve) {
+      var rq = regle(Q.remarques, x);
+      if (rq && rq.etat === "faux") return ["faux", "✗ " + rq.dire];
+      var msg = rq ? "✓ " + rq.dire : "✓ Juste. " + Q.juste;
+      if (trouve.permutee) msg += " Vos colonnes ne sont pas dans l’ordre de l’énoncé : le résultat est le même.";
+      return ["juste", msg];
+    }
+    var rf = regle(Q.retours, x);
+    if (rf) return ["faux", "✗ " + rf.dire];
+    var A = Q.attendus[0];
+    if (x.colonnes === A.colonnes.length && x.lignes === A.lignes.length)
+      return ["faux", "✗ Le bon nombre de lignes et de colonnes, mais pas les mêmes valeurs : relisez vos conditions."];
+    return ["faux", "✗ Votre résultat compte " + pluriel(x.lignes, "ligne") + " et " + pluriel(x.colonnes, "colonne") +
+      " ; celui attendu, " + pluriel(A.lignes.length, "ligne") + " et " + pluriel(A.colonnes.length, "colonne") + "."];
+  }
+  function juger_maj(Q, x, M) {
+    var dbE = neuve(M, Q.avant), rE = executer(dbE, Q.corrige), att = etatBase(dbE);
+    dbE.close();
+    if (x.err) {
+      var r0 = regle(Q.retours, x);
+      return ["faux", "✗ " + (r0 ? r0.dire : "Le SGBD refuse la requête : " + traduire(x.err) + "."), x.err];
+    }
+    var ec = ecarts(att, x.etat);
+    if (!ec.length) {
+      var rq = regle(Q.remarques, x);
+      if (rq && rq.etat === "faux") return ["faux", "✗ " + rq.dire];
+      return ["juste", rq ? "✓ " + rq.dire : "✓ Juste. " + Q.juste];
+    }
+    var rf = regle(Q.retours, x);
+    if (rf) return ["faux", "✗ " + rf.dire];
+    return ["faux", "✗ La base n’est pas dans l’état attendu : " + pluriel(x.n, "ligne") + " affectée" + (x.n > 1 ? "s" : "") +
+      " (attendu : " + rE.n + "). En détail : " + ec.slice(0, 2).join(" ; ") + "."];
+  }
+  function juger_refus(Q, x) {
+    var cible = new RegExp(Q.cible, "i").test(x.sql), efface = /\bDELETE\b/i.test(x.sql);
+    if (x.err && /FOREIGN KEY/i.test(x.err)) {
+      if (cible && efface) return ["juste", "✓ " + Q.juste, x.err];
+      return ["faux", "✗ Refusée, mais la question porte sur la suppression du produit " + Q.cible + ".", x.err];
+    }
+    if (x.err) return ["faux", "✗ Le SGBD refuse la requête, mais pour une autre raison : " + traduire(x.err) + ".", x.err];
+    if (x.n === 0) return ["faux", "✗ Aucune ligne supprimée : vérifiez la référence ('" + Q.cible + "', avec le tiret)."];
+    return ["faux", "✗ La base a accepté : " + pluriel(x.n, "ligne") + " affectée" + (x.n > 1 ? "s" : "") + ". La question porte sur le produit " + Q.cible + "."];
+  }
+
+  $$("button[data-executer]").forEach(function (b) {
+    var cle = b.dataset.executer, Q = C.requetes[cle], champ = $('[data-sql="' + cle + '"]');
+    champ.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); b.click(); } });
+    champ.addEventListener("input", function () {
+      champ.style.height = "auto";   // la zone grandit avec la requete
+      champ.style.height = Math.max(champ.scrollHeight + 2, 104) + "px";
+      var r = $('[data-retour="' + cle + '"]'); r.hidden = true; r.removeAttribute("data-etat");
+      afficher(cle, null);
+    });
+    b.addEventListener("click", function () {
+      var sql = champ.value.trim();
+      afficher(cle, null);
+      if (!sql) return dire(cle, "faux", "✗ Écrivez d’abord votre requête.");
+      b.disabled = true;
+      dire(cle, "info", "Exécution…");
+      moteur().then(function (M) {
+        var db = neuve(M, Q.avant), x = executer(db, sql);
+        x.sql = sql;
+        x.lignes = x.res ? x.res.lignes.length : null;
+        x.colonnes = x.res ? x.res.colonnes.length : null;
+        if (Q.type === "maj") x.etat = etatBase(db);
+        db.close();
+        var v = Q.type === "select" ? juger_select(Q, x) : Q.type === "maj" ? juger_maj(Q, x, M) : juger_refus(Q, x);
+        dire(cle, v[0], v[1], v[2]);
+        if (Q.type === "select") afficher(cle, x.res);
+      }).catch(function () {
+        dire(cle, "info", "Le moteur SQL ne se charge pas (page ouverte hors du site, ou connexion coupée). Comparez votre requête à celle du corrigé : « Voir la requête du corrigé », juste en dessous. Un nouveau clic refait une tentative.");
+      }).then(function () { b.disabled = false; });
+    });
+  });
+
+  // Tout recommencer
+  $("button[data-recommencer]").addEventListener("click", function () {
+    $$("li[data-item]").forEach(function (li) { delete li.dataset.choix; effacer(li); });
+    $$('[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    $$("[data-retour]").forEach(function (r) { r.removeAttribute("data-etat"); r.textContent = ""; r.hidden = true; });
+    $$("[data-score]").forEach(function (s) { s.textContent = ""; });
+    $$("input[data-nombre], textarea").forEach(function (t) { t.value = ""; t.style.height = ""; });
+    $$("[data-reponse]").forEach(function (r) { r.hidden = true; });
+    $$("[data-resultat]").forEach(function (r) { r.textContent = ""; r.hidden = true; });
+    $$("details.solution").forEach(function (d) { d.open = false; });
+    $$("button[data-voir]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    $$("input[type=checkbox]").forEach(function (c) { c.checked = false; });
+    window.scrollTo(0, 0);
+  });
+
+  // Typographie francaise : espaces insecables, y compris dans les retours affiches.
+  var typo = function (t) { return t.replace(/ ([:;?!»])/g, " $1").replace(/« /g, "« "); };
+  var passe = function (racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n, v;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest && n.parentNode.closest("script,style,pre,textarea,table.brut,.sgbd")) continue;
+      v = typo(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
+  passe(document.body);
+  new MutationObserver(function (l) {
+    l.forEach(function (m) { m.addedNodes.forEach(function (n) {
+      if (n.nodeType === 1) passe(n);
+      else if (n.nodeType === 3 && !(n.parentNode && n.parentNode.closest && n.parentNode.closest("pre,textarea,table.brut,.sgbd"))) {
+        var v = typo(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v;
+      }
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
