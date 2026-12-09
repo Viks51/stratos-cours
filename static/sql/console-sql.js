@@ -304,22 +304,46 @@ function equiper(pre) {
 
   const requete = () => (editeur.hidden ? code.textContent : editeur.value)
 
+  /**
+   * La zone d'edition prend la hauteur de son contenu, lignes repliees
+   * comprises (telephone, fenetre etroite), plus une ligne libre pour
+   * ecrire, et grandit pendant la saisie : l'etudiant n'a jamais a tirer
+   * la poignee. Au-dela de 70 % de l'ecran, elle defile.
+   */
+  function ajusterEditeur() {
+    if (editeur.hidden || !editeur.isConnected) return
+    try {
+      editeur.rows = 2
+      editeur.style.height = "auto"
+      const style = getComputedStyle(editeur)
+      const ligne = parseFloat(style.lineHeight) || 22
+      const bords = editeur.offsetHeight - editeur.clientHeight
+      const voulu = editeur.scrollHeight + bords + ligne
+      const max = Math.max(Math.round(window.innerHeight * 0.7), 8 * ligne)
+      editeur.style.height = Math.min(voulu, max) + "px"
+      editeur.style.overflowY = voulu > max ? "auto" : "hidden"
+    } catch {
+      /* sans importance : la zone garde sa taille par defaut */
+    }
+  }
+
   function ouvrirEditeur() {
     editeur.value = requete()
     editeur.hidden = false
     ancre.hidden = true
     bModifier.hidden = true
     bOrigine.hidden = false
-    const lignes = editeur.value.split("\n").length
-    editeur.rows = Math.min(Math.max(lignes + 1, 3), 20)
+    ajusterEditeur()
     editeur.focus()
   }
 
   bModifier.addEventListener("click", ouvrirEditeur)
+  editeur.addEventListener("input", ajusterEditeur)
+  window.addEventListener("resize", ajusterEditeur)
 
   bOrigine.addEventListener("click", () => {
     editeur.value = original
-    editeur.rows = Math.min(Math.max(original.split("\n").length + 1, 3), 20)
+    ajusterEditeur()
   })
 
   bReinit.addEventListener("click", async () => {
