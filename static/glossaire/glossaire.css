@@ -19,6 +19,12 @@ article a.internal.terme-glossaire {
   cursor: help;
 }
 
+/* Deja signale plus haut dans la section : plus de pointille, l'infobulle
+   reste au survol (glossaire.js, marquerLesRepetitions). */
+article a.internal.terme-glossaire.terme-glossaire-repete {
+  text-decoration: none;
+}
+
 article a.internal.terme-glossaire:hover,
 article a.internal.terme-glossaire:focus-visible {
   color: var(--secondary);

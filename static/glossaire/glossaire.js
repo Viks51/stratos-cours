@@ -255,11 +255,29 @@ function allumerLaLigneVisee() {
   }
 }
 
+// Le pointille ne signale un terme qu'a sa premiere apparition dans une
+// section (titre de niveau 2 ou 3) : repete a chaque ligne, il chargeait le
+// texte. Les apparitions suivantes gardent l'infobulle, sans le pointille
+// (glossaire.css). Lisibilite, lot A, 2026-12-09.
+function marquerLesRepetitions() {
+  let vus = new Set()
+  for (const el of document.querySelectorAll("article h2, article h3, article a.terme-glossaire")) {
+    if (el.tagName !== "A") {
+      vus = new Set()
+      continue
+    }
+    const terme = cle(decodeURIComponent(el.hash.slice(1)))
+    el.classList.toggle("terme-glossaire-repete", vus.has(terme))
+    vus.add(terme)
+  }
+}
+
 function equiperLaPage() {
   masquer()
   for (const a of document.querySelectorAll("article a.internal")) {
     if (!a.classList.contains("terme-glossaire") && estTermeGlossaire(a)) equiperLien(a)
   }
+  marquerLesRepetitions()
   allumerLaLigneVisee()
 }
 

@@ -150,3 +150,117 @@ p:has(> a.enonce-pdf):not(:has(> a.exercice, > a.correction-html, > a.correction
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* =====================================================================
+ * LISIBILITE DU COURS — lot A (2026-12-09, apercu demande par Baptiste)
+ * Mise en page seule : aucun texte du cours n'est touche.
+ * ===================================================================== */
+
+/* Largeur de lecture : 95 caracteres par ligne avant, environ 75 apres
+   (confort : 60 a 75). La colonne se centre entre les barres laterales ;
+   tableaux, consoles et encadres suivent la meme largeur. Quartz impose
+   min/max-width: 100 % a .center (meme specificite) : html la depasse.
+   Corps a 17 px sur grand ecran ; le telephone garde 16 px. */
+html .page > #quartz-body .center {
+  min-width: 0;
+  max-width: 41rem;
+}
+
+@media (min-width: 800px) {
+  article {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Une ligne de code trop longue pour la colonne defile dans son cadre au
+   lieu de deborder de la page (le bloc, sa console et leur largeur restent
+   alignes sur le texte). */
+article figure[data-rehype-pretty-code-figure],
+article figure[data-rehype-pretty-code-figure] > pre,
+article .console-sql {
+  max-width: 100%;
+  min-width: 0;
+}
+
+article figure[data-rehype-pretty-code-figure] > pre {
+  overflow-x: auto;
+}
+
+/* Idem pour un tableau ecrit en HTML brut, que Quartz n'enveloppe pas dans
+   son cadre defilant. */
+article table:not(.table-container > table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Hierarchie des titres : les intertitres de 4e niveau sont les vrais
+   reperes de lecture (18 a 26 par chapitre) ; ils faisaient la taille du
+   texte. Echelle 26 / 21 / 19 px, et de l'air au-dessus de chacun. */
+article h2 {
+  font-size: 1.6rem;
+  margin-top: 2.6rem;
+}
+
+article h3 {
+  font-size: 1.32rem;
+  margin-top: 2.2rem;
+}
+
+article h4 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  color: var(--dark);
+}
+
+/* Encadres : neuf couleurs ramenees a trois familles.
+   - bleu : ce qu'il faut savoir (rappel, definition, astuce, a retenir) ;
+   - neutre : la pratique (exemple, Vasseur, cas pratique, question) ;
+   - orange : attention (piege, erreur).
+   Fonds plus pales, titre un peu plus petit : le texte reprend le dessus. */
+.callout[data-callout],
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="abstract"],
+.callout[data-callout="tip"],
+.callout[data-callout="success"],
+.callout[data-callout="quote"] {
+  --color: #2058a8;
+  --border: #2058a82e;
+  --bg: #2058a808;
+}
+
+.callout[data-callout="example"],
+.callout[data-callout="question"] {
+  --color: #4a5563;
+  --border: #9ba6b455;
+  --bg: #9ba6b414;
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="danger"],
+.callout[data-callout="failure"],
+.callout[data-callout="bug"] {
+  --color: #a6520b;
+  --border: #d9770640;
+  --bg: #d977060d;
+}
+
+:root[saved-theme="dark"] .callout[data-callout] {
+  --color: #9cc0f2;
+}
+:root[saved-theme="dark"] .callout[data-callout="example"],
+:root[saved-theme="dark"] .callout[data-callout="question"] {
+  --color: #c2cad4;
+}
+:root[saved-theme="dark"] .callout[data-callout="warning"],
+:root[saved-theme="dark"] .callout[data-callout="danger"],
+:root[saved-theme="dark"] .callout[data-callout="failure"],
+:root[saved-theme="dark"] .callout[data-callout="bug"] {
+  --color: #f0a35e;
+}
+
+.callout > .callout-title {
+  font-size: 0.95em;
+}
