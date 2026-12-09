@@ -15,8 +15,30 @@
   display: none !important;
 }
 
+/* Un bloc de code n'a pas de fond propre : dans un encadre, il prenait
+   la teinte de l'encadre. Il reste blanc partout, comme la console qui
+   le prolonge. */
+.callout pre {
+  background-color: var(--light, #fff);
+}
+
+/* La console se colle au bloc de code (marge basse du bloc : 1rem) :
+   sans quoi un liseré du fond de l'encadré passait entre les deux. */
+figure:has(+ .console-sql) > pre {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Bloc de code masqué (« Modifier », bac à sable) : la console est seule,
+   elle reprend sa place et sa bordure du haut. */
+figure[hidden] + .console-sql {
+  margin-top: 0;
+  border-top: 1px solid var(--lightgray, #d8d8d8);
+  border-radius: 5px;
+}
+
 .console-sql {
-  margin: -0.6rem 0 1.6rem;
+  margin: -1rem 0 1.6rem;
   border: 1px solid var(--lightgray, #d8d8d8);
   border-top: none;
   border-radius: 0 0 5px 5px;
