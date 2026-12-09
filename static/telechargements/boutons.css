@@ -114,3 +114,12 @@ article pre.schema {
   padding: 0.5rem;
   font-size: 0.85rem;
 }
+
+/* Encadre replie (cas pratique, « Verifiez que vous avez compris ») : Quartz
+ * ecrase chaque element a hauteur nulle, mais les bordures et les marges
+ * internes qui lui resistent (schema, console SQL, encadre imbrique)
+ * laissaient depasser une bande sous le titre. Le contenu replie disparait
+ * entierement (2026-12-09). */
+.callout.is-collapsed > .callout-content {
+  display: none;
+}
