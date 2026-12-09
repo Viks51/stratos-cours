@@ -12,14 +12,13 @@
  * Installe par installer-telechargements.mjs dans quartz/static/telechargements/.
  */
 
-/* Fond au repos, choisi pour le texte noir (valide par Baptiste le 2026-09-28) :
-   clair : --tertiary  #4a82d0 -> 5,4:1 (le --secondary #2058a8 ne donnait que 3,0:1)
-   sombre : --secondary #6fa0e8 -> 7,9:1 */
+/* Texte blanc depuis le 2026-12-09 (demande de Baptiste : plus visible ; le
+   texte noir datait du 2026-09-28). Fond au repos : le bleu Stratos #2058a8,
+   en dur dans les deux themes -> 6,9:1 avec le blanc. Les variables ne vont
+   pas : --tertiary #4a82d0 ne donne que 4,0:1, et --secondary vaut #6fa0e8 en
+   theme sombre (2,7:1). */
 :root {
-  --stratos-bouton-fond: var(--tertiary);
-}
-:root[saved-theme="dark"] {
-  --stratos-bouton-fond: var(--secondary);
+  --stratos-bouton-fond: #2058a8;
 }
 
 a.enonce-pdf,
@@ -35,8 +34,7 @@ a.version-pdf {
   border: 1px solid var(--secondary);
   border-radius: 6px;
   background: var(--stratos-bouton-fond);
-  /* Texte noir a la demande de Baptiste (2026-09-28), dans les deux themes. */
-  color: #000 !important;
+  color: #fff !important;
   font-weight: 600;
   line-height: 1.3;
   text-decoration: none !important;
@@ -71,13 +69,6 @@ a.version-pdf:focus-visible {
   color: #fff !important;
 }
 
-/* Les deux boutons d'un cas partagent une ligne : un ecart entre eux, et le
-   meme quand l'ecran etroit les fait passer l'un sous l'autre. */
-a.enonce-pdf,
-a.correction-pdf,
-a.exercice {
-  margin: 0.15em 0.4em 0.15em 0;
-}
 
 /* Exercice interactif : il s'ouvre dans un nouvel onglet et l'on y repond,
    d'ou le crayon plutot que la fleche de telechargement. */
@@ -92,13 +83,8 @@ a.version-pdf {
   font-size: 1.02em;
 }
 
-/* Correction animee d'un cas : sous les boutons de l'enonce, sur sa propre
-   ligne ; elle s'ouvre dans un nouvel onglet, d'ou la fleche oblique. */
-a.correction-html {
-  display: flex;
-  width: fit-content;
-  margin: 0.35em 0 0.15em;
-}
+/* Correction animee : elle s'ouvre dans un nouvel onglet, d'ou la fleche
+   oblique. */
 
 a.correction-html::before {
   content: "\2197";
@@ -122,4 +108,45 @@ article pre.schema {
  * entierement (2026-12-09). */
 .callout.is-collapsed > .callout-content {
   display: none;
+}
+
+/* Boutons d'un cas pratique, en deux temps (option B, 2026-12-09) : une seule
+ * ligne markdown (inserer-liens-enonces.py) que l'on range ici en grille de
+ * trois colonnes egales. Chaque intitule (« Pour la seance », « Apres la
+ * seance ») occupe une ligne entiere ; l'enonce reste donc seul sur la
+ * sienne, et les trois boutons d'apres la seance s'alignent dessous, de meme
+ * largeur. Sur ecran etroit : un bouton par ligne, pleine largeur. */
+p:has(> a.enonce-pdf) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+p:has(> a.enonce-pdf) > a {
+  margin: 0;
+}
+
+p:has(> a.enonce-pdf) > .cas-temps {
+  grid-column: 1 / -1;
+  margin: 0.4rem 0 -0.15rem;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--darkgray);
+}
+
+p:has(> a.enonce-pdf) > .cas-temps:first-child {
+  margin-top: 0;
+}
+
+/* Correction encore fermee, ni animation ni exercice : la publication a
+   retire tous les boutons d'apres la seance, leur intitule part avec eux. */
+p:has(> a.enonce-pdf):not(:has(> a.exercice, > a.correction-html, > a.correction-pdf)) > .cas-apres {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  p:has(> a.enonce-pdf) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
