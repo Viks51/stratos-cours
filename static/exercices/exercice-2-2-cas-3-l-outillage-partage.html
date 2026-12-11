@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>L’outillage partagé — s’entraîner</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fond: #f8fafd; --encre: #1a2430; --gris: #5b6472; --filet: #c5d0de; --carte: #ffffff;
+    --pale: #eef3fa; --bleu: #2058a8; --nuit: #143a66; --sur-bleu: #ffffff;
+    --vert: #24704a; --vert-pale: #e6f4ec; --rouge: #b03a2e; --rouge-pale: #fbeceb;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #0f1722; --encre: #e4eaf2; --gris: #9ba7b7; --filet: #2d3b4f; --carte: #162131;
+      --pale: #1c2a3e; --bleu: #7eaef0; --nuit: #b4d0f5; --sur-bleu: #0f1722;
+      --vert: #74d39e; --vert-pale: #15302a; --rouge: #f29186; --rouge-pale: #3a1f22;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.55 var(--sans); }
+  main { max-width: 50rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.2; color: var(--nuit); letter-spacing: -.01em; }
+  code { font-family: var(--mono); font-size: .9em; }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; border-bottom: 2px solid var(--bleu); padding-bottom: .6rem; }
+  .entete .reperes { color: var(--gris); font-size: .9rem; white-space: nowrap; }
+  .intro { margin-top: .9rem; color: var(--gris); }
+  .sans-js { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); background: var(--carte); }
+  .sans-js a { color: var(--bleu); font-weight: 600; }
+
+  section.mission { margin-top: 2.2rem; }
+  .mission h2 { font-size: 1.2rem; color: var(--nuit); display: flex; gap: .6rem; align-items: baseline; }
+  .mission h2 .num { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--bleu); color: var(--sur-bleu); font-size: .95rem; }
+  .question { margin-top: .5rem; font-weight: 600; }
+  .consigne { margin-top: .35rem; color: var(--gris); font-size: .93rem; }
+
+  ol.lignes { list-style: none; margin: .9rem 0 0; padding: 0; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  ol.lignes > li { padding: .65rem .8rem; border-left: 4px solid transparent; }
+  ol.lignes > li + li { border-top: 1px solid var(--filet); }
+  .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+  .mention { flex: 1 1 15rem; min-width: 0; font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; }
+  .mention small { font-family: var(--sans); color: var(--gris); font-size: .8rem; }
+  .verdicts { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .choix { border: 1px solid var(--filet); background: var(--fond); border-radius: 999px; padding: .28rem .7rem; font-size: .85rem; line-height: 1.3; }
+  .choix:hover { border-color: var(--bleu); }
+  .choix[aria-pressed="true"] { background: var(--bleu); border-color: var(--bleu); color: var(--sur-bleu); font-weight: 600; }
+  label.type { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--gris); }
+  select { border: 1px solid var(--filet); background: var(--fond); border-radius: 4px; padding: .25rem .4rem; font-size: .88rem; max-width: 100%; }
+  .justification { margin-top: .45rem; font-size: .9rem; }
+  li[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  li[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+  li[data-etat="vide"] { border-left-color: var(--gris); }
+  li[data-etat="juste"] .justification { color: var(--vert); }
+  li[data-etat="faux"] .justification { color: var(--rouge); }
+  li[data-etat="vide"] .justification { color: var(--gris); font-style: italic; }
+  .justification .corps { color: var(--encre); }
+
+  .barre { margin-top: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .action { border: 0; background: var(--bleu); color: var(--sur-bleu); border-radius: 6px; padding: .5rem 1.1rem; font-weight: 600; }
+  .action:hover { filter: brightness(1.08); }
+  .action.discret { background: transparent; color: var(--bleu); border: 1px solid var(--bleu); }
+  .score { font-weight: 700; font-size: 1.05rem; color: var(--nuit); font-variant-numeric: tabular-nums; }
+
+  .boutons { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .boutons .choix { font-size: .92rem; padding: .4rem .9rem; font-family: var(--mono); }
+  .retour { margin-top: .8rem; padding: .7rem .9rem; border-radius: 6px; border-left: 4px solid var(--filet); background: var(--carte); }
+  .retour[data-etat="juste"] { border-left-color: var(--vert); background: var(--vert-pale); }
+  .retour[data-etat="faux"] { border-left-color: var(--rouge); background: var(--rouge-pale); }
+
+  textarea { display: block; width: 100%; min-height: 7rem; margin-top: .4rem; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); padding: .6rem .7rem; resize: vertical; }
+  .zone label { font-size: .9rem; color: var(--gris); }
+  .reponse { margin-top: .9rem; padding: .8rem 1rem; border: 1px solid var(--filet); border-left: 4px solid var(--bleu); border-radius: 6px; background: var(--carte); }
+  .reponse p + p { margin-top: .5rem; }
+  .reponse fieldset { margin: .9rem 0 0; padding: .6rem .8rem; border: 1px dashed var(--filet); border-radius: 6px; }
+  .reponse legend { font-weight: 600; padding: 0 .3rem; }
+  .reponse fieldset label { display: flex; gap: .55rem; align-items: flex-start; margin-top: .35rem; }
+  .reponse input[type=checkbox] { margin-top: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--bleu); flex: none; }
+
+  .fin { margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--filet); display: flex; justify-content: center; }
+
+  @media (max-width: 34rem) {
+    main { padding-top: 1rem; }
+    ol.lignes > li { padding: .6rem .65rem; }
+    .mention { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1.2rem; align-items: start; }
+  .sites > div { min-width: 0; }
+  .cadre-modele { margin-top: 1rem; overflow-x: auto; border: 1px solid var(--filet); background: var(--carte); border-radius: 6px; }
+  pre.modele { margin: 0; padding: .9rem 1rem; font: 400 .84rem/1.7 var(--mono); width: max-content; }
+  pre.modele b { color: var(--nuit); }
+  .sous-titre { margin-top: 1.4rem; font-size: 1.02rem; color: var(--nuit); }
+  .etiquette { margin-top: 1.2rem; }
+  .reponse table, table.extrait { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: .5rem; }
+  .reponse th, .reponse td { text-align: left; vertical-align: top; padding: .35rem .5rem .35rem 0; border-bottom: 1px solid var(--filet); }
+  .cadre-extrait { margin-top: .6rem; overflow-x: auto; border: 1px solid var(--filet); border-radius: 6px; background: var(--carte); }
+  table.extrait { margin: 0; font-family: var(--mono); font-size: .84rem; }
+  table.extrait th, table.extrait td { padding: .35rem .7rem; border-bottom: 1px solid var(--filet); text-align: left; white-space: nowrap; }
+  table.extrait td.n { text-align: right; }
+  table.extrait td.vide { background: repeating-linear-gradient(135deg, rgba(200,80,60,.13) 0 6px, transparent 6px 12px); }
+  table.extrait.serre th, table.extrait.serre td { padding: .3rem .45rem; font-size: .76rem; }
+  table.extrait th { font-family: var(--sans); }
+  .nombre { margin-top: .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+  .nombre input { width: 7.5rem; border: 1px solid var(--filet); background: var(--carte); border-radius: 4px; padding: .35rem .5rem; font: inherit; color: inherit; text-align: right; }
+  .boutons .choix { text-align: left; font-family: var(--sans); }
+  [data-liste] .mention { font-family: var(--sans); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <header class="entete">
+    <h1>L’outillage partagé — s’entraîner</h1>
+    <span class="reperes">UE8 SIG · 2.2 · cas 3</span>
+  </header>
+  <p class="intro">Refaites le cas pratique, puis vérifiez : la page compare vos réponses à la correction et vous dit pourquoi. Rien n’est enregistré — rechargez la page ou cliquez sur « Tout recommencer ».</p>
+  <noscript>
+    <p class="sans-js">Cette page a besoin de JavaScript pour corriger vos réponses. Sans lui, lisez l’énoncé ci-dessous et comparez avec la correction : <a href="/static/corrections/correction-2-2-cas-3-l-outillage-partage.pdf">Télécharger la correction (PDF)</a></p>
+  </noscript>
+
+  <p class="consigne" style="margin-top:1.2rem">Menuiseries Vasseur dispose d’outillage lourd sur ses deux sites : nacelles, échafaudages, monte-charges. Chaque site numérote son outillage <strong>à partir de 1</strong>, et les numéros sont peints sur le matériel. Les cinq équipes de poseurs, numérotées de 1 à 5, <strong>réservent</strong> un outil pour une période (date de début, date de fin). Une même équipe réserve régulièrement le même outil, à des dates différentes.</p>
+  <p class="consigne">Une partie de l’outillage appartient à l’entreprise (date d’achat, valeur d’achat). L’autre partie est louée à l’année auprès d’un loueur (nom du loueur, numéro de contrat, tarif journalier).</p>
+  <div class="sites"><div><p class="consigne etiquette"><strong>L’outillage de Tours</strong></p><div class="cadre-extrait" tabindex="0" aria-label="L’outillage de Tours"><table class="extrait"><thead><tr><th>N° peint</th><th>Outil</th></tr></thead><tbody><tr><td>1</td><td>Nacelle</td></tr><tr><td>2</td><td>Échafaudage</td></tr><tr><td>3</td><td>Monte-charge</td></tr></tbody></table></div></div><div><p class="consigne etiquette"><strong>L’outillage de Blois</strong></p><div class="cadre-extrait" tabindex="0" aria-label="L’outillage de Blois"><table class="extrait"><thead><tr><th>N° peint</th><th>Outil</th></tr></thead><tbody><tr><td>1</td><td>Nacelle</td></tr><tr><td>2</td><td>Échafaudage</td></tr></tbody></table></div></div></div>
+
+  <!-- Mission 1 -->
+  <section class="mission" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span> Le modèle complet</h2>
+    <p class="question">Proposez le modèle relationnel complet, en précisant explicitement chaque clé primaire.</p>
+    <p class="consigne">Cinq tables. Dans laquelle va chaque attribut ? Rangez-le avec l’objet qu’il décrit ; les clés étrangères viennent ensuite.</p>
+    <ol class="lignes" data-liste="m1a">
+      <li data-item="m1a:a1"><div class="ligne"><span class="mention">CodeSite</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a2"><div class="ligne"><span class="mention">NomSite</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a3"><div class="ligne"><span class="mention">CodeType</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a4"><div class="ligne"><span class="mention">LibelleType</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a5"><div class="ligne"><span class="mention">NumOutil</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a6"><div class="ligne"><span class="mention">NumEquipe</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a7"><div class="ligne"><span class="mention">NomChefEquipe</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a8"><div class="ligne"><span class="mention">DateDebut</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m1a:a9"><div class="ligne"><span class="mention">DateFin</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="site" aria-pressed="false">SITE</button><button type="button" class="choix" data-verdict="type" aria-pressed="false">TYPE_OUTIL</button><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="equipe" aria-pressed="false">EQUIPE</button><button type="button" class="choix" data-verdict="resa" aria-pressed="false">RESERVATION</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m1a">Vérifier</button><span class="score" data-score="m1a" aria-live="polite"></span></div>
+    <p class="consigne etiquette">Pour désigner l’outil réservé, <code>RESERVATION</code> reçoit :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m1b" data-o="num" aria-pressed="false">#NumOutil</button><button type="button" class="choix" data-q="m1b" data-o="deux" aria-pressed="false">#CodeSite et #NumOutil</button><button type="button" class="choix" data-q="m1b" data-o="type" aria-pressed="false">#CodeType et #NumOutil</button></div>
+    <p class="retour" data-retour="m1b" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">La clé primaire de <code>RESERVATION</code> :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m1c" data-o="outil" aria-pressed="false">(#CodeSite, #NumOutil)</button><button type="button" class="choix" data-q="m1c" data-o="equipe" aria-pressed="false">(#CodeSite, #NumOutil, #NumEquipe)</button><button type="button" class="choix" data-q="m1c" data-o="date" aria-pressed="false">(#CodeSite, #NumOutil, DateDebut)</button><button type="button" class="choix" data-q="m1c" data-o="sans-site" aria-pressed="false">(#NumOutil, DateDebut)</button></div>
+    <p class="retour" data-retour="m1c" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- Mission 2 -->
+  <section class="mission" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span> La clé primaire de l’outillage</h2>
+    <p class="question">Justifiez la clé primaire de la table de l’outillage. Quel serait le défaut d’un numéro unique pour tout l’outillage de l’entreprise ?</p>
+    <p class="consigne">La clé primaire de <code>OUTIL</code> :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m2a" data-o="num" aria-pressed="false">NumOutil</button><button type="button" class="choix" data-q="m2a" data-o="type" aria-pressed="false">(NumOutil, #CodeType)</button><button type="button" class="choix" data-q="m2a" data-o="couple" aria-pressed="false">(#CodeSite, NumOutil)</button></div>
+    <p class="retour" data-retour="m2a" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">Cette façon d’identifier un objet s’appelle :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m2b" data-o="heritage" aria-pressed="false">L’héritage</button><button type="button" class="choix" data-q="m2b" data-o="relative" aria-pressed="false">L’identification relative</button><button type="button" class="choix" data-q="m2b" data-o="liaison" aria-pressed="false">La table de liaison</button></div>
+    <p class="retour" data-retour="m2b" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">Supposons un numéro unique pour tout l’outillage : Tours garde 1, 2 et 3, Blois passe à 4 et 5. Parmi ces remarques, lesquelles sont de vrais défauts ?</p>
+    <ol class="lignes" data-liste="m2c">
+      <li data-item="m2c:d1"><div class="ligne"><span class="mention">Il faut renuméroter l’outillage d’un des deux sites</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defaut" aria-pressed="false">Vrai défaut</button><button type="button" class="choix" data-verdict="pas-defaut" aria-pressed="false">Pas un défaut</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m2c:d2"><div class="ligne"><span class="mention">Chaque achat passe par un compteur commun aux deux sites</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defaut" aria-pressed="false">Vrai défaut</button><button type="button" class="choix" data-verdict="pas-defaut" aria-pressed="false">Pas un défaut</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m2c:d3"><div class="ligne"><span class="mention">Deux outils pourraient porter le même numéro</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defaut" aria-pressed="false">Vrai défaut</button><button type="button" class="choix" data-verdict="pas-defaut" aria-pressed="false">Pas un défaut</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m2c:d4"><div class="ligne"><span class="mention">« Cet outil est à Blois » ne se lit plus dans le numéro</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="defaut" aria-pressed="false">Vrai défaut</button><button type="button" class="choix" data-verdict="pas-defaut" aria-pressed="false">Pas un défaut</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m2c">Vérifier</button><span class="score" data-score="m2c" aria-live="polite"></span></div>
+    <p class="consigne etiquette">Un étudiant propose un identifiant technique unique, <code>IdOutil</code>, en plus du couple. Sa réponse est-elle acceptée ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m2d" data-o="refuse" aria-pressed="false">Non : une table ne peut pas avoir d’identifiant technique</button><button type="button" class="choix" data-q="m2d" data-o="condition" aria-pressed="false">Oui, à condition que le couple (#CodeSite, NumOutil) reste unique dans la table</button><button type="button" class="choix" data-q="m2d" data-o="libre" aria-pressed="false">Oui, sans condition</button></div>
+    <p class="retour" data-retour="m2d" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- Mission 3 -->
+  <section class="mission" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span> Réserver deux fois le même outil</h2>
+    <p class="question">Une équipe peut réserver deux fois le même outil à deux périodes différentes. Votre modèle le supporte-t-il ? Quelle est la clé primaire de la réservation ?</p>
+    <p class="consigne">La table contient deux réservations (<code>TOU</code> pour Tours, <code>BLO</code> pour Blois). Sa clé primaire est soulignée.</p>
+    <div><p class="consigne etiquette"><strong>RESERVATION</strong></p><div class="cadre-extrait" tabindex="0" aria-label="RESERVATION"><table class="extrait"><thead><tr><th><u>#CodeSite</u></th><th><u>#NumOutil</u></th><th><u>DateDebut</u></th><th>DateFin</th><th>#NumEquipe</th></tr></thead><tbody><tr><td>TOU</td><td>1</td><td>03/11/2025</td><td>07/11/2025</td><td>2</td></tr><tr><td>TOU</td><td>2</td><td>10/11/2025</td><td>14/11/2025</td><td>5</td></tr></tbody></table></div></div>
+    <p class="consigne etiquette">Cinq demandes arrivent. Jugez chacune par rapport à ces deux lignes, d’après la seule clé primaire : la base l’accepte-t-elle ?</p>
+    <ol class="lignes" data-liste="m3a">
+      <li data-item="m3a:r1"><div class="ligne"><span class="mention">L’équipe 2 veut de nouveau la nacelle n° 1 de Tours, du 17 au 21 novembre</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="acceptee" aria-pressed="false">Acceptée</button><button type="button" class="choix" data-verdict="refusee" aria-pressed="false">Refusée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m3a:r2"><div class="ligne"><span class="mention">L’équipe 4 veut la nacelle n° 1 de Blois, du 3 au 5 novembre</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="acceptee" aria-pressed="false">Acceptée</button><button type="button" class="choix" data-verdict="refusee" aria-pressed="false">Refusée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m3a:r3"><div class="ligne"><span class="mention">L’équipe 3 veut la nacelle n° 1 de Tours, du 3 au 4 novembre</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="acceptee" aria-pressed="false">Acceptée</button><button type="button" class="choix" data-verdict="refusee" aria-pressed="false">Refusée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m3a:r4"><div class="ligne"><span class="mention">L’équipe 1 veut l’échafaudage n° 2 de Tours, du 3 au 7 novembre</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="acceptee" aria-pressed="false">Acceptée</button><button type="button" class="choix" data-verdict="refusee" aria-pressed="false">Refusée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m3a:r5"><div class="ligne"><span class="mention">L’équipe 3 veut la nacelle n° 1 de Tours, du 5 au 9 novembre</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="acceptee" aria-pressed="false">Acceptée</button><button type="button" class="choix" data-verdict="refusee" aria-pressed="false">Refusée</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m3a">Vérifier</button><span class="score" data-score="m3a" aria-live="polite"></span></div>
+    <p class="consigne etiquette">Deux équipes réservent le même outil, l’une du 3 au 7, l’autre du 5 au 9 : les périodes se chevauchent. Comment l’empêcher ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m3b" data-o="datefin" aria-pressed="false">Ajouter DateFin à la clé primaire</button><button type="button" class="choix" data-q="m3b" data-o="saisie" aria-pressed="false">Prévoir un contrôle à la saisie</button><button type="button" class="choix" data-q="m3b" data-o="equipe" aria-pressed="false">Ajouter #NumEquipe à la clé primaire</button></div>
+    <p class="retour" data-retour="m3b" aria-live="polite" hidden></p>
+    <h3 class="sous-titre">Et l’équipe ?</h3>
+    <div class="zone">
+      <label for="r3">Pourquoi l’équipe n’est-elle pas dans la clé primaire de la réservation ? (votre réponse n’est pas corrigée automatiquement : comparez-la à la réponse)</label>
+      <textarea id="r3"></textarea>
+    </div>
+    <div class="barre"><button type="button" class="action discret" data-voir="3" aria-expanded="false" aria-controls="rep3">Voir la réponse</button></div>
+    <div class="reponse" id="rep3" data-reponse="3" hidden>
+      <p>Le modèle supporte deux réservations du même outil par la même équipe, parce que la <strong>date de début</strong> fait partie de la clé : <code>RESERVATION (<u>#CodeSite</u>, <u>#NumOutil</u>, <u>DateDebut</u>, DateFin, #NumEquipe)</code>.</p>
+      <p>L’équipe <strong>n’est pas</strong> dans la clé : la mettre autoriserait <strong>deux équipes</strong> à réserver le même outil le même jour, ce qui est précisément ce qu’on veut empêcher.</p>
+      <p>Solution acceptée : un <code>NumReservation</code> en clé primaire, à condition de dire ce qu’on perd, à savoir le contrôle du doublon.</p>
+      <fieldset data-autoeval>
+        <legend>Ma réponse disait que…</legend>
+        <label><input type="checkbox"> <span>la date de début est dans la clé, ce qui permet de réserver plusieurs fois le même outil ;</span></label>
+        <label><input type="checkbox"> <span>avec l’équipe dans la clé, deux équipes pourraient réserver le même outil le même jour ;</span></label>
+        <label><input type="checkbox"> <span>un <code>NumReservation</code> est possible, mais on perd le contrôle du doublon.</span></label>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- Mission 4 -->
+  <section class="mission" aria-labelledby="t4">
+    <h2 id="t4"><span class="num">4</span> Possédé ou loué</h2>
+    <p class="question">Distinguez l’outillage possédé de l’outillage loué. Adaptez votre modèle et nommez la technique employée.</p>
+    <p class="consigne">Que faire des attributs propres à l’achat et à la location ?</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4a" data-o="tout" aria-pressed="false">Ajouter tous ces attributs à OUTIL</button><button type="button" class="choix" data-q="m4a" data-o="heritage" aria-pressed="false">L’héritage : OUTIL pour tous, OUTIL_POSSEDE et OUTIL_LOUE pour le reste</button><button type="button" class="choix" data-q="m4a" data-o="separees" aria-pressed="false">Deux tables sans lien, OUTIL_POSSEDE et OUTIL_LOUE, à la place d’OUTIL</button></div>
+    <p class="retour" data-retour="m4a" aria-live="polite" hidden></p>
+    <p class="consigne etiquette">Où va chaque attribut ?</p>
+    <ol class="lignes" data-liste="m4b">
+      <li data-item="m4b:f1"><div class="ligne"><span class="mention">#CodeType</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="possede" aria-pressed="false">OUTIL_POSSEDE</button><button type="button" class="choix" data-verdict="loue" aria-pressed="false">OUTIL_LOUE</button><button type="button" class="choix" data-verdict="loueur" aria-pressed="false">LOUEUR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f2"><div class="ligne"><span class="mention">DateAchat</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="possede" aria-pressed="false">OUTIL_POSSEDE</button><button type="button" class="choix" data-verdict="loue" aria-pressed="false">OUTIL_LOUE</button><button type="button" class="choix" data-verdict="loueur" aria-pressed="false">LOUEUR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f3"><div class="ligne"><span class="mention">ValeurAchat</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="possede" aria-pressed="false">OUTIL_POSSEDE</button><button type="button" class="choix" data-verdict="loue" aria-pressed="false">OUTIL_LOUE</button><button type="button" class="choix" data-verdict="loueur" aria-pressed="false">LOUEUR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f4"><div class="ligne"><span class="mention">NumContrat</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="possede" aria-pressed="false">OUTIL_POSSEDE</button><button type="button" class="choix" data-verdict="loue" aria-pressed="false">OUTIL_LOUE</button><button type="button" class="choix" data-verdict="loueur" aria-pressed="false">LOUEUR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f5"><div class="ligne"><span class="mention">TarifJournalier</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="possede" aria-pressed="false">OUTIL_POSSEDE</button><button type="button" class="choix" data-verdict="loue" aria-pressed="false">OUTIL_LOUE</button><button type="button" class="choix" data-verdict="loueur" aria-pressed="false">LOUEUR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+      <li data-item="m4b:f6"><div class="ligne"><span class="mention">NomLoueur</span><span class="verdicts" role="group" aria-label="Verdict"><button type="button" class="choix" data-verdict="outil" aria-pressed="false">OUTIL</button><button type="button" class="choix" data-verdict="possede" aria-pressed="false">OUTIL_POSSEDE</button><button type="button" class="choix" data-verdict="loue" aria-pressed="false">OUTIL_LOUE</button><button type="button" class="choix" data-verdict="loueur" aria-pressed="false">LOUEUR</button></span></div><p class="justification" aria-live="polite" hidden></p></li>
+    </ol>
+    <div class="barre"><button type="button" class="action" data-verifier="m4b">Vérifier</button><span class="score" data-score="m4b" aria-live="polite"></span></div>
+    <p class="consigne etiquette">La clé primaire de <code>OUTIL_LOUE</code> :</p>
+    <div class="boutons" role="group"><button type="button" class="choix" data-q="m4c" data-o="contrat" aria-pressed="false">NumContrat</button><button type="button" class="choix" data-q="m4c" data-o="num" aria-pressed="false">#NumOutil</button><button type="button" class="choix" data-q="m4c" data-o="composee" aria-pressed="false">(#CodeSite, #NumOutil)</button></div>
+    <p class="retour" data-retour="m4c" aria-live="polite" hidden></p>
+  </section>
+
+  <div class="fin"><button type="button" class="action discret" data-recommencer>Tout recommencer</button></div>
+</main>
+
+<script type="application/json" id="corrige">
+{
+ "listes": {
+  "m1a": {
+   "options": {
+    "site": "SITE",
+    "type": "TYPE_OUTIL",
+    "outil": "OUTIL",
+    "equipe": "EQUIPE",
+    "resa": "RESERVATION"
+   },
+   "items": [
+    {
+     "id": "a1",
+     "bon": "site",
+     "justification": "Il désigne un site. Il reviendra ailleurs, mais comme clé étrangère."
+    },
+    {
+     "id": "a2",
+     "bon": "site",
+     "justification": "Tours ou Blois : c’est le nom d’un site."
+    },
+    {
+     "id": "a3",
+     "bon": "type",
+     "justification": "Il désigne un type d’outil. Il reviendra ailleurs, mais comme clé étrangère."
+    },
+    {
+     "id": "a4",
+     "bon": "type",
+     "justification": "« Nacelle » décrit le type, pas un outil en particulier : il y a une nacelle à Tours et une à Blois."
+    },
+    {
+     "id": "a5",
+     "bon": "outil",
+     "justification": "C’est le numéro peint sur le matériel : il décrit un outil."
+    },
+    {
+     "id": "a6",
+     "bon": "equipe",
+     "justification": "De 1 à 5 : ce numéro désigne une équipe."
+    },
+    {
+     "id": "a7",
+     "bon": "equipe",
+     "justification": "Le chef ne dépend que de l’équipe, quel que soit l’outil réservé."
+    },
+    {
+     "id": "a8",
+     "bon": "resa",
+     "justification": "Un outil n’a pas de date de début : c’est sa réservation qui commence un jour donné."
+    },
+    {
+     "id": "a9",
+     "bon": "resa",
+     "justification": "Un outil n’a pas de date de fin : c’est sa réservation qui s’arrête un jour donné."
+    }
+   ]
+  },
+  "m2c": {
+   "options": {
+    "defaut": "Vrai défaut",
+    "pas-defaut": "Pas un défaut"
+   },
+   "items": [
+    {
+     "id": "d1",
+     "bon": "defaut",
+     "justification": "Les numéros sont peints sur le matériel : il faudrait les repeindre."
+    },
+    {
+     "id": "d2",
+     "bon": "defaut",
+     "justification": "Alors que chacun gère son parc."
+    },
+    {
+     "id": "d3",
+     "bon": "pas-defaut",
+     "justification": "Un numéro unique dans toute l’entreprise ne se répète pas, par définition."
+    },
+    {
+     "id": "d4",
+     "bon": "defaut",
+     "justification": "Le site deviendrait un attribut ordinaire, qu’on oublie de mettre à jour."
+    }
+   ]
+  },
+  "m3a": {
+   "options": {
+    "acceptee": "Acceptée",
+    "refusee": "Refusée"
+   },
+   "items": [
+    {
+     "id": "r1",
+     "bon": "acceptee",
+     "justification": "Même équipe, même outil, mais une autre date de début : la clé est différente. Le modèle supporte donc deux réservations du même outil par la même équipe."
+    },
+    {
+     "id": "r2",
+     "bon": "acceptee",
+     "justification": "Même numéro, même jour, mais le site change : la clé aussi."
+    },
+    {
+     "id": "r3",
+     "bon": "refusee",
+     "justification": "La clé (TOU, 1, 03/11/2025) existe déjà : un même outil ne peut pas être réservé deux fois à partir du même jour."
+    },
+    {
+     "id": "r4",
+     "bon": "acceptee",
+     "justification": "Le 3 novembre est pris pour l’outil n° 1, pas pour le n° 2 : la clé est différente."
+    },
+    {
+     "id": "r5",
+     "bon": "acceptee",
+     "justification": "Le 5 n’est pas le 3 : la clé est nouvelle, la base accepte. Et pourtant, l’équipe 2 garde la nacelle jusqu’au 7."
+    }
+   ]
+  },
+  "m4b": {
+   "options": {
+    "outil": "OUTIL",
+    "possede": "OUTIL_POSSEDE",
+    "loue": "OUTIL_LOUE",
+    "loueur": "LOUEUR"
+   },
+   "items": [
+    {
+     "id": "f1",
+     "bon": "outil",
+     "justification": "Acheté ou loué, tout outil a un type : il reste dans la table générique."
+    },
+    {
+     "id": "f2",
+     "bon": "possede",
+     "justification": "Un outil loué n’a pas de date d’achat."
+    },
+    {
+     "id": "f3",
+     "bon": "possede",
+     "justification": "Un outil loué n’a pas de valeur d’achat."
+    },
+    {
+     "id": "f4",
+     "bon": "loue",
+     "justification": "Le contrat porte sur un outil loué. Dans LOUEUR, il n’y aurait qu’une case pour tous les contrats d’un même loueur."
+    },
+    {
+     "id": "f5",
+     "bon": "loue",
+     "justification": "C’est le tarif d’un outil loué : il change d’un outil à l’autre."
+    },
+    {
+     "id": "f6",
+     "bon": "loueur",
+     "justification": "Un loueur loue plusieurs outils, et son nom ne doit être écrit qu’une fois. OUTIL_LOUE reçoit #NumLoueur pour le désigner."
+    }
+   ]
+  }
+ },
+ "choix": {
+  "m1b": {
+   "bonnes": [
+    "deux"
+   ],
+   "retours": {
+    "num": "« Outil n° 1 » : celui de Tours ou celui de Blois ? Un numéro d’outil seul ne désigne rien.",
+    "deux": "La clé étrangère de RESERVATION vers OUTIL est composée : elle reprend les deux attributs de la clé d’OUTIL.",
+    "type": "« Nacelle n° 1 » : il y en a une à Tours et une à Blois. Le type ne les départage pas."
+   }
+  },
+  "m1c": {
+   "bonnes": [
+    "date"
+   ],
+   "retours": {
+    "outil": "Chaque outil ne pourrait être réservé qu’une seule fois : la deuxième réservation aurait la même clé.",
+    "equipe": "Une même équipe réserve régulièrement le même outil : sa deuxième réservation aurait la même clé.",
+    "date": "Le modèle complet : SITE (CodeSite, NomSite) ; TYPE_OUTIL (CodeType, LibelleType) ; OUTIL (#CodeSite, NumOutil, #CodeType), clé (#CodeSite, NumOutil) ; EQUIPE (NumEquipe, NomChefEquipe) ; RESERVATION (#CodeSite, #NumOutil, DateDebut, DateFin, #NumEquipe), clé (#CodeSite, #NumOutil, DateDebut). Pour les autres tables, la clé est l’attribut placé en tête.",
+    "sans-site": "Les nacelles n° 1 de Tours et de Blois ne pourraient pas être réservées à partir du même jour : deux outils différents, une seule clé."
+   }
+  },
+  "m2a": {
+   "bonnes": [
+    "couple"
+   ],
+   "retours": {
+    "num": "Il existe un outil n° 1 à Tours et un outil n° 1 à Blois : deux lignes auraient la même clé.",
+    "type": "Deux nacelles portent le n° 1 : même numéro, même type. Deux lignes auraient encore la même clé.",
+    "couple": "Le numéro repart à 1 sur chaque site : il n’est unique qu’à l’intérieur d’un site, donc la clé est le couple."
+   }
+  },
+  "m2b": {
+   "bonnes": [
+    "relative"
+   ],
+   "retours": {
+    "heritage": "L’héritage sépare des objets qui n’ont pas les mêmes attributs : il servira à la question 4.",
+    "relative": "Comme les menuiseries numérotées par chantier dans la réponse « Chez Vasseur » de la section : le numéro n’a de sens que rapporté à son contenant.",
+    "liaison": "Une table de liaison traduit une association n:n. Ici, un outil n’a qu’un site."
+   }
+  },
+  "m2d": {
+   "bonnes": [
+    "condition"
+   ],
+   "retours": {
+    "refuse": "Rien ne l’interdit, et c’est courant. Il faut seulement garder ce que le couple garantissait.",
+    "condition": "L’identifiant technique sert à la base ; le couple reste ce que les poseurs connaissent.",
+    "libre": "La base laisserait saisir deux outils n° 1 à Blois, avec deux IdOutil différents."
+   }
+  },
+  "m3b": {
+   "bonnes": [
+    "saisie"
+   ],
+   "retours": {
+    "datefin": "(TOU, 1, 03/11/2025, 07/11/2025) et (TOU, 1, 05/11/2025, 09/11/2025) resteraient deux clés différentes : la base accepterait toujours.",
+    "saisie": "Le chevauchement de deux périodes ne relève pas de la structure : la clé ne compare que les dates de début. Le dire suffit.",
+    "equipe": "Ce serait pire : deux équipes pourraient réserver le même outil à partir du même jour."
+   }
+  },
+  "m4a": {
+   "bonnes": [
+    "heritage"
+   ],
+   "retours": {
+    "tout": "Chaque ligne laisserait vides les colonnes de l’autre catégorie : c’est le défaut du catalogue, au cas pratique 2.",
+    "heritage": "Une table générique et deux tables spécialisées : c’est la technique de la section 2.2.2.",
+    "separees": "RESERVATION ne saurait plus vers quelle table pointer : une équipe réserve un outil, possédé ou loué."
+   }
+  },
+  "m4c": {
+   "bonnes": [
+    "composee"
+   ],
+   "retours": {
+    "contrat": "Un outil loué est un outil : il en garde la clé. Avec NumContrat seul, rien ne relierait sa ligne à celle d’OUTIL.",
+    "num": "« Outil n° 1 » ne dit toujours pas de quel site il s’agit : la clé d’OUTIL a deux attributs, il faut les deux.",
+    "composee": "La clé des tables spécialisées est la clé composée d’OUTIL. LOUEUR (NumLoueur, NomLoueur) ; OUTIL_POSSEDE (#CodeSite, #NumOutil, DateAchat, ValeurAchat) ; OUTIL_LOUE (#CodeSite, #NumOutil, NumContrat, TarifJournalier, #NumLoueur)."
+   }
+  }
+ },
+ "nombres": {}
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = JSON.parse(document.getElementById("corrige").textContent);
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function effacer(li) {
+    li.removeAttribute("data-etat");
+    var j = $(".justification", li);
+    j.hidden = true;
+    j.textContent = "";
+  }
+  function juger(li, etat, marque, retour) {
+    li.setAttribute("data-etat", etat);
+    var j = $(".justification", li);
+    j.textContent = "";
+    j.appendChild(document.createTextNode(marque + " "));
+    var corps = document.createElement("span");
+    corps.className = "corps";
+    corps.textContent = retour;
+    j.appendChild(corps);
+    j.hidden = false;
+  }
+  function presser(groupe, bouton) {
+    $$("button", groupe).forEach(function (b) { b.setAttribute("aria-pressed", b === bouton ? "true" : "false"); });
+  }
+  function dire(cle, etat, texte) {
+    var r = $('[data-retour="' + cle + '"]');
+    r.setAttribute("data-etat", etat);
+    r.textContent = texte;
+    r.hidden = false;
+  }
+
+  // Listes : chaque ligne a juger, un bouton Verifier par liste
+  $$("li[data-item]").forEach(function (li) {
+    $$("button[data-verdict]", li).forEach(function (b) {
+      b.addEventListener("click", function () {
+        li.dataset.choix = b.dataset.verdict;
+        presser($(".verdicts", li), b);
+        effacer(li);
+      });
+    });
+  });
+  $$("button[data-verifier]").forEach(function (bouton) {
+    var cle = bouton.dataset.verifier, L = C.listes[cle];
+    bouton.addEventListener("click", function () {
+      var justes = 0;
+      L.items.forEach(function (it) {
+        var li = $('li[data-item="' + cle + ":" + it.id + '"]'), c = li.dataset.choix;
+        if (!c) {
+          li.setAttribute("data-etat", "vide");
+          var j = $(".justification", li);
+          j.textContent = "– Sans réponse : choisissez, puis vérifiez à nouveau.";
+          j.hidden = false;
+        } else if (c !== it.bon) juger(li, "faux", "✗", "Attendu : " + L.options[it.bon] + ". " + it.justification);
+        else { juger(li, "juste", "✓", it.justification); justes++; }
+      });
+      $('[data-score="' + cle + '"]').textContent = justes + "/" + L.items.length;
+    });
+  });
+
+  // Choix : une ou plusieurs bonnes reponses, retour immediat
+  $$("button[data-q]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.dataset.q, cfg = C.choix[q];
+      presser(b.parentNode, b);
+      var bon = cfg.bonnes.indexOf(b.dataset.o) >= 0;
+      dire(q, bon ? "juste" : "faux", (bon ? "✓ " : "✗ ") + cfg.retours[b.dataset.o]);
+    });
+  });
+
+  // Nombres : virgule, espaces et unite toleres
+  function lire(v) {
+    var s = String(v).replace(/lignes?/gi, "").replace(/[\s\u00a0\u202f€h]/gi, "").replace(",", ".");
+    return s === "" ? null : Number(s);
+  }
+  $$("button[data-verifier-nombre]").forEach(function (b) {
+    var cle = b.dataset.verifierNombre, n = C.nombres[cle], champ = $('[data-nombre="' + cle + '"]');
+    champ.addEventListener("input", function () { var r = $('[data-retour="' + cle + '"]'); r.hidden = true; r.removeAttribute("data-etat"); });
+    champ.addEventListener("keydown", function (ev) { if (ev.key === "Enter") b.click(); });
+    b.addEventListener("click", function () {
+      var v = lire(champ.value);
+      if (v === null || isNaN(v)) return dire(cle, "faux", "✗ Saisissez un nombre.");
+      if (Math.abs(v - n.bon) < 0.005) return dire(cle, "juste", "✓ " + n.juste);
+      var k = String(v);
+      dire(cle, "faux", "✗ " + (n.retours[k] ? n.retours[k] + " " : "") + n.faux);
+    });
+  });
+
+  // Reponses a reveler
+  $$("button[data-voir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $('[data-reponse="' + b.dataset.voir + '"]').hidden = false;
+      b.setAttribute("aria-expanded", "true");
+    });
+  });
+
+  // Tout recommencer
+  $("button[data-recommencer]").addEventListener("click", function () {
+    $$("li[data-item]").forEach(function (li) { delete li.dataset.choix; effacer(li); });
+    $$('[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    $$("[data-retour]").forEach(function (r) { r.removeAttribute("data-etat"); r.textContent = ""; r.hidden = true; });
+    $$("[data-score]").forEach(function (s) { s.textContent = ""; });
+    $$("input[data-nombre], textarea").forEach(function (t) { t.value = ""; });
+    $$("[data-reponse]").forEach(function (r) { r.hidden = true; });
+    $$("button[data-voir]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    $$("input[type=checkbox]").forEach(function (c) { c.checked = false; });
+    window.scrollTo(0, 0);
+  });
+
+  // Typographie francaise : espaces insecables, y compris dans les retours affiches.
+  var typo = function (t) { return t.replace(/ ([:;?!»])/g, "\u202f$1").replace(/« /g, "«\u202f"); };
+  var passe = function (racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), n, v;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest && n.parentNode.closest("script,style,pre")) continue;
+      v = typo(n.nodeValue);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  };
+  passe(document.body);
+  new MutationObserver(function (l) {
+    l.forEach(function (m) { m.addedNodes.forEach(function (n) {
+      if (n.nodeType === 1) passe(n);
+      else if (n.nodeType === 3) { var v = typo(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
