@@ -186,6 +186,23 @@ article figure[data-rehype-pretty-code-figure] > pre {
   overflow-x: auto;
 }
 
+/* Une formule de tableur en code dans le texte (`=(2*(B$6+A7)*$B$1…)`) n'a
+   aucune espace : sans coupure permise, sa largeur fixait celle de tout
+   l'encadre du cas pratique, et sur mobile l'enonce debordait a droite, texte
+   rogne (cas du 2.4, constate le 2026-12-20). Elle passe desormais a la ligne
+   quand la colonne est trop etroite, et seulement alors. */
+article :not(pre) > code {
+  overflow-wrap: break-word;
+}
+
+/* Meme effet pour un document cite dans un cas (encadre imbrique portant un
+   tableau, comme la documentation de NB.JOURS.OUVRES au 2.4) : le contenu
+   d'un encadre est une grille, et un enfant de grille ne descend pas d'office
+   sous sa largeur minimale. Le tableau defile alors dans son propre cadre. */
+article .callout-content > * {
+  min-width: 0;
+}
+
 /* Idem pour un tableau ecrit en HTML brut, que Quartz n'enveloppe pas dans
    son cadre defilant. */
 article table:not(.table-container > table) {

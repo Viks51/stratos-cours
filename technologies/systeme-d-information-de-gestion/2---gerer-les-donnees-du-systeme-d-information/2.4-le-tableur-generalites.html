@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr"><head><title>2.4 Le tableur : généralités</title><meta charset="utf-8"/><link rel="preload" href="../../../index-2162c67d.css" as="style"/><link rel="preload" href="../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;family=Roboto:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"/><meta name="og:site_name" content="Cours — Stratos Solutions"/><meta property="og:title" content="2.4 Le tableur : généralités"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="2.4 Le tableur : généralités"/><meta name="twitter:description" content="Version PDF Programme Pédagogie Compétences attendues Automatiser des calculs en écrivant des formules Concevoir et modifier la structure d’un modèle de feuille de calcul Exploiter une documentation pour mettre en œuvre une fonction Savoirs associés Découverte du tableur : le classeur, la feuille de..."/><meta property="og:description" content="Version PDF Programme Pédagogie Compétences attendues Automatiser des calculs en écrivant des formules Concevoir et modifier la structure d’un modèle de feuille de calcul Exploiter une documentation pour mettre en œuvre une fonction Savoirs associés Découverte du tableur : le classeur, la feuille de..."/><meta property="og:image:alt" content="Version PDF Programme Pédagogie Compétences attendues Automatiser des calculs en écrivant des formules Concevoir et modifier la structure d’un modèle de feuille de calcul Exploiter une documentation pour mettre en œuvre une fonction Savoirs associés Découverte du tableur : le classeur, la feuille de..."/><meta property="twitter:domain" content="cours.stratos-solutions.fr"/><meta property="og:url" content="https://cours.stratos-solutions.fr/technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.4-le-tableur-generalites"/><meta property="twitter:url" content="https://cours.stratos-solutions.fr/technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.4-le-tableur-generalites"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="Version PDF Programme Pédagogie Compétences attendues Automatiser des calculs en écrivant des formules Concevoir et modifier la structure d’un modèle de feuille de calcul Exploiter une documentation pour mettre en œuvre une fonction Savoirs associés Découverte du tableur : le classeur, la feuille de..."/><meta name="generator" content="Quartz"/><link rel="stylesheet" href="/static/html/console-html.css" data-persist="true"/><script type="module" src="/static/html/console-html.js" data-persist="true"></script><link rel="stylesheet" href="/static/glossaire/glossaire.css" data-persist="true"/><script type="module" src="/static/glossaire/glossaire.js" data-persist="true"></script><link rel="stylesheet" href="/static/telechargements/boutons.css" data-persist="true"/><link rel="stylesheet" href="/static/sql/console-sql.css" data-persist="true"/><script type="module" src="/static/sql/console-sql.js" data-persist="true"></script><link href="../../../index-2162c67d.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-7f220492.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-b208a628.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../static/resource-style-ed0fce9b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(data => data.json())</script><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image" content="https://cours.stratos-solutions.fr/technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.4-le-tableur-generalites-og-image.webp"/><meta property="og:image:url" content="https://cours.stratos-solutions.fr/technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.4-le-tableur-generalites-og-image.webp"/><meta name="twitter:image" content="https://cours.stratos-solutions.fr/technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.4-le-tableur-generalites-og-image.webp"/><meta property="og:image:type" content="image/webp"/></head><body data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.4-le-tableur-generalites" data-basepath><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../..">Cours — Stratos Solutions</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="Recherche" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Recherche</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Rechercher quelque chose..." placeholder="Rechercher quelque chose..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="Mode sombre"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Mode sombre"><title>Mode sombre</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Mode clair"><title>Mode clair</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="Mode lecture"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Mode lecture"><title>Mode lecture</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-9" aria-label="Explorateur"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorateur</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-9" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../technologies/">Technologies</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../technologies/systeme-d-information-de-gestion/">Système d’information de gestion</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/">2. Gérer les données du système d’information</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>2.4 Le tableur : généralités</a></div></nav><h1 class="article-title">2.4 Le tableur : généralités</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-20T21:36:36.212Z">20 déc. 2026</time><span>36 min de lecture</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><p><a class="version-pdf internal internal-link alias" href="../../../static/versions-pdf/cours-2-4-le-tableur-generalites.pdf" target="_blank" rel="noopener" data-slug="static/versions-pdf/cours-2-4-le-tableur-generalites.pdf">Version PDF</a></p>
+<h2 id="programme">Programme<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#programme" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Pédagogie </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>Compétences attendues</strong></p>
+<ul>
+<li>Automatiser des calculs en écrivant des formules</li>
+<li>Concevoir et modifier la structure d’un modèle de feuille de calcul</li>
+<li>Exploiter une documentation pour mettre en œuvre une fonction</li>
+</ul>
+<p><strong>Savoirs associés</strong></p>
+<ul>
+<li>Découverte du tableur : le classeur, la feuille de calcul, la cellule et les types de données</li>
+<li>Formules utilisant des fonctions logiques, de calculs appliqués aux nombres et aux dates</li>
+<li>Cellules de paramètres</li>
+</ul>
+</div>
+</blockquote>
+<blockquote class="callout info" data-callout="info">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Plan </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li><strong>Cours</strong>
+  2.4.1 Le fonctionnement général du tableur
+  2.4.2 Les formules de calcul
+  2.4.3 Les fonctions de base</li>
+<li><strong>Synthèse</strong></li>
+</ul>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Mots clés </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#argument" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Argument</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#classeur--feuille--cellule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Cellule</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#cellule-de-paramètre" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Cellule de paramètre</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#classeur--feuille--cellule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Classeur</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#condition" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Condition</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#classeur--feuille--cellule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Feuille de calcul</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#fonction-tableur" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Fonction</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#format" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Format</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#formule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Formule de calcul</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#nom-de-plage" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Nom</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#numéro-de-série" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Numéro de série</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#plage-de-cellules" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Plage de cellules</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#progiciel-outil" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Progiciel-outil</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#référence" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Référence</a> • <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#type-de-données" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">Type de données</a></p>
+</div>
+</blockquote>
+<p>Comment concevoir des applications, c’est-à-dire des modèles permettant de traiter, et de gérer, un grand nombre de données, d’automatiser des calculs répétitifs, des traitements ou encore de résoudre des problèmes de gestion ? Le tableur peut apporter une réponse à toutes ces questions et constituer une aide à la décision en contribuant à résoudre des problèmes de gestion. Le tableur Excel est pris ici comme exemple.</p>
+<blockquote class="callout abstract" data-callout="abstract">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>À quoi ça sert ? </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Vous savez déjà vous servir d’un tableur. C’est précisément le problème : presque tout le monde s’en sert, et presque personne ne s’en sert <strong>juste</strong>.</p>
+<p>Les feuilles de calcul que vous rencontrerez en entreprise contiennent des chiffres saisis à la main là où il devrait y avoir des formules, des taux recopiés dans quarante cellules, et des totaux qui ne tombent plus juste depuis qu’on a inséré une ligne. Le tableur est l’outil de gestion le plus utilisé au monde, et le plus grand pourvoyeur d’erreurs de gestion.</p>
+<p>Ce chapitre ne vous apprend pas à « faire des tableaux ». Il vous apprend à construire une feuille <strong>qu’un autre pourra reprendre, vérifier et modifier sans la casser</strong> — ce qui est exactement ce qu’on attendra de vous.</p>
+</div>
+</blockquote>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>La règle de ce chapitre </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Ouvrez un tableur pendant votre lecture, et tapez. Une formule qu’on lit ne s’apprend pas ; une formule qu’on tape, qu’on recopie et qu’on voit se tromper, oui.</p>
+</div>
+</blockquote>
+<h2 id="cours">Cours<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#cours" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="241-le-fonctionnement-général-du-tableur">2.4.1 Le fonctionnement général du tableur<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#241-le-fonctionnement-général-du-tableur" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur — la situation </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Le suivi de la marge par affaire est un tableur. Trois personnes le modifient : Sofiane Belkacem, Élodie Fournier et Camille Vasseur. Il circule par courriel sous les noms <code>marge_2026.xlsx</code>, <code>marge_2026_v2.xlsx</code> et <code>marge_2026_v2_corrigé_SB.xlsx</code>.</p>
+<p>Personne ne sait laquelle fait foi. Et dans la dernière, la colonne « Marge » contient, une ligne sur trois, un nombre tapé à la main plutôt qu’un calcul.</p>
+<p><strong>La question de cette section : de quoi une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#classeur--feuille--cellule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">feuille de calcul</a> est-elle faite, et
+qu’est-ce qui distingue une donnée d’un calcul ?</strong></p>
+</div>
+</blockquote>
+<h4 id="introduction">Introduction<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#introduction" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Définition </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Le tableur est un progiciel-outil, donc un ensemble cohérent de programmes qu’un utilisateur peut activer selon ses besoins en s’appuyant sur une documentation.</p>
+</div>
+</blockquote>
+<ul>
+<li>Conçu initialement pour effectuer des calculs complexes, le tableur offre de nombreuses fonctionnalités complémentaires utiles au gestionnaire (traitement de textes courts, construction de graphiques et moyens de simulation notamment).</li>
+</ul>
+<h4 id="une-première-approche-du-tableur">Une première approche du tableur<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#une-première-approche-du-tableur" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Le tableur gère des <strong>feuilles de calcul</strong> : des tableaux à deux dimensions faits de <strong>cellules</strong>, chacune à l’intersection d’une colonne et d’une ligne ;</li>
+<li>Une cellule contient <strong>une seule chose</strong> : un texte, un nombre, une date, une valeur logique, ou une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#formule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">formule</a> qui calcule l’un d’eux ;</li>
+<li>Les feuilles sont regroupées dans un <strong>classeur</strong> : un seul fichier, dont les feuilles peuvent se faire référence entre elles.</li>
+</ul>
+<h4 id="les-composantes-dune-feuille-de-calcul-excel">Les composantes d’une feuille de calcul Excel<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-composantes-dune-feuille-de-calcul-excel" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Une feuille de calcul présente principalement trois zones :
+<ul>
+<li>Un  <strong>quadrillage</strong> représentant les cellules de la feuille, où sont placés données et calculs ;</li>
+<li>Une <strong>ligne d’édition</strong>, sur laquelle apparaît le détail du contenu de la cellule active à un moment donné (y figurent également les cadres permettant de nommer la cellule ou d’y définir une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#fonction-tableur" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">fonction</a> standard de calcul) ;</li>
+<li>Un <strong>bandeau</strong> regroupant les menus donnant accès aux fonctionnalités du tableur.
+<img src="../../../technologies/systeme-d-information-de-gestion/assets/p2-principaux-affichages-dune-feuille-excel.png" alt="Principaux affichages d’une feuille Excel"/></li>
+</ul>
+</li>
+</ul>
+<h4 id="les-types-de-données">Les types de données<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-types-de-données" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Une cellule ne contient pas seulement une valeur : elle contient une valeur <strong>d’un certain type</strong>, et c’est le type qui décide de ce qu’on peut en faire.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Type</th><th>Exemples</th><th>Aligné par défaut</th><th>Ce qu’on peut en faire</th></tr></thead><tbody><tr><td><strong>Texte</strong></td><td><code>Tours</code>, <code>C-200</code>, <code>06 12 34 56 78</code></td><td>À gauche</td><td>Le comparer, le rechercher, le concaténer — pas le calculer</td></tr><tr><td><strong>Nombre</strong></td><td><code>42</code>, <code>3,5</code>, <code>20 %</code></td><td>À droite</td><td>Tous les calculs</td></tr><tr><td><strong>Date ou heure</strong></td><td><code>17/06/2025</code>, <code>08:30</code></td><td>À droite</td><td>Des calculs : c’est un nombre déguisé (voir 2.4.3)</td></tr><tr><td><strong>Valeur logique</strong></td><td><code>VRAI</code>, <code>FAUX</code></td><td>Au centre</td><td>Servir de <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#condition" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">condition</a> dans une formule</td></tr></tbody></table></div>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Définition </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Le <strong>format</strong> d’une cellule est la façon dont sa valeur est <strong>affichée</strong> : <code>20 %</code>, <code>0,2</code> et <code>0,20 €</code> sont trois affichages du même nombre. Changer le format ne change jamais la valeur, ni les calculs qui s’en servent.</p>
+</div>
+</blockquote>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Le nombre qui n’en est pas un </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Un montant importé d’un autre logiciel, ou une date tapée avec un point (<code>17.06.2025</code>), arrive souvent sous forme de <strong>texte</strong>. À l’écran, rien ne l’en distingue, sauf un indice : <strong>il s’aligne à gauche</strong>. Une somme l’ignore sans prévenir, et un calcul de délai renvoie <code>#VALEUR!</code>.</p>
+<p>Devant une colonne de chiffres dont le total paraît trop faible, regardez d’abord l’alignement.</p>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>La colonne « Date de pose » du suivi des chantiers mélange des dates saisies par Élodie Fournier, alignées à droite, et des dates collées depuis un courriel de Sofiane Belkacem, alignées à gauche. Les secondes sont du texte : le calcul de l’échéance de garantie (section 2.4.3) échouera sur elles, et sur elles seulement.</p>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur — la réponse </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>De quoi une feuille de calcul est-elle faite, et qu’est-ce qui distingue une donnée d’un calcul ?</strong></p>
+<p>D’un <strong>classeur</strong>, qui contient des <strong>feuilles</strong>, elles-mêmes faites de <strong>cellules</strong> repérées par une colonne et une ligne — <code>B12</code>. C’est cette adresse qui rend le tableur puissant : une formule ne désigne pas un nombre, elle désigne un <strong>emplacement</strong>. Changez le contenu de <code>B12</code>, et tout ce qui s’y réfère se recalcule.</p>
+<p>D’où la distinction fondatrice, et le vrai sujet de cette section :</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>Ce que c’est</th><th>Comment le reconnaître</th></tr></thead><tbody><tr><td><strong>Une donnée</strong></td><td>Une valeur saisie, qui ne dépend de rien</td><td>Elle ne commence pas par <code>=</code></td></tr><tr><td><strong>Un calcul</strong></td><td>Une formule, qui dépend d’autres cellules</td><td>Elle commence par <code>=</code></td></tr></tbody></table></div>
+<p>Le défaut du fichier de Menuiseries Vasseur tient tout entier là : <strong>une marge tapée à la main est une donnée</strong>, alors qu’elle devrait être un calcul. Elle ne se recalcule pas quand le prix change ; elle ne se vérifie pas ; et rien, à l’écran, ne la distingue d’une marge correctement calculée.</p>
+<p>Quant aux trois versions qui circulent, elles ne relèvent pas du tableur mais du <strong>système d’information</strong> : un fichier partagé, avec des droits d’accès, plutôt que trois pièces jointes. C’est très exactement ce que la partie 1 appelait l’espace numérique de travail.</p>
+</div>
+</blockquote>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Vérifiez que vous avez compris </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p><strong>Comment repérer, dans une feuille reçue d’un tiers, les cellules qui contiennent une
+valeur tapée à la main plutôt qu’un calcul ?</strong></p>
+<p>En affichant les formules : menu <em>Formules</em> › <em>Afficher les formules</em> (le même bouton les masque). Les cellules calculées montrent alors leur formule, les autres un nombre nu.</p>
+<p>C’est le premier geste d’un <strong>audit de feuille de calcul</strong>, sur lequel revient le chapitre 2.6. Une valeur « en dur » au milieu d’une colonne de formules est presque toujours soit une erreur, soit un contournement — dans les deux cas, quelque chose qu’il faut comprendre avant de s’appuyer sur le résultat.</p>
+</div>
+</blockquote>
+<h4 id="mise-en-pratique">Mise en pratique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mise-en-pratique" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Cas pratique 1 : Les achats de l’atelier </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Compétences attendues </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Concevoir et modifier la structure d’un modèle de feuille de calcul</li>
+<li>Automatiser des calculs en écrivant des formules</li>
+</ul>
+</div>
+</blockquote>
+<p><span class="cas-temps">Pour la séance</span> <a class="enonce-pdf internal internal-link alias" href="../../../static/enonces/enonce-2-4-cas-1-les-achats-de-l-atelier.pdf" target="_blank" rel="noopener" data-slug="static/enonces/enonce-2-4-cas-1-les-achats-de-l-atelier.pdf">Énoncé (PDF)</a> <span class="cas-temps cas-apres">Après la séance</span></p>
+<p>Nadia Perrot suit dans un tableur les achats de petites fournitures de l’atelier de Tours. Voici la feuille de mars 2026, telle qu’elle s’affiche. Le total de la cellule <code>E8</code> est volontairement masqué.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Date</strong></td><td><strong>Fourniture</strong></td><td><strong>Quantité</strong></td><td><strong>Prix unitaire HT</strong></td><td><strong>Montant HT</strong></td></tr><tr><td><strong>2</strong></td><td>02/03/2026</td><td>Joint EPDM, rouleau de 50 m</td><td>4</td><td>38,50 €</td><td>154,00 €</td></tr><tr><td><strong>3</strong></td><td>04/03/2026</td><td>Vis inox 4×40, boîte de 500</td><td>6</td><td>21,90 €</td><td>131,40 €</td></tr><tr><td><strong>4</strong></td><td>05.03.2026</td><td>Mousse expansive, carton de 12</td><td>3</td><td>64,00 €</td><td>192,00 €</td></tr><tr><td><strong>5</strong></td><td>10/03/2026</td><td>Cales de vitrage, sachet de 1 000</td><td>2</td><td>27,40 €</td><td>61,60 €</td></tr><tr><td><strong>6</strong></td><td>12/03/2026</td><td>Silicone neutre, carton de 24</td><td>5</td><td>86,40 €</td><td>432,00</td></tr><tr><td><strong>7</strong></td><td>16/03/2026</td><td>Poignées oscillo-battantes, lot de 10</td><td>5</td><td>72,00 €</td><td>360,00 €</td></tr><tr><td><strong>8</strong></td><td><strong>Total</strong></td><td></td><td></td><td></td><td>???</td></tr></tbody></table></div>
+<p>Deux cellules s’affichent <strong>alignées à gauche</strong> : <code>A4</code> et <code>E6</code>. Nadia affiche ensuite les formules (menu <em>Formules</em> › <em>Afficher les formules</em>). La colonne <code>E</code> montre alors :</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Cellule</th><th><code>E2</code></th><th><code>E3</code></th><th><code>E4</code></th><th><code>E5</code></th><th><code>E6</code></th><th><code>E7</code></th><th><code>E8</code></th></tr></thead><tbody><tr><td><strong>Contenu</strong></td><td><code>=C2*D2</code></td><td><code>=C3*D3</code></td><td><code>=C4*D4</code></td><td><code>61,6</code></td><td><code>432,00</code></td><td><code>=C7*D7</code></td><td><code>=SOMME(E2:E7)</code></td></tr></tbody></table></div>
+<p><strong>Missions</strong></p>
+<ol>
+<li><strong>Classez les cellules <code>E2</code> à <code>E8</code> en données et en calculs. Repérez les deux cellules anormales, et montrez sur les chiffres de la feuille ce que chacune fausse.</strong></li>
+<li><strong>Sans tableur, donnez la valeur qui s’affiche en <code>E8</code>, puis le montant réel des achats de mars. Expliquez l’écart au centime près.</strong></li>
+<li><strong>Nadia veut calculer l’échéance de paiement de chaque achat, à 30 jours. Elle écrit en <code>F2</code> la formule <code>=A2+30</code> et la recopie jusqu’en <code>F7</code>. Sans tableur, dites ce qui s’affichera en <code>F2</code> et en <code>F4</code>, et pourquoi. Comment corriger ?</strong></li>
+<li><strong>Corrigez les deux cellules anormales, puis proposez trois règles de construction qui éviteront à la feuille d’avril de reproduire ces erreurs.</strong></li>
+</ol>
+</div>
+</blockquote>
+<h3 id="242-les-formules-de-calcul">2.4.2 Les formules de calcul<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#242-les-formules-de-calcul" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur — la situation </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Sofiane Belkacem a écrit en <code>D3</code> la <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#formule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">formule</a> qui calcule la marge d’un chantier, puis il l’a recopiée sur les 40 lignes suivantes.</p>
+<p>Jusqu’à la ligne 11, les chiffres sont bons. À partir de la ligne 12, ils sont absurdes : le taux de charge, qu’il avait pourtant placé une bonne fois pour toutes en <code>B1</code>, n’est plus utilisé — la formule pointe maintenant sur <code>B10</code>, qui est vide.</p>
+<p><strong>La question de cette section : pourquoi une formule recopiée change-t-elle de sens,
+et comment l’en empêcher ?</strong></p>
+</div>
+</blockquote>
+<h4 id="introduction-1">Introduction<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#introduction-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Tout traitement contenu dans la <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#classeur--feuille--cellule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">feuille de calcul</a> nécessite de sélectionner la ou les cellules concernées puis de choisir l’action à effectuer ;</li>
+<li>Une cellule est repérée par ses coordonnées (ligne et colonne). Une <strong><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#plage-de-cellules" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">plage de cellules</a></strong> est délimitée par les coordonnées de ses cellules extrêmes.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>« Cellule <code>B5</code>, plage <code>C2:D10</code> » correspond aux cellules C2, C3,… C10, D2, D3,…, D10.</p>
+</div>
+</blockquote>
+<h4 id="les-formules-de-calcul">Les formules de calcul<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-formules-de-calcul" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>La <strong>formule de calcul</strong> placée dans une cellule commence toujours par le signe <code>=</code> ;</li>
+<li>Elle emploie les opérateurs arithmétiques : <code>+</code>, <code>-</code>, <code>*</code> pour la multiplication, <code>/</code> pour la division, <code>^</code> pour la puissance ;</li>
+<li>Elle peut faire référence à d’autres cellules de la même feuille (<code>B12</code>), ou d’une autre feuille du classeur, en faisant précéder la <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#référence" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">référence</a> du nom de la feuille et d’un point d’exclamation : <code>=Paramètres!B2</code> ;</li>
+<li>Elle peut intégrer des <strong><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#fonction-tableur" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">fonctions</a></strong> et des <strong>opérateurs de comparaison</strong> : <code>=</code>, <code>&lt;</code>, <code>></code>, <code>&lt;=</code>, <code>>=</code>, et <code>&lt;></code> pour « différent de ».</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>« <code>=A2*5</code> », effectue la multiplication de la valeur de la cellule <code>A2</code> par 5</li>
+<li>« <code>=C8</code> » correspond à la reprise de la valeur placée en « <code>C8</code> »</li>
+<li>« <code>=SOMME (C10:C12)</code> » fait référence à une fonction qui calcule <code>C10+C11+C12</code> (la somme des valeurs des cellules comprises entre <code>C10</code> et <code>C12</code>, donc dans la plage « <code>C10:C12</code> »).</li>
+</ul>
+</div>
+</blockquote>
+<ul>
+<li>La formule saisie dans une cellule est affichée dans la ligne d’édition en haut de l’écran, mais elle n’apparaît pas a priori dans la cellule où elle est placée, qui affiche directement le résultat du calcul ;</li>
+<li>Toute évolution du contenu d’une cellule entraîne la modification automatique du résultat des calculs qui y font référence.</li>
+</ul>
+<h4 id="les-modes-de-référence-aux-cellules">Les modes de référence aux cellules<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-modes-de-référence-aux-cellules" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<h5 id="les-références-absolues-relatives-ou-mixtes">Les références absolues, relatives ou mixtes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-références-absolues-relatives-ou-mixtes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li>Le contenu d’une cellule peut être recopié dans une ou plusieurs d’entre elles, notamment par les commandes « Copier-Coller » :
+<ul>
+<li>Les textes et les valeurs sont copiés sans modification ;</li>
+<li>En revanche, lors de la copie d’une formule, les références à des cellules contenues dans cette dernière sont adaptées en fonction du décalage entre la cellule d’origine et la ou les cellules de destination (translation de références).</li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>10</td><td>20</td><td><code>=A1+B1</code> → 30</td></tr><tr><td><strong>2</strong></td><td>15</td><td>16</td><td><code>=A2+B2</code> → 31</td></tr></tbody></table></div>
+<ul>
+<li>La formule en <code>C1</code> fait référence de façon relative à <code>A1</code> et <code>B1</code> ;</li>
+<li>Elle est copiée à partir de <code>C1</code> et collée en <code>C2</code> ;</li>
+<li>Elle s’adapte par translation et <code>C2</code> fait donc référence à <code>A2</code> et <code>B2</code>.</li>
+</ul>
+</div>
+</blockquote>
+<ul>
+<li>Pour éviter toute modification des formules, il faut faire précéder l’indice de ligne et/ou de colonne des cellules concernées par le symbole de <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#référence-absolue" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">référence absolue</a> « <code>$</code> » ;
+<ul>
+<li>Dans le cas précédent, une formule <code>= A$1+B$2</code> saisie en <code>C1</code> resterait <code>= A$1+B$2</code> en <code>C2</code> ;</li>
+<li>Ci-après, les évolutions d’une formule copiée de <code>A1</code> vers <code>C3</code>, soit deux colonnes à droite et deux lignes plus bas :</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>A1 =</th><th>⇒</th><th>C3 =</th><th>Type de référence</th></tr></thead><tbody><tr><td>B1</td><td>⇒</td><td>D3</td><td>Relative, ligne et colonne se décalent</td></tr><tr><td>$B1</td><td>⇒</td><td>$B3</td><td>Colonne absolue, ligne relative, seule la ligne se décale</td></tr><tr><td>B$1</td><td>⇒</td><td>D$1</td><td>Colonne relative, ligne absolue, seule la colonne se décale</td></tr><tr><td>$B$1</td><td>⇒</td><td>$B$1</td><td>Colonne absolue, ligne absolue, aucun changement</td></tr></tbody></table></div>
+<ul>
+<li>La feuille ci-après analyse les ventes mensuelles d’une crêperie, vendues par douzaines de galettes, à partir d’un tarif unique placé en <code>B1</code> :</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Tarif de la douzaine de galettes</td><td>5 €</td><td></td><td></td></tr><tr><td><strong>2</strong></td><td>Quantités vendues (en douzaines)</td><td></td><td><strong>%</strong></td><td><strong>CA</strong></td></tr><tr><td><strong>3</strong></td><td>Semaine 1</td><td>40</td><td>12,50 %</td><td>200 €</td></tr><tr><td><strong>4</strong></td><td>Semaine 2</td><td>80</td><td>25,00 %</td><td>400 €</td></tr><tr><td><strong>5</strong></td><td>Semaine 3</td><td>140</td><td>43,75 %</td><td>700 €</td></tr><tr><td><strong>6</strong></td><td>Semaine 4</td><td>60</td><td>18,75 %</td><td>300 €</td></tr><tr><td><strong>7</strong></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>8</strong></td><td><strong>Total mois</strong></td><td>320</td><td></td><td>1 600 €</td></tr></tbody></table></div>
+<ul>
+<li>Formule implantée en <code>C3</code> : <code>=B3/B$8</code>, recopiée jusqu’en <code>C6</code>, soit en <code>C4</code> : <code>=B4/B$8</code> ;</li>
+<li>Formule implantée en <code>D3</code> : <code>=B3*B$1</code>, recopiée jusqu’en <code>D6</code>, soit en <code>D4</code> : <code>=B4*B$1</code> ;</li>
+<li>La formule ne quitte pas sa colonne, puisqu’on la recopie <strong>vers le bas</strong> : seule la ligne risque de glisser. Figer la ligne suffit, d’où la <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#référence-mixte" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">référence mixte</a> <code>B$1</code>.</li>
+</ul>
+<h5 id="la-notion-de--nom--dune-cellule-ou-dune-plage-de-cellules">La notion de « nom » d’une cellule ou d’une plage de cellules<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#la-notion-de--nom--dune-cellule-ou-dune-plage-de-cellules" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li>Une cellule ou une plage de cellules peut être nommée pour y faire référence sans craindre un décalage intempestif, tout en améliorant la lisibilité des formules concernées ;</li>
+<li>Le recours à des noms permet également de retrouver plus facilement les erreurs ;</li>
+<li>Pour créer un nom, il est possible d’utiliser le gestionnaire de noms du menu « Formules » ou de l’implanter directement dans la zone à gauche de la zone « Fonction ».
+<img src="../../../technologies/systeme-d-information-de-gestion/assets/p2-creation-dun-nom.png" alt="Création d’un nom"/></li>
+<li>La définition d’une zone nommée attribue le caractère absolu à toutes les références de la zone ;</li>
+<li>Ce nom est alors utilisable à la place de la référence à la cellule ou à la plage de cellules.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Dans la feuille qui précède, les sommes des cellules <code>B8</code> et <code>D8</code> peuvent s’écrire :  « <code>=SOMME(B3:B6)</code> » et « <code>=SOMME(D3:D6)</code> ». La formule en <code>D8</code> peut être obtenue par copie de <code>B8</code>, car il y a translation ;</li>
+<li>Si la plage <code>B3:B6</code> était nommée VENTES, la formule en <code>B8</code> pourrait s’écrire :  « <code>=SOMME(VENTES)</code> ». Dans ce cas, elle ne pourrait plus être recopiée en <code>D8</code>.</li>
+<li>On peut aussi donner un nom à une <strong>valeur</strong>, sans la placer dans une cellule. Le gestionnaire de noms (menu <em>Formules</em>) affiche alors :</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Nom</th><th>Fait référence à</th></tr></thead><tbody><tr><td><code>VENTES</code></td><td><code>=Feuil1!$B$3:$B$6</code></td></tr><tr><td><code>TAUX_TVA</code></td><td><code>=0,2</code></td></tr></tbody></table></div>
+<p>La formule <code>=D12*(1+TAUX_TVA)</code> fonctionne dans les deux cas. Mais un nom qui désigne une valeur est <strong>invisible sur la feuille</strong> : on ne le voit qu’en ouvrant le gestionnaire. La <strong><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#cellule-de-paramètre" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">cellule de paramètre</a></strong>, présentée ci-dessous, lui est donc préférable. La valeur y est nommée, et aussi visible et libellée.</p>
+</div>
+</blockquote>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Astuce </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Vous devez utiliser des références absolues, relatives ou mixtes ou avoir recours à des noms de façon performante et cohérente, tout en anticipant les recopies éventuelles.</p>
+</div>
+</blockquote>
+<h5 id="les-cellules-de-paramètres">Les cellules de paramètres<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-cellules-de-paramètres" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Définition </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Une <strong>cellule de paramètre</strong> est une cellule qui contient une valeur de gestion susceptible de changer — un taux de TVA, un taux de remise, un coût horaire, un seuil — et à laquelle <strong>toutes</strong> les formules concernées font référence, au lieu de la recopier dans chacune d’elles.</p>
+</div>
+</blockquote>
+<ul>
+<li>C’est l’application directe des références absolues et des <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#nom-de-plage" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">noms de plage</a>, mais érigée en <strong>méthode de construction</strong> ;</li>
+<li>Le principe tient en une phrase : <strong>aucun nombre de gestion ne doit apparaître à l’intérieur d’une formule</strong>.</li>
+</ul>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Le nombre « en dur », l’erreur la plus coûteuse du tableur </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Écrire <code>=B3*1,2</code> pour passer d’un montant HT à un montant TTC paraît économique. Cela produit trois problèmes, tous graves :</p>
+<ul>
+<li><strong>le jour où le taux change</strong>, il faut retrouver toutes les formules qui contiennent <code>1,2</code> — et il y en aura toujours une qui échappe ;</li>
+<li><strong>personne ne sait d’où sort ce nombre.</strong> <code>1,2</code> est-il un taux de TVA, un coefficient de marge, une majoration ? La feuille ne le dit pas ;</li>
+<li><strong>la valeur ne se contrôle pas.</strong> Un audit peut vérifier une cellule nommée <code>TAUX_TVA</code> ; il ne peut pas vérifier un <code>1,2</code> noyé dans 300 formules.</li>
+</ul>
+</div>
+</blockquote>
+<ul>
+<li><strong>La méthode</strong>, en quatre points :
+<ol>
+<li><strong>Regrouper les paramètres</strong> en haut de la feuille, ou dans une feuille « Paramètres » dédiée ;</li>
+<li><strong>Les nommer</strong> (<code>TAUX_TVA</code>, <code>COUT_HORAIRE</code>, <code>SEUIL_REMISE</code>) plutôt que d’utiliser leur adresse : la formule devient lisible, et le nom est absolu par nature ;</li>
+<li><strong>Les libeller</strong> dans la cellule voisine : un paramètre sans intitulé est un nombre en dur déguisé ;</li>
+<li><strong>Les mettre en évidence</strong> — un fond de couleur distinct suffit — pour signaler ce qui est saisissable et ce qui ne l’est pas.</li>
+</ol>
+</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Taux de TVA</td><td>20 %</td></tr><tr><td><strong>2</strong></td><td>Coût horaire de pose</td><td>42,00 €</td></tr><tr><td><strong>3</strong></td><td>Seuil de remise</td><td>10 000 €</td></tr></tbody></table></div>
+<p>La plage <code>B1</code> est nommée <code>TAUX_TVA</code>, <code>B2</code> <code>COUT_HORAIRE</code>, <code>B3</code> <code>SEUIL_REMISE</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Écriture</th><th>Appréciation</th></tr></thead><tbody><tr><td><code>=D12*1,2</code></td><td>À proscrire : nombre en dur, intention illisible</td></tr><tr><td><code>=D12*(1+$B$1)</code></td><td>Correct, mais il faut aller voir <code>B1</code> pour comprendre</td></tr><tr><td><code>=D12*(1+TAUX_TVA)</code></td><td><strong>La bonne écriture</strong> : elle se lit sans quitter la formule</td></tr></tbody></table></div>
+</div>
+</blockquote>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Ce que le correcteur — et l’auditeur — regardent </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Une feuille de calcul professionnelle se reconnaît à trois choses : <strong>les paramètres sont regroupés et nommés</strong>, <strong>aucune formule ne contient de valeur numérique de gestion</strong>, et <strong>la modification d’un paramètre suffit à mettre à jour toute la feuille</strong>. C’est aussi ce qui fait la différence entre un tableau qu’on jette et un tableau qu’on réutilise l’année suivante.</p>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur — la réponse </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>Pourquoi une formule recopiée change-t-elle de sens, et comment l’en empêcher ?</strong></p>
+<p>Parce que les références d’une formule sont <strong>relatives par défaut</strong>. Elles ne désignent pas une cellule, mais une <strong>position par rapport à la formule</strong> : « deux colonnes à gauche, même ligne ». Recopiée vers le bas, la formule conserve le déplacement et change donc de cible — c’est ce qui est arrivé au taux de <code>B1</code>, devenu <code>B10</code>.</p>
+<p>C’est une qualité, pas un défaut : c’est exactement ce qu’on veut pour la colonne des montants, où chaque ligne doit lire <em>sa</em> ligne. Il faut simplement savoir la désactiver là où c’est nécessaire.</p>
+<p>Trois moyens, du plus rudimentaire au plus professionnel :</p>
+<ul>
+<li>le <strong><code>$</code></strong>, qui fige la ligne, la colonne ou les deux : <code>B$1</code> fige la ligne, <code>$B1</code> la colonne, <code>$B$1</code> les deux ;</li>
+<li>le <strong>nom de plage</strong> : <code>TAUX_CHARGE</code> est absolu par nature, et lisible ;</li>
+<li>la <strong>cellule de paramètre</strong>, qui érige le procédé en méthode : les valeurs de gestion sont regroupées, nommées, libellées, et n’apparaissent jamais dans une formule.</li>
+</ul>
+<p>Pour Sofiane Belkacem, la correction tient en un caractère — <code>B$1</code> au lieu de <code>B1</code> — mais la vraie leçon est ailleurs : <strong>il faut décider du mode de référence en écrivant la première formule, en pensant à la recopie</strong>, et non après coup. Une formule juste qui ne supporte pas la recopie est une formule fausse en puissance.</p>
+</div>
+</blockquote>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Vérifiez que vous avez compris </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p><strong>Une formule en <code>C3</code> doit multiplier le montant de sa ligne (colonne <code>B</code>) par un taux
+unique situé en <code>B1</code>, et être recopiée vers le bas puis vers la droite. Quelle
+référence employer pour le taux ?</strong></p>
+<p><code>$B$1</code> — les deux coordonnées figées.</p>
+<p>Le raisonnement, qui vaut mieux que la réponse : on recopie <strong>vers le bas</strong>, donc la ligne se décalerait → il faut figer la ligne (<code>B$1</code>). On recopie aussi <strong>vers la droite</strong>, donc la colonne se décalerait → il faut aussi figer la colonne. D’où <code>$B$1</code>.</p>
+<p>La règle générale : <strong>on fige ce qui ne doit pas bouger dans le sens où l’on recopie.</strong> Et si le taux est un paramètre de gestion, préférez lui donner un nom : <code>=B3*TAUX_CHARGE</code> dit ce que <code>$B$1</code> cache.</p>
+</div>
+</blockquote>
+<h4 id="mise-en-pratique-1">Mise en pratique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mise-en-pratique-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Cas pratique 2 : La grille du configurateur </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Compétences attendues </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Automatiser des calculs en écrivant des formules</li>
+<li>Concevoir et modifier la structure d’un modèle de feuille de calcul</li>
+</ul>
+</div>
+</blockquote>
+<p><span class="cas-temps">Pour la séance</span> <a class="enonce-pdf internal internal-link alias" href="../../../static/enonces/enonce-2-4-cas-2-la-grille-du-configurateur.pdf" target="_blank" rel="noopener" data-slug="static/enonces/enonce-2-4-cas-2-la-grille-du-configurateur.pdf">Énoncé (PDF)</a> <span class="cas-temps cas-apres">Après la séance</span></p>
+<p>Pour le futur configurateur en ligne, Thomas Lemoine prépare la grille des prix de vente d’une <strong>fenêtre 1 vantail en PVC sur mesure</strong>. Le prix dépend de la largeur et de la hauteur, en mètres :</p>
+<ul>
+<li><strong>prix de vente HT = (périmètre × prix du profilé + surface × prix du vitrage + forfait de quincaillerie) × coefficient de vente</strong> ;</li>
+<li>le périmètre vaut 2 × (largeur + hauteur), la surface vaut largeur × hauteur.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Prix du profilé PVC (€ le mètre)</td><td>12,50</td><td></td><td></td><td></td></tr><tr><td><strong>2</strong></td><td>Prix du vitrage (€ le m²)</td><td>48,00</td><td></td><td></td><td></td></tr><tr><td><strong>3</strong></td><td>Forfait de quincaillerie (€)</td><td>35,00</td><td></td><td></td><td></td></tr><tr><td><strong>4</strong></td><td>Coefficient de vente</td><td>1,6</td><td></td><td></td><td></td></tr><tr><td><strong>5</strong></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>6</strong></td><td><strong>Hauteur ↓ — Largeur →</strong></td><td><strong>0,60</strong></td><td><strong>0,80</strong></td><td><strong>1,00</strong></td><td><strong>1,20</strong></td></tr><tr><td><strong>7</strong></td><td><strong>0,95</strong></td><td>161,78</td><td></td><td></td><td></td></tr><tr><td><strong>8</strong></td><td><strong>1,15</strong></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>9</strong></td><td><strong>1,35</strong></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>10</strong></td><td><strong>1,55</strong></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p><strong>Missions</strong></p>
+<ol>
+<li><strong>Écrivez la formule à implanter en <code>B7</code>, de façon qu’elle puisse être recopiée sur toute la plage <code>B7:E10</code>. Justifiez chaque référence absolue ou mixte.</strong></li>
+<li><strong>Sans tableur, calculez le prix qui s’affichera en <code>C8</code>. Détaillez le calcul.</strong></li>
+<li><strong>Un stagiaire a écrit en <code>B7</code> la formule <code>=(2*(B$6+A7)*$B$1+B$6*A7*$B$2+$B$3)*$B$4</code>. <code>B7</code> affiche bien 161,78. Il la recopie vers le bas, puis vers la droite. Quelles cellules de la grille sont justes ? Écrivez la formule obtenue en <code>C7</code>, dites ce qu’elle calcule, et donnez l’ordre de grandeur du prix affiché.</strong></li>
+<li><strong>Les cellules <code>B1</code> à <code>B4</code> sont nommées <code>PRIX_PROFILE</code>, <code>PRIX_VITRAGE</code>, <code>FORFAIT</code> et <code>COEF_VENTE</code>. Réécrivez votre formule avec ces noms. Quelles références gardent leur <code>$</code>, et pourquoi ?</strong></li>
+<li><strong>Le fournisseur annonce un profilé à 13,20 € le mètre. Combien de cellules faut-il modifier dans la feuille ? Sans tableur, de combien augmente le prix de <code>C8</code> ?</strong></li>
+</ol>
+</div>
+</blockquote>
+<h3 id="243-les-fonctions-de-base">2.4.3 Les fonctions de base<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#243-les-fonctions-de-base" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur — la situation </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Deux demandes tombent le même matin sur le bureau d’Élodie Fournier.</p>
+<p>Camille Vasseur veut appliquer 5 % de remise, mais <strong>seulement</strong> au-delà de 10 000 € de commande. Et Sofiane Belkacem veut savoir, pour chaque chantier posé, à quelle date expire la garantie décennale.</p>
+<p>Aucune des deux ne se résout par une addition.</p>
+<p><strong>La question de cette section : comment faire prendre une décision à une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#formule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">formule</a>, et
+comment calculer sur des dates ?</strong></p>
+</div>
+</blockquote>
+<h4 id="les-principes-généraux">Les principes généraux<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-principes-généraux" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Des <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#fonction-tableur" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">fonctions</a> prédéfinies sont disponibles dans le tableur pour effectuer des traitements standardisés, des calculs statistiques ou autres opérations mathématiques ;</li>
+<li>La forme générale d’une fonction est : <code>=Nom_fonction(argument1;argument2;…)</code></li>
+<li>Le nombre d’<a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#argument" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">arguments</a> dépend de la fonction et certains peuvent être optionnels ;</li>
+<li>L’argument peut être une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#référence" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">référence</a> à une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#classeur--feuille--cellule" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">cellule</a> ou à une <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#plage-de-cellules" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">plage de cellules</a>, à une valeur ou à une autre fonction ou expression.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>La fonction <code>SOMME</code> évite de devoir exprimer les additions en détail</li>
+<li>De la même façon, la fonction « <code>=MOYENNE(A1:A10)</code> » calcule la moyenne des cellules <code>A1</code>, <code>A2</code>,…, <code>A10</code></li>
+<li>« <code>=AUJOURDHUI()</code> » est une fonction sans argument, qui fournit la date du jour</li>
+</ul>
+</div>
+</blockquote>
+<h4 id="les-fonctions-les-plus-courantes">Les fonctions les plus courantes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-fonctions-les-plus-courantes" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Sont ici présentées les fonctions du tableur les plus fréquemment utilisées pour construire des feuilles de calcul en gestion ;</li>
+<li>Bien d’autres sont accessibles et documentées dans l’aide du tableur concerné.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Fonction</th><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td>SOMME</td><td>=SOMME(B10:B15)</td><td>Effectue la somme des valeurs numériques de la plage citée (les cellules vides ou contenant du texte sont ignorées).</td></tr><tr><td>MOYENNE</td><td>=MOYENNE(B10:C12)</td><td>Effectue la moyenne des valeurs numériques de la plage citée (les cellules vides ou contenant du texte sont ignorées).</td></tr><tr><td>MIN</td><td>=MIN(B10:B15)</td><td>Affiche la valeur minimale de la plage citée.</td></tr><tr><td>MAX</td><td>=MAX(B10:B15)</td><td>Affiche la valeur maximale de la plage citée.</td></tr><tr><td>NB</td><td>=NB(B10:B15)</td><td>Détermine le nombre de cellules de la plage citée contenant des nombres.</td></tr><tr><td>NBVAL</td><td>=NBVAL(B10:B15)</td><td>Dénombre les cellules non vides de la plage citée ; <code>NB.VIDE</code> dénombre les cellules vides.</td></tr><tr><td>ARRONDI</td><td>=ARRONDI(B6;3) <br/> =ARRONDI(MOYENNE(B10:C12);1)</td><td>- Arrondit la valeur de la cellule B6 à trois chiffres après la virgule ; <br/> - Arrondit à une décimale la moyenne calculée.</td></tr><tr><td>ARRONDI.SUP, ARRONDI.INF</td><td>=ARRONDI.SUP(B6;3) <br/> =ARRONDI.INF(B6;3)</td><td>Arrondissent toujours vers le haut (<code>SUP</code>) ou vers le bas (<code>INF</code>), au nombre de décimales indiqué.</td></tr><tr><td>SOMMEPROD</td><td>=SOMMEPROD(A1:A3; B1:B3)</td><td>Calcule “A1*B1+A2*B2+A3*B3”</td></tr></tbody></table></div>
+<ul>
+<li>Les fonctions de calcul (<code>SOMME</code>, <code>MOYENNE</code>…) sont d’un usage plus souple que les formules explicites car elles ignorent les cellules qui ne contiennent pas de valeur numérique.</li>
+</ul>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Astuce </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>N’oubliez pas que vous avez la possibilité de combiner plusieurs fonctions !</p>
+</div>
+</blockquote>
+<h4 id="les-fonctions-logiques">Les fonctions logiques<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-fonctions-logiques" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<h5 id="fonction--si-">Fonction « SI »<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#fonction--si-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li>La fonction « <code>SI</code> » est la fonction la plus utilisée dans les feuilles de calcul ;</li>
+<li>Elle permet de réaliser une alternative et s’écrit ainsi : <code>= SI (expression de condition ; action ou valeur si VRAI ; action ou valeur si FAUX)</code></li>
+<li>Les <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#condition" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">conditions</a> et actions peuvent porter sur des valeurs, des références de cellules, des textes (un texte est pris dans une cellule ou mentionné entre guillemets).</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li><code>=SI(A10>300;A10*B1;A10*B2)</code> multiplie <code>A10</code> par <code>B1</code> si <code>A10</code> dépasse 300, par <code>B2</code> sinon ;</li>
+<li><code>=SI(C35=G32;D5*F8;&quot;Calcul impossible&quot;)</code> affiche le texte « Calcul impossible » quand la valeur en <code>C35</code> diffère de celle de <code>G32</code>.</li>
+</ul>
+<p>Dans une formule, un texte s’écrit toujours entre guillemets droits <code>&quot;…&quot;</code>, jamais entre guillemets français.</p>
+</div>
+</blockquote>
+<ul>
+<li>Plusieurs fonctions « <code>SI</code> » peuvent être imbriquées pour tenir compte de combinaisons complexes de conditions.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Les commerciaux de l’entreprise LOCATOUT touchent une commission dont le taux dépend de la tranche de leur chiffre d’affaires :</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Tranches de CA</strong></td><td></td><td></td><td></td><td></td><td></td><td><strong>Taux de commission</strong></td></tr><tr><td><strong>2</strong></td><td>Tranche 1</td><td>0 €</td><td>&lt;</td><td>CA</td><td>≤</td><td>15 000 €</td><td>2,0 %</td></tr><tr><td><strong>3</strong></td><td>Tranche 2</td><td>15 000 €</td><td>&lt;</td><td>CA</td><td>≤</td><td>30 000 €</td><td>4,0 %</td></tr><tr><td><strong>4</strong></td><td>Tranche 3</td><td>30 000 €</td><td>&lt;</td><td>CA</td><td></td><td></td><td>5,5 %</td></tr><tr><td><strong>5</strong></td><td><strong>Nom</strong></td><td><strong>CA</strong></td><td><strong>Taux</strong></td><td><strong>Commission</strong></td><td></td><td></td><td></td></tr><tr><td><strong>6</strong></td><td>Herbert</td><td>45 000 €</td><td>5,5 %</td><td>2 475 €</td><td></td><td></td><td></td></tr><tr><td><strong>7</strong></td><td>Le Squer</td><td>12 000 €</td><td>2,0 %</td><td>240 €</td><td></td><td></td><td></td></tr><tr><td><strong>8</strong></td><td>Hernandez</td><td>20 000 €</td><td>4,0 %</td><td>800 €</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Le taux de la plage <code>C6:C8</code> suit l’algorithme suivant :</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>SI CA &lt;= 15 000</span></span>
+<span data-line><span>   ALORS Taux ← 2 %</span></span>
+<span data-line><span>   SINON SI CA &lt;= 30 000</span></span>
+<span data-line><span>            ALORS Taux ← 4 %</span></span>
+<span data-line><span>            SINON Taux ← 5,5 %</span></span>
+<span data-line><span>         FINSI</span></span>
+<span data-line><span>FINSI</span></span></code></pre></figure>
+<ul>
+<li>La formule implantée en <code>C6</code> est <code>=SI(B6&lt;=$F$2;$G$2;SI(B6&lt;=$F$3;$G$3;$G$4))</code>, recopiée jusqu’en <code>C8</code> ;</li>
+<li>La commission, en <code>D6</code>, vaut <code>=B6*C6</code>, recopiée jusqu’en <code>D8</code> ;</li>
+<li>Les seuils et les taux sont dans la zone <code>F2:G4</code> : un changement de barème ne demande de modifier <strong>aucune</strong> formule. C’est la méthode des <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#cellule-de-paramètre" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">cellules de paramètres</a>, appliquée à un barème.</li>
+</ul>
+</div>
+</blockquote>
+<ul>
+<li>La fonction <code>ESTVIDE</code> est fréquemment associée à une alternative « fonction SI » pour effectuer un calcul à condition qu’une donnée existe dans une cellule, ce qui évite des messages d’erreur :</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Fonction</th><th>Exemple</th><th>Description</th></tr></thead><tbody><tr><td>ESTVIDE</td><td>=ESTVIDE(B6)</td><td>Renvoie VRAI si la cellule B6 est vide et FAUX dans le cas contraire (cette fonction permet notamment d’effectuer un calcul à la condition qu’une donnée existe dans une cellule, ce qui évite des messages d’erreur).</td></tr></tbody></table></div>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Une facture prévoit dix lignes, mais n’en remplit que trois. En <code>D4</code>, <code>=SI(ESTVIDE(B4);&quot;&quot;;B4*C4)</code> laisse la cellule vide tant qu’aucune quantité n’est saisie, au lieu d’afficher <code>0,00 €</code> sur sept lignes inutiles.</p>
+</div>
+</blockquote>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>À savoir </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Soyez attentif à la logique de construction des formules imbriquant des fonctions « <code>SI </code>», « <code>OU </code>», « <code>ET </code>».
+Elles sont placées dans le premier argument de la fonction « <code>SI </code>» (expression de condition) et non dans les deux arguments suivants (action ou valeur si VRAI ; action ou valeur si FAUX).</p>
+</div>
+</blockquote>
+<h5 id="fonction--et--et--ou-">Fonction « ET » et « OU »<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#fonction--et--et--ou-" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li>Les fonctions logiques « <code>ET</code> » et « <code>OU </code>» sont souvent utilisées pour exprimer des  conditions complexes dans un « <code>SI </code>» ;</li>
+<li>Leur forme générale est la suivante :
+<ul>
+<li><code>ET </code>(Condition1 ; Condition2 ;… ConditionN)</li>
+<li><code>OU </code>(Condition1 ; Condition2 ;… ; ConditionN)</li>
+</ul>
+</li>
+<li>Elles permettent de combiner plusieurs conditions et renvoient une valeur « VRAI » ou « FAUX » selon que la combinaison est satisfaite ou non.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><code>=SI(OU(B30=&quot;Payé&quot;;H56&lt;10);&quot;Ne rien faire&quot;;&quot;Relance&quot;)</code> affiche « Ne rien faire » si <code>B30</code> contient « Payé » <strong>ou</strong> si <code>H56</code> est inférieur à 10 ; sinon, elle affiche « Relance ».</p>
+<p><code>ET</code> et <code>OU</code> se répondent : « admis si la moyenne atteint 10 <strong>et</strong> qu’aucune note n’est sous 6 » s’écrit aussi « refusé si la moyenne est sous 10 <strong>ou</strong> qu’une note est sous 6 ». L’exemple des résultats d’examen, plus bas, emploie la première forme.</p>
+</div>
+</blockquote>
+<h5 id="autres-fonctions-logiques">Autres fonctions logiques<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#autres-fonctions-logiques" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li>D’autres fonctions calculent <strong>sous condition</strong>. Elles vont par familles :</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Un seul critère</th><th>Plusieurs critères</th><th>Ce qu’elle fait</th></tr></thead><tbody><tr><td><code>SOMME.SI</code></td><td><code>SOMME.SI.ENS</code></td><td>Additionne les valeurs qui répondent au(x) critère(s)</td></tr><tr><td><code>MOYENNE.SI</code></td><td><code>MOYENNE.SI.ENS</code></td><td>En fait la moyenne</td></tr><tr><td><code>NB.SI</code></td><td><code>NB.SI.ENS</code></td><td>Les dénombre</td></tr></tbody></table></div>
+<ul>
+<li><strong>Un seul critère</strong> :
+<ul>
+<li><code>=SOMME.SI(C4:C8;&quot;&lt;15&quot;)</code> additionne les valeurs de <code>C4:C8</code> inférieures à 15 ;</li>
+<li><code>=SOMME.SI(C4:C8;20;D4:D8)</code> additionne les valeurs de <code>D4:D8</code> dont la cellule correspondante de <code>C4:C8</code> vaut 20.</li>
+</ul>
+</li>
+<li><strong>Plusieurs critères</strong> :
+<ul>
+<li><code>=SOMME.SI.ENS(C2:C8;A2:A8;&quot;>10&quot;;A2:A8;&quot;&lt;15&quot;)</code> additionne les valeurs de <code>C2:C8</code> dont la cellule correspondante de <code>A2:A8</code> est comprise entre 10 et 15, bornes exclues ;</li>
+<li><code>=MOYENNE.SI.ENS(C2:C8;A2:A8;&quot;>10&quot;;A2:A8;&quot;&lt;15&quot;;B2:B8;&quot;France&quot;)</code> fait la moyenne des mêmes valeurs, en ne retenant que les lignes où <code>B2:B8</code> vaut « France » ;</li>
+<li><code>=NB.SI.ENS(A2:A8;&quot;>10&quot;;A2:A8;&quot;&lt;15&quot;;D2:D8;&quot;nouveau client&quot;)</code> dénombre les lignes où <code>A2:A8</code> est compris entre 10 et 15 et où <code>D2:D8</code> vaut « nouveau client ». Il n’y a pas de plage de calcul, puisqu’on compte des lignes : la fonction a un argument de moins.</li>
+</ul>
+</li>
+<li>Un <strong>critère</strong> s’écrit entre guillemets droits, sans espace : <code>&quot;>=6&quot;</code>, et non <code>&quot;>= 6 &quot;</code>. Un nombre seul peut s’écrire sans guillemets : <code>20</code>.</li>
+<li>Les critères des fonctions <code>.ENS</code> sont liés par des <strong>ET</strong>, jamais par des <strong>OU</strong>.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Pour un examen blanc, un lycée applique la règle suivante : un étudiant est <strong>admis</strong> si sa moyenne, <strong>pondérée par les coefficients</strong>, atteint 10, et s’il n’a <strong>aucune note inférieure à 6</strong>. Les coefficients de la ligne 3 forment la plage nommée <code>COEFFICIENT</code> (<code>B3:E3</code>).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><td><strong>2</strong></td><td><strong>Étudiant</strong></td><td><strong>UE1</strong></td><td><strong>UE5</strong></td><td><strong>UE8</strong></td><td><strong>UE9</strong></td><td><strong>Moyenne</strong></td><td><strong>Notes &lt; 6</strong></td><td><strong>Résultat</strong></td></tr><tr><td><strong>3</strong></td><td><em>Coefficient</em></td><td>1,5</td><td>1</td><td>1</td><td>1,5</td><td>5</td><td></td><td></td></tr><tr><td><strong>4</strong></td><td>ETU 1</td><td>12</td><td>9</td><td>14</td><td>11</td><td>11,50</td><td>0</td><td>admis(e)</td></tr><tr><td><strong>5</strong></td><td>ETU 2</td><td>15</td><td>5</td><td>13</td><td>12</td><td>11,70</td><td>1</td><td></td></tr><tr><td><strong>6</strong></td><td>ETU 3</td><td>8</td><td>10</td><td>9</td><td>7,5</td><td>8,45</td><td>0</td><td></td></tr><tr><td><strong>7</strong></td><td>ETU 4</td><td>11</td><td>13</td><td>16</td><td>10</td><td>12,10</td><td>0</td><td>admis(e)</td></tr><tr><td><strong>8</strong></td><td>ETU 5</td><td>9,5</td><td>12</td><td>8</td><td>10,5</td><td>10,00</td><td>0</td><td>admis(e)</td></tr><tr><td><strong>9</strong></td><td>ETU 6</td><td>6</td><td>14</td><td>11</td><td>9</td><td>9,50</td><td>0</td><td></td></tr><tr><td><strong>10</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>11</strong></td><td>Moyenne par UE</td><td>10,3</td><td>10,5</td><td>11,8</td><td>10,0</td><td></td><td></td><td></td></tr><tr><td><strong>12</strong></td><td>Note minimale</td><td>6</td><td>5</td><td>8</td><td>7,5</td><td></td><td></td><td></td></tr><tr><td><strong>13</strong></td><td>Note maximale</td><td>15</td><td>14</td><td>16</td><td>12</td><td></td><td></td><td></td></tr><tr><td><strong>14</strong></td><td>Nb de notes &lt; 6</td><td>0</td><td>1</td><td>0</td><td>0</td><td></td><td></td><td></td></tr><tr><td><strong>15</strong></td><td>Nb de notes ≥ 6 et &lt; 10</td><td>3</td><td>1</td><td>2</td><td>2</td><td></td><td></td><td></td></tr><tr><td><strong>16</strong></td><td>Nb de notes ≥ 10</td><td>3</td><td>4</td><td>4</td><td>4</td><td></td><td></td><td></td></tr><tr><td><strong>17</strong></td><td>% de réussite</td><td>50 %</td><td>67 %</td><td>67 %</td><td>67 %</td><td></td><td></td><td></td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Cellule</th><th>Formule</th><th>Recopiée</th></tr></thead><tbody><tr><td><code>F3</code></td><td><code>=SOMME(COEFFICIENT)</code></td><td>—</td></tr><tr><td><code>F4</code></td><td><code>=ARRONDI(SOMMEPROD(B4:E4;COEFFICIENT)/$F$3;2)</code></td><td>jusqu’en <code>F9</code></td></tr><tr><td><code>G4</code></td><td><code>=NB.SI(B4:E4;&quot;&lt;6&quot;)</code></td><td>jusqu’en <code>G9</code></td></tr><tr><td><code>H4</code></td><td><code>=SI(ET(F4>=10;G4=0);&quot;admis(e)&quot;;&quot;&quot;)</code></td><td>jusqu’en <code>H9</code></td></tr><tr><td><code>B11</code></td><td><code>=ARRONDI(MOYENNE(B4:B9);1)</code></td><td>jusqu’en <code>E11</code></td></tr><tr><td><code>B12</code></td><td><code>=MIN(B4:B9)</code></td><td>jusqu’en <code>E12</code></td></tr><tr><td><code>B13</code></td><td><code>=MAX(B4:B9)</code></td><td>jusqu’en <code>E13</code></td></tr><tr><td><code>B14</code></td><td><code>=NB.SI(B4:B9;&quot;&lt;6&quot;)</code></td><td>jusqu’en <code>E14</code></td></tr><tr><td><code>B15</code></td><td><code>=NB.SI.ENS(B4:B9;&quot;>=6&quot;;B4:B9;&quot;&lt;10&quot;)</code></td><td>jusqu’en <code>E15</code></td></tr><tr><td><code>B16</code></td><td><code>=NB.SI(B4:B9;&quot;>=10&quot;)</code></td><td>jusqu’en <code>E16</code></td></tr><tr><td><code>B17</code></td><td><code>=B16/NB(B4:B9)</code></td><td>jusqu’en <code>E17</code></td></tr></tbody></table></div>
+<p>Trois lignes méritent qu’on s’y arrête :</p>
+<ul>
+<li><strong>ETU 2</strong> a la deuxième meilleure moyenne (11,70) et n’est pas admis : sa note de 5 en UE5 suffit à l’écarter. C’est le rôle du <code>ET</code> ;</li>
+<li><strong>ETU 5</strong> a exactement 10,00 et il est admis, parce que le test est <code>>=10</code> et non <code>>10</code>. Devant un seuil, on se demande toujours s’il est compris ;</li>
+<li><strong>ETU 1</strong> aurait 11,50 avec <code>MOYENNE(B4:E4)</code> aussi, mais <strong>ETU 6</strong> obtiendrait 10,00 au lieu de 9,50, et il passerait de refusé à admis. C’est ce qui arrive si l’on oublie les coefficients.</li>
+</ul>
+<p>Vérifiez une ligne à la main, par exemple ETU 1 : (12 × 1,5 + 9 + 14 + 11 × 1,5) / 5 = 57,5 / 5 = 11,50.</p>
+</div>
+</blockquote>
+<h4 id="lire-la-documentation-dune-fonction">Lire la documentation d’une fonction<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lire-la-documentation-dune-fonction" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>Le tableur compte plusieurs centaines de fonctions, et aucun cours ne les présente toutes. Ce qu’on attend de vous, c’est de savoir <strong>mettre en œuvre une fonction inconnue à partir de sa documentation</strong> : l’aide du tableur, ou une annexe de sujet.</p>
+<p>Toutes les documentations présentent une fonction de la même façon :</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>SOMME.SI(plage ; critère ; [somme_plage])</span></span></code></pre></figure>
+<ul>
+<li><strong>le nom</strong> de la fonction, puis ses <strong>arguments</strong> entre parenthèses, séparés par des points-virgules ;</li>
+<li>chaque argument porte un <strong>nom qui dit ce qu’il attend</strong> : une plage, un critère, une date, un nombre de mois ;</li>
+<li>un argument <strong>entre crochets est facultatif</strong>. Ici, sans <code>somme_plage</code>, la fonction additionne la <code>plage</code> elle-même : c’est le premier exemple <code>SOMME.SI(C4:C8;&quot;&lt;15&quot;)</code> ci-dessus ;</li>
+<li>sous la syntaxe, un tableau décrit chaque argument, puis viennent des <strong>remarques</strong> et un <strong>exemple</strong>.</li>
+</ul>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>La méthode, en quatre gestes </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ol>
+<li><strong>Repérer les arguments obligatoires</strong>, et ce que chacun attend ;</li>
+<li><strong>Décider des facultatifs</strong> : les omettre, c’est accepter leur valeur par défaut, que la documentation indique ;</li>
+<li><strong>Lire les remarques</strong> : c’est là que se cachent les pièges (un argument qui doit être une vraie date, une plage qui doit avoir la même taille qu’une autre) ;</li>
+<li><strong>Tester sur un cas dont on connaît la réponse</strong> avant de recopier la formule sur toute la colonne.</li>
+</ol>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Sofiane Belkacem cherche une fonction qui ajoute un nombre de mois à une date. L’aide d’Excel propose :</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>MOIS.DECALER(date_départ ; mois)</span></span></code></pre></figure>
+<p>Deux arguments, tous deux obligatoires : <code>date_départ</code>, une date, et <code>mois</code>, le nombre de mois à ajouter (négatif pour reculer). Pour un chantier posé le 17/06/2025, en <code>D2</code> :</p>
+<ul>
+<li><code>=MOIS.DECALER(D2;120)</code> → <code>17/06/2035</code>, soit dix ans plus tard ;</li>
+<li>test sur un cas connu : <code>=MOIS.DECALER(D2;1)</code> doit donner <code>17/07/2025</code>. C’est le cas.</li>
+</ul>
+<p>La remarque de la documentation prévient que le résultat est un <strong><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#numéro-de-série" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">numéro de série</a></strong> : si la cellule affiche <code>49477</code>, il faut lui donner le <a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2#format" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/glossaire-de-la-partie-2">format</a> <em>Date</em>. C’est le type « date » vu au 2.4.1.</p>
+</div>
+</blockquote>
+<p>La même lecture explique une différence qui surprend souvent :</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>SOMME.SI(plage ; critère ; [somme_plage])</span></span>
+<span data-line><span>SOMME.SI.ENS(somme_plage ; plage_critères1 ; critères1 ; [plage_critères2 ; critères2] ; …)</span></span></code></pre></figure>
+<p>Dans <code>SOMME.SI</code>, la plage à additionner est facultative : elle vient donc <strong>en dernier</strong>. Dans <code>SOMME.SI.ENS</code>, ce sont les couples de critères qui sont en nombre variable : la plage à additionner, elle, vient <strong>en premier</strong>.</p>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>À savoir </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Soyez vigilant : la plage de calcul figure en première position dans les fonctions comprenant plusieurs critères et en dernière position dans les autres.</p>
+</div>
+</blockquote>
+<h4 id="les-fonctions-portant-sur-les-dates">Les fonctions portant sur les dates<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#les-fonctions-portant-sur-les-dates" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Le tableur enregistre une date comme un <strong>numéro de série</strong> : le nombre de jours écoulés depuis une origine, le 1er janvier 1900 valant 1. Le format <em>Date</em> ne fait que l’afficher en jours, mois et année ;</li>
+<li>Une différence de deux dates donne donc un <strong>nombre de jours</strong>. La fonction <code>=DATE(année;mois;jour)</code> construit une date à partir de ses trois composantes.</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><code>=DATE(2023;1;27)</code> renvoie le numéro de série <strong>44953</strong>, qui s’affiche <code>27/01/2023</code> au format <em>Date</em>.</p>
+</div>
+</blockquote>
+<ul>
+<li>D’autres fonctions courantes portent sur les dates :
+<ul>
+<li>La fonction « <code>ANNEE(date)</code> » fournit l’année de la date désignée. Elle peut être  contenue dans une plage ou placée en argument ;</li>
+<li>De même, les fonctions « <code>MOIS </code>», « <code>JOUR </code>» ou « <code>HEURE</code>» renvoient respectivement le mois, le jour ou l’heure d’une date ;</li>
+<li>La fonction « <code>AUJOURDHUI()</code> » renvoie la date du jour connue de l’ordinateur au format date  ;</li>
+<li>La fonction <code>JOURS360(date_début;date_fin;[méthode])</code> compte les jours entre deux dates sur la base d’une <strong>année de 360 jours</strong>, soit douze mois de 30 jours. C’est l’année commerciale, celle des calculs de prorata temporis.</li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Exemple </p></div>
+                  
+                </div>
+<div class="callout-content">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>27/01/2023</td><td><code>=ANNEE(A1)</code> → 2023</td><td></td></tr><tr><td><strong>2</strong></td><td>15/01/2023</td><td>31/03/2023</td><td><code>=JOURS360(A2;B2;VRAI)</code> → 75</td></tr></tbody></table></div>
+<p>L’argument facultatif <code>méthode</code> change le résultat quand une date tombe un 31 :</p>
+<ul>
+<li><strong><code>VRAI</code> — méthode européenne</strong> : un 31 compte comme un 30. Du 15/01 au 30/03, on compte 15 jours en janvier, 30 en février et 30 en mars, soit <strong>75</strong> ;</li>
+<li><strong>omis ou <code>FAUX</code> — méthode américaine</strong> : ici, le 31/03 devient le 1er avril, ce qui donne <strong>76</strong>.</li>
+</ul>
+<p>La méthode européenne est celle de l’usage français : en comptabilité, écrivez <code>VRAI</code>.</p>
+</div>
+</blockquote>
+<blockquote class="callout example" data-callout="example">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Chez Vasseur — la réponse </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>Comment faire prendre une décision à une formule, et comment calculer sur des dates ?</strong></p>
+<p><strong>Pour la décision</strong> : la fonction <code>SI</code>, qui teste une condition et renvoie une valeur si elle est vraie, une autre sinon.</p>
+<pre><code>=SI(B2>SEUIL_REMISE ; B2*TAUX_REMISE ; 0)
+</code></pre>
+<p>Trois arguments, toujours dans cet ordre : <strong>le test</strong>, <strong>le résultat si vrai</strong>, <strong>le résultat si faux</strong>. Le troisième n’est pas facultatif en pratique : sans lui, la cellule affiche <code>FAUX</code> au milieu d’une colonne de montants. <code>SOMME</code> l’ignore sans le dire, et <code>MOYENNE</code> ne compte pas la ligne : la remise moyenne est fausse.</p>
+<p>Pour les cas à plus de deux issues, on <strong>imbrique</strong> les <code>SI</code>, ou l’on combine avec <code>ET</code> et <code>OU</code>. Si Camille Vasseur accorde 8 % aux promoteurs au lieu de 5 %, avec un paramètre de plus, <code>TAUX_REMISE_PROMO</code> :</p>
+<pre><code>=SI(ET(B2>SEUIL_REMISE ; C2=&quot;promoteur&quot;) ; B2*TAUX_REMISE_PROMO ; SI(B2>SEUIL_REMISE ; B2*TAUX_REMISE ; 0))
+</code></pre>
+<p>Aucun nombre dans la formule : ni seuil, ni taux.</p>
+<p><strong>Pour les dates</strong> : le tableur ne stocke pas une date comme un texte, mais comme un <strong>nombre</strong> — le nombre de jours écoulés depuis une origine. C’est ce qui rend les dates calculables : une soustraction entre deux dates donne un nombre de jours, et <code>=DATE(ANNEE(D2)+10 ; MOIS(D2) ; JOUR(D2))</code> — ou, plus court, <code>=MOIS.DECALER(D2;120)</code>, vue avec la documentation — donne l’échéance décennale de Sofiane Belkacem.</p>
+<p>Le piège correspondant est classique : <strong>une date saisie dans une cellule au format texte n’est pas une date</strong>. Elle s’aligne à gauche au lieu de s’aligner à droite, et aucun calcul ne fonctionne dessus. C’est la première chose à vérifier quand un calcul de délai renvoie une erreur.</p>
+</div>
+</blockquote>
+<blockquote class="callout success is-collapsible is-collapsed" data-callout="success" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Vérifiez que vous avez compris </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<p><strong><code>=SI(B2>10000;B2*0,05)</code> : cette formule est-elle correcte ?</strong></p>
+<p>Elle fonctionne, mais elle est fautive sur deux plans.</p>
+<p><strong>Techniquement</strong> : le troisième argument manque. Quand le test est faux, la cellule affiche <code>FAUX</code> : une valeur logique, pas un nombre. Le total de la colonne reste juste, car <code>SOMME</code> ignore les valeurs logiques, mais <code>MOYENNE</code> et <code>NB</code> sautent la ligne, et le lecteur voit un mot là où il attend un montant. Il faut écrire <code>=SI(B2>10000 ; B2*0,05 ; 0)</code>.</p>
+<p><strong>Méthodologiquement</strong> : <code>10000</code> et <code>0,05</code> sont des <strong>nombres en dur</strong>. Ce sont deux paramètres de gestion — un seuil et un taux — qui devraient vivre dans des cellules nommées. La bonne écriture est <code>=SI(B2>SEUIL_REMISE ; B2*TAUX_REMISE ; 0)</code>.</p>
+</div>
+</blockquote>
+<h4 id="mise-en-pratique-2">Mise en pratique<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#mise-en-pratique-2" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Cas pratique 3 : La prime de pose </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Compétences attendues </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Automatiser des calculs en écrivant des formules</li>
+<li>Concevoir et modifier la structure d’un modèle de feuille de calcul</li>
+</ul>
+</div>
+</blockquote>
+<p><span class="cas-temps">Pour la séance</span> <a class="enonce-pdf internal internal-link alias" href="../../../static/enonces/enonce-2-4-cas-3-la-prime-de-pose.pdf" target="_blank" rel="noopener" data-slug="static/enonces/enonce-2-4-cas-3-la-prime-de-pose.pdf">Énoncé (PDF)</a> <span class="cas-temps cas-apres">Après la séance</span></p>
+<p>Camille Vasseur a diffusé la note de service suivante :</p>
+<blockquote>
+<p><strong>Note de service du 5 janvier 2026 — Prime de pose</strong></p>
+<p>À compter du premier trimestre 2026, chaque poseur perçoit une prime de pose, calculée chaque trimestre :</p>
+<ul>
+<li><strong>1,20 €</strong> par heure posée sur chantier ;</li>
+<li><strong>0,60 €</strong> de plus par heure posée sur un chantier <strong>de Blois</strong>, au titre de l’éloignement ;</li>
+<li>un <strong>bonus de 80 €</strong> si le poseur a posé <strong>au moins 25 heures</strong> dans le trimestre <strong>et</strong> n’a fait l’objet d’<strong>aucune réserve</strong> à la réception de ses chantiers.</li>
+</ul>
+</blockquote>
+<p>Sofiane Belkacem tient le <strong>journal des heures</strong> dans une feuille <code>Journal</code>. Les plages <code>B2:B15</code>, <code>D2:D15</code> et <code>E2:E15</code> y sont nommées <code>POSEUR</code>, <code>VILLE</code> et <code>HEURES</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Date</strong></td><td><strong>Poseur</strong></td><td><strong>Chantier</strong></td><td><strong>Ville</strong></td><td><strong>Heures</strong></td></tr><tr><td><strong>2</strong></td><td>13/01/2026</td><td>Yann Mercier</td><td>102</td><td>Blois</td><td>7,5</td></tr><tr><td><strong>3</strong></td><td>14/01/2026</td><td>Yann Mercier</td><td>102</td><td>Blois</td><td>8,0</td></tr><tr><td><strong>4</strong></td><td>14/01/2026</td><td>Bruno Lefort</td><td>102</td><td>Blois</td><td>8,0</td></tr><tr><td><strong>5</strong></td><td>03/02/2026</td><td>Inès Garnier</td><td>106</td><td>Chambray-lès-Tours</td><td>7,0</td></tr><tr><td><strong>6</strong></td><td>04/02/2026</td><td>Inès Garnier</td><td>106</td><td>Chambray-lès-Tours</td><td>7,5</td></tr><tr><td><strong>7</strong></td><td>04/02/2026</td><td>Bruno Lefort</td><td>106</td><td>Chambray-lès-Tours</td><td>6,0</td></tr><tr><td><strong>8</strong></td><td>17/02/2026</td><td>Léa Aubry</td><td>110</td><td>Blois</td><td>7,5</td></tr><tr><td><strong>9</strong></td><td>18/02/2026</td><td>Léa Aubry</td><td>110</td><td>Blois</td><td>5,0</td></tr><tr><td><strong>10</strong></td><td>19/02/2026</td><td>Yann Mercier</td><td>110</td><td>Blois</td><td>8,0</td></tr><tr><td><strong>11</strong></td><td>10/03/2026</td><td>Léa Aubry</td><td>107</td><td>Amboise</td><td>6,5</td></tr><tr><td><strong>12</strong></td><td>11/03/2026</td><td>Léa Aubry</td><td>107</td><td>Amboise</td><td>7,0</td></tr><tr><td><strong>13</strong></td><td>11/03/2026</td><td>Inès Garnier</td><td>102</td><td>Blois</td><td>8,0</td></tr><tr><td><strong>14</strong></td><td>12/03/2026</td><td>Yann Mercier</td><td>106</td><td>Chambray-lès-Tours</td><td>7,0</td></tr><tr><td><strong>15</strong></td><td>24/03/2026</td><td>Bruno Lefort</td><td>110</td><td>Blois</td><td>7,5</td></tr></tbody></table></div>
+<p>Il prépare le calcul dans une feuille <code>Primes</code>. Les cellules <code>B1</code> à <code>B4</code> sont nommées <code>PRIME_HEURE</code>, <code>INDEMNITE_BLOIS</code>, <code>SEUIL_BONUS</code> et <code>BONUS</code>. Les réserves de la colonne <code>D</code> viennent des procès-verbaux de réception.</p>
+<p><strong>Annexe — feuille <code>Primes</code>, à compléter</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Prime par heure posée</td><td>1,20 €</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>2</strong></td><td>Indemnité par heure à Blois</td><td>0,60 €</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>3</strong></td><td>Seuil d’heures du bonus</td><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>4</strong></td><td>Bonus de trimestre</td><td>80,00 €</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>5</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><strong>6</strong></td><td><strong>Poseur</strong></td><td><strong>Heures</strong></td><td><strong>dont Blois</strong></td><td><strong>Réserves</strong></td><td><strong>Prime horaire</strong></td><td><strong>Indemnité</strong></td><td><strong>Bonus</strong></td><td><strong>Total</strong></td></tr><tr><td><strong>7</strong></td><td>Yann Mercier</td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td><strong>8</strong></td><td>Léa Aubry</td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td><strong>9</strong></td><td>Bruno Lefort</td><td></td><td></td><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td><strong>10</strong></td><td>Inès Garnier</td><td></td><td></td><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td><strong>11</strong></td><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p><strong>Missions</strong></p>
+<ol>
+<li><strong>Sans tableur, complétez l’annexe en appliquant la note de service : toutes les valeurs des lignes 7 à 11.</strong></li>
+<li><strong>Écrivez les formules des cellules <code>B7</code> à <code>H7</code>, recopiables jusqu’en ligne 10, puis celle de <code>H11</code>.</strong></li>
+<li><strong>Sofiane a écrit en <code>G7</code> : <code>=SI(OU(B7>=SEUIL_BONUS;D7=0);BONUS;0)</code>. Montrez sur les données de l’annexe que cette formule est fausse et chiffrez ce qu’elle coûterait à l’entreprise ce trimestre. Corrigez-la.</strong></li>
+<li><strong>Écrivez en <code>B12</code> une formule de contrôle qui affiche « OK » si le total des heures de l’annexe est égal à celui du journal, et « Écart » sinon. Donnez deux situations dans lesquelles elle afficherait « Écart ».</strong></li>
+</ol>
+</div>
+</blockquote>
+<blockquote class="callout question is-collapsible is-collapsed" data-callout="question" data-callout-fold>
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Cas pratique 4 : Les délais des chantiers </p></div>
+                  <div class="fold-callout-icon callout-fold"></div>
+                </div>
+<div class="callout-content">
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Compétences attendues </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Exploiter une documentation pour mettre en œuvre une fonction</li>
+<li>Automatiser des calculs en écrivant des formules</li>
+</ul>
+</div>
+</blockquote>
+<p><span class="cas-temps">Pour la séance</span> <a class="enonce-pdf internal internal-link alias" href="../../../static/enonces/enonce-2-4-cas-4-les-delais-des-chantiers.pdf" target="_blank" rel="noopener" data-slug="static/enonces/enonce-2-4-cas-4-les-delais-des-chantiers.pdf">Énoncé (PDF)</a> <span class="cas-temps cas-apres">Après la séance</span></p>
+<p>Sofiane Belkacem prépare pour Camille Vasseur un tableau de bord des chantiers, à partir d’un export de la base. Une feuille <code>Paramètres</code> contient la date d’arrêté du tableau de bord, le <strong>30/04/2026</strong>, nommée <code>DATE_ARRETE</code>, et la liste des jours fériés de juillet 2025 à avril 2026, nommée <code>FERIES</code> :</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>14/07/2025</th><th>15/08/2025</th><th>01/11/2025</th><th>11/11/2025</th><th>25/12/2025</th><th>01/01/2026</th><th>06/04/2026</th></tr></thead></table></div>
+<p>La feuille <code>Chantiers</code> :</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>Chantier</strong></td><td><strong>Client</strong></td><td><strong>Catégorie</strong></td><td><strong>Début</strong></td><td><strong>Fin</strong></td><td><strong>Montant HT</strong></td><td><strong>Durée (jours)</strong></td><td><strong>Jours ouvrés</strong></td><td><strong>Ancienneté</strong></td></tr><tr><td><strong>2</strong></td><td>101</td><td>Rivière &amp; Fils</td><td>promoteur</td><td>01/09/2025</td><td>28/11/2025</td><td>84 500 €</td><td></td><td></td><td></td></tr><tr><td><strong>3</strong></td><td>102</td><td>Rivière &amp; Fils</td><td>promoteur</td><td>12/01/2026</td><td></td><td>61 200 €</td><td></td><td></td><td></td></tr><tr><td><strong>4</strong></td><td>103</td><td>Mairie de Joué-lès-Tours</td><td>collectivité</td><td>06/10/2025</td><td>19/12/2025</td><td>47 800 €</td><td></td><td></td><td></td></tr><tr><td><strong>5</strong></td><td>104</td><td>Delaunay Hervé</td><td>particulier</td><td>03/11/2025</td><td>14/11/2025</td><td>8 900 €</td><td></td><td></td><td></td></tr><tr><td><strong>6</strong></td><td>105</td><td>Constructions Ligéria</td><td>promoteur</td><td>16/06/2025</td><td>31/10/2025</td><td>128 400 €</td><td></td><td></td><td></td></tr><tr><td><strong>7</strong></td><td>106</td><td>Constructions Ligéria</td><td>promoteur</td><td>02/02/2026</td><td></td><td>96 750 €</td><td></td><td></td><td></td></tr><tr><td><strong>8</strong></td><td>107</td><td>Nadaud Sylvie</td><td>particulier</td><td>09/03/2026</td><td></td><td>12 300 €</td><td></td><td></td><td></td></tr><tr><td><strong>9</strong></td><td>108</td><td>Collège Balzac</td><td>collectivité</td><td>25/08/2025</td><td>17/10/2025</td><td>39 600 €</td><td></td><td></td><td></td></tr><tr><td><strong>10</strong></td><td>109</td><td>Delaunay Hervé</td><td>particulier</td><td>06/04/2026</td><td></td><td>5 400 €</td><td></td><td></td><td></td></tr><tr><td><strong>11</strong></td><td>110</td><td>Belhadj Karim</td><td>particulier</td><td>16/02/2026</td><td>27/03/2026</td><td>14 750 €</td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Une case « Fin » vide signale un chantier en cours. Sous le tableau, un récapitulatif par catégorie :</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td><strong>13</strong></td><td><strong>Catégorie</strong></td><td><strong>Montant moyen</strong></td><td><strong>Nombre</strong></td></tr><tr><td><strong>14</strong></td><td>promoteur</td><td></td><td></td></tr><tr><td><strong>15</strong></td><td>collectivité</td><td></td><td></td></tr><tr><td><strong>16</strong></td><td>particulier</td><td></td><td></td></tr><tr><td><strong>17</strong></td><td><strong>Moyenne générale</strong></td><td></td><td></td></tr></tbody></table></div>
+<p>La documentation du tableur présente ainsi une fonction que le cours n’a pas vue :</p>
+<blockquote>
+<p><strong>NB.JOURS.OUVRES(date_début ; date_fin ; [jours_fériés])</strong></p>
+<p>Renvoie le nombre de jours ouvrés entre deux dates. Les jours ouvrés excluent les samedis, les dimanches, et les dates indiquées comme jours fériés.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Argument</th><th></th><th>Description</th></tr></thead><tbody><tr><td><code>date_début</code></td><td>Obligatoire</td><td>Date du début de la période</td></tr><tr><td><code>date_fin</code></td><td>Obligatoire</td><td>Date de la fin de la période</td></tr><tr><td><code>jours_fériés</code></td><td>Facultatif</td><td>Plage de dates à exclure, en plus des samedis et dimanches</td></tr></tbody></table></div>
+<p><em>Remarques</em> : la date de début et la date de fin sont comptées si ce sont des jours ouvrés. Si l’une des dates n’est pas valide, la fonction renvoie <code>#VALEUR!</code>.</p>
+</blockquote>
+<p><strong>Missions</strong></p>
+<ol>
+<li><strong>Écrivez en <code>G2</code> la formule qui calcule la durée en jours calendaires des chantiers terminés, et laisse la cellule vide pour un chantier en cours. Elle sera recopiée jusqu’en <code>G11</code>. Sans tableur, donnez la valeur de <code>G5</code>.</strong></li>
+<li><strong>À l’aide de la documentation, écrivez en <code>H2</code> la formule du nombre de jours ouvrés des chantiers terminés, vide pour un chantier en cours. Sans tableur, donnez la valeur de <code>H5</code>. Pourquoi n’est-elle égale ni à <code>G5</code>, ni à 10, alors que le chantier a duré deux semaines du lundi au vendredi ? Le 1er novembre 2025, qui tombe un samedi, est dans la liste <code>FERIES</code> : est-il retiré du chantier 101 ?</strong></li>
+<li><strong>Écrivez en <code>I2</code> la formule de l’ancienneté, en jours, des chantiers en cours à la date d’arrêté, vide pour un chantier terminé. Donnez la valeur de <code>I7</code>. Pourquoi Sofiane utilise-t-il une date d’arrêté plutôt que la fonction <code>AUJOURDHUI()</code> ?</strong></li>
+<li><strong>Écrivez les formules de <code>B14</code> et <code>C14</code>, recopiables jusqu’en ligne 16. Sans tableur, donnez les trois montants moyens. Thomas Lemoine propose en <code>B17</code> : <code>=MOYENNE(B14:B16)</code>. Montrez sur les données que ce résultat n’est pas le montant moyen d’un chantier, et proposez une formule juste.</strong></li>
+</ol>
+</div>
+</blockquote>
+<h2 id="synthèse">Synthèse<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#synthèse" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><strong>Le tableur et ses données</strong></p>
+<ul>
+<li>Un <strong>classeur</strong> regroupe des <strong>feuilles de calcul</strong>, faites de <strong>cellules</strong> repérées par leur colonne et leur ligne (<code>B12</code>) ;</li>
+<li>Chaque cellule contient une valeur d’un <strong>type</strong> — texte, nombre, date, valeur logique — ou une <strong>formule</strong>. Le <strong>format</strong> change l’affichage, jamais la valeur ;</li>
+<li>Une date est un <strong>nombre</strong> : un texte qui ressemble à une date ne se calcule pas, et il s’aligne à gauche.</li>
+</ul>
+<p><strong>Les formules</strong></p>
+<ul>
+<li>Une formule commence par <code>=</code>, emploie des <strong>opérateurs</strong> et des <strong>fonctions</strong>, et fait <strong>référence</strong> à des cellules plutôt qu’à des valeurs ;</li>
+<li>À la recopie, une référence <strong>relative</strong> (<code>B1</code>) se décale, une référence <strong>absolue</strong> (<code>$B$1</code>) reste fixe, une référence <strong>mixte</strong> (<code>B$1</code>, <code>$B1</code>) ne fige que la ligne ou la colonne ;</li>
+<li>Un <strong>nom</strong> (<code>TAUX_TVA</code>) est absolu par nature et rend la formule lisible ;</li>
+<li>Les valeurs de gestion vivent dans des <strong>cellules de paramètres</strong>, regroupées, nommées et libellées : <strong>aucun nombre de gestion dans une formule</strong>.</li>
+</ul>
+<p><strong>Les fonctions</strong></p>
+<ul>
+<li>Une fonction s’écrit <code>NOM(argument1;argument2;…)</code> ; sa <strong>documentation</strong> dit quels arguments sont obligatoires, et lesquels, entre crochets, sont facultatifs ;</li>
+<li>Calcul : <code>SOMME</code>, <code>MOYENNE</code>, <code>MIN</code>, <code>MAX</code>, <code>NB</code>, <code>NBVAL</code>, <code>ARRONDI</code>, <code>ARRONDI.SUP</code>, <code>ARRONDI.INF</code>, <code>SOMMEPROD</code> ;</li>
+<li>Décision : <code>SI(test;si vrai;si faux)</code>, imbriquée ou combinée avec <code>ET</code> et <code>OU</code> ; <code>ESTVIDE</code> évite de calculer sur une cellule vide ;</li>
+<li>Calcul sous condition : <code>SOMME.SI</code>, <code>MOYENNE.SI</code>, <code>NB.SI</code>, et leurs versions à plusieurs critères en <code>.ENS</code>, liés par des ET ;</li>
+<li>Dates : <code>DATE</code>, <code>ANNEE</code>, <code>MOIS</code>, <code>JOUR</code>, <code>AUJOURDHUI</code>, <code>MOIS.DECALER</code>, <code>JOURS360</code>.</li>
+</ul>
+<hr/>
+<p><a href="../../../technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.3-les-requetes-sql" class="internal internal-link alias" data-slug="technologies/systeme-d-information-de-gestion/2---gerer-les-donnees-du-systeme-d-information/2.3-les-requetes-sql">◀ 2.3 Les requêtes SQL</a> · 2.5 Le tableur : recherches, contrôles et ergonomie ▶</p></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc"><button type="button" class="toc-header" aria-controls="toc-7" aria-expanded="true"><h3>Table des Matières</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#programme" data-for="programme">Programme</a></li><li class="depth-0"><a href="#cours" data-for="cours">Cours</a></li><li class="depth-1"><a href="#241-le-fonctionnement-général-du-tableur" data-for="241-le-fonctionnement-général-du-tableur">2.4.1 Le fonctionnement général du tableur</a></li><li class="depth-2"><a href="#introduction" data-for="introduction">Introduction</a></li><li class="depth-2"><a href="#une-première-approche-du-tableur" data-for="une-première-approche-du-tableur">Une première approche du tableur</a></li><li class="depth-2"><a href="#les-composantes-dune-feuille-de-calcul-excel" data-for="les-composantes-dune-feuille-de-calcul-excel">Les composantes d’une feuille de calcul Excel</a></li><li class="depth-2"><a href="#les-types-de-données" data-for="les-types-de-données">Les types de données</a></li><li class="depth-2"><a href="#mise-en-pratique" data-for="mise-en-pratique">Mise en pratique</a></li><li class="depth-1"><a href="#242-les-formules-de-calcul" data-for="242-les-formules-de-calcul">2.4.2 Les formules de calcul</a></li><li class="depth-2"><a href="#introduction-1" data-for="introduction-1">Introduction</a></li><li class="depth-2"><a href="#les-formules-de-calcul" data-for="les-formules-de-calcul">Les formules de calcul</a></li><li class="depth-2"><a href="#les-modes-de-référence-aux-cellules" data-for="les-modes-de-référence-aux-cellules">Les modes de référence aux cellules</a></li><li class="depth-2"><a href="#mise-en-pratique-1" data-for="mise-en-pratique-1">Mise en pratique</a></li><li class="depth-1"><a href="#243-les-fonctions-de-base" data-for="243-les-fonctions-de-base">2.4.3 Les fonctions de base</a></li><li class="depth-2"><a href="#les-principes-généraux" data-for="les-principes-généraux">Les principes généraux</a></li><li class="depth-2"><a href="#les-fonctions-les-plus-courantes" data-for="les-fonctions-les-plus-courantes">Les fonctions les plus courantes</a></li><li class="depth-2"><a href="#les-fonctions-logiques" data-for="les-fonctions-logiques">Les fonctions logiques</a></li><li class="depth-2"><a href="#lire-la-documentation-dune-fonction" data-for="lire-la-documentation-dune-fonction">Lire la documentation d’une fonction</a></li><li class="depth-2"><a href="#les-fonctions-portant-sur-les-dates" data-for="les-fonctions-portant-sur-les-dates">Les fonctions portant sur les dates</a></li><li class="depth-2"><a href="#mise-en-pratique-2" data-for="mise-en-pratique-2">Mise en pratique</a></li><li class="depth-0"><a href="#synthèse" data-for="synthèse">Synthèse</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Créé avec <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://stratos-solutions.fr">Stratos Solutions</a></li><li><a href="mailto:contact@stratos-solutions.fr">Contact</a></li></ul></footer></div></div></body><script src="../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../static/resource-after-5eb75950.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../postscript-caf35260.js" type="module" data-persist="true"></script></html>
