@@ -1,6 +1,7 @@
 /* STRATOS — boutons de telechargement du cours.
  *
- * Quatre usages : dans chaque cas pratique, l'enonce PDF (a.enonce-pdf) et, cote
+ * Quatre usages : dans chaque cas pratique, l'enonce PDF (a.enonce-pdf), son
+ * classeur Excel pour les cas du tableur (a.enonce-xlsx, 2026-12-21) et, cote
  * a cote, sa correction (a.correction-pdf) et son exercice interactif s'il
  * existe (a.exercice) — ces deux-la ne sont en ligne qu'une fois la correction
  * ouverte, voir $CorrectionsOuvertes dans _commun.ps1 ; en tete de partie,
@@ -22,6 +23,7 @@
 }
 
 a.enonce-pdf,
+a.enonce-xlsx,
 a.correction-pdf,
 a.correction-html,
 a.exercice,
@@ -42,6 +44,7 @@ a.version-pdf {
 }
 
 a.enonce-pdf::before,
+a.enonce-xlsx::before,
 a.correction-pdf::before,
 a.support-pdf,
 a.version-pdf::before {
@@ -51,6 +54,8 @@ a.version-pdf::before {
 
 a.enonce-pdf:hover,
 a.enonce-pdf:focus-visible,
+a.enonce-xlsx:hover,
+a.enonce-xlsx:focus-visible,
 a.correction-pdf:hover,
 a.correction-pdf:focus-visible,
 a.correction-html:hover,
