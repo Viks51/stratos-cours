@@ -1,0 +1,64 @@
+/* Schema anime, etape par etape. Couleurs : variables du theme Quartz. */
+.schema-anime {
+  margin: 1.5rem 0;
+  border: 1px solid var(--lightgray, #e3e8ef);
+  border-radius: 8px;
+  background: var(--light, #fff);
+  color: var(--darkgray, #333);
+}
+.schema-anime-dessin { padding: 1rem 1rem 0.5rem; overflow-x: auto; }
+.schema-anime-dessin svg { display: block; margin: 0 auto; }
+.schema-anime g[data-etape] { transition: opacity 0.45s ease; }
+.schema-anime g.cache { opacity: 0; }
+.schema-anime g.courant { color: var(--secondary, #2058a8); }
+.schema-anime g.courant path, .schema-anime g.courant rect { stroke-width: 2.6; }
+/* La pastille de risque de l etape. Jamais les evenements : un cercle epais veut dire « fin ». */
+.schema-anime g.courant circle[fill="#FBE3AE"] { stroke-width: 4; }
+
+.schema-anime-texte {
+  min-height: 4.9rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--lightgray, #e3e8ef);
+  line-height: 1.5;
+}
+.schema-anime-texte strong { color: var(--dark, #143a66); }
+.schema-anime-texte p { margin: 0; }
+
+.schema-anime-barre {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--lightgray, #e3e8ef);
+}
+.schema-anime-barre button {
+  min-width: 7rem; min-height: 2.75rem; padding: 0 0.9rem;
+  border: 1px solid var(--secondary, #2058a8); border-radius: 6px;
+  background: transparent; color: var(--secondary, #2058a8);
+  font: inherit; font-size: 0.95rem; cursor: pointer;
+}
+.schema-anime-barre button.principal { background: var(--secondary, #2058a8); color: var(--light, #fff); }
+.schema-anime-barre button:disabled { opacity: 0.4; cursor: default; }
+.schema-anime-barre button:focus-visible { outline: 3px solid var(--tertiary, #4a82d0); outline-offset: 2px; }
+.schema-anime-compteur { margin-left: auto; font-variant-numeric: tabular-nums; }
+.schema-anime [hidden] { display: none; }
+/* La liste des etapes : papier, ou navigateur sans script. */
+.schema-anime > ol { margin: 0; padding: 0.5rem 1rem 1rem 2.6rem; }
+/* Des points deja numerotes dans leur phrase (« Risque 1. ») : pas de second numero. */
+.schema-anime[data-mot] > ol { list-style: none; padding-left: 1rem; }
+
+@media (max-width: 640px) {
+  .schema-anime-dessin svg { min-width: 640px; }
+  .schema-anime-texte { min-height: 7.9rem; }
+  .schema-anime-barre button { flex: 1 1 40%; }
+  .schema-anime-compteur { flex-basis: 100%; margin: 0; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .schema-anime g[data-etape] { transition: none; } }
+/* Papier et version PDF : le schema complet, puis la liste des etapes. */
+@media print {
+  .schema-anime-barre, .schema-anime-texte { display: none; }
+  .schema-anime g[data-etape] { transition: none; }
+  .schema-anime g.cache { opacity: 1; }
+  .schema-anime g.courant { color: inherit; }
+  .schema-anime-dessin { overflow: visible; }
+  .schema-anime-dessin svg { min-width: 0; }
+  .schema-anime ol[hidden] { display: block; }
+}

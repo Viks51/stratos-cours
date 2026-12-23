@@ -19,7 +19,9 @@
 //
 // Installe par installer-glossaire.mjs dans quartz/static/glossaire/.
 
-const GLOSSAIRE = /\/glossaire-de-la-partie-\d+(\.html)?\/?$/i
+// « Glossaire de la partie 1 - apci » (code de cours, fiche technique § 18)
+// devient « glossaire-de-la-partie-1---apci » une fois slugifie.
+const GLOSSAIRE = /\/glossaire-de-la-partie-\d+(?:-+[a-z]+)?(\.html)?\/?$/i
 
 // Cle de comparaison : l'ancre produite par Quartz (« piste-daudit ») et le
 // terme du tableau (« Piste d’audit ») doivent se rejoindre, quelle que soit la
