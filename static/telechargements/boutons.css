@@ -348,3 +348,23 @@ article .accueil-plan > .accueil-bloc > :not(h3) a.internal { font-weight: 400; 
  * les gardent. */
 .center:has(.accueil-plan) .page-header .note-properties,
 .center:has(.accueil-plan) .page-header .tags { display: none; }
+
+/* L'icone d'ancre, invisible, passait parfois seule a la ligne et creusait un
+ * vide sous le titre du bloc. */
+article .accueil-bloc h3 > a[role="anchor"] { display: none; }
+
+/* Plan d'un cours en partie hors ligne : la publication retire les liens vers
+ * ce qui n'est pas publie (filtrer-perimetre.mjs). Le texte reste, en gris, et
+ * « à venir » s'ajoute au titre d'une partie absente, ou au chapitre absent
+ * d'une partie en ligne. Tout disparait seul quand le lien revient. */
+article .accueil-plan h3:not(:has(a.internal:not([role="anchor"]))),
+article .accueil-plan li:not(:has(a.internal)),
+article .accueil-plan > .accueil-bloc > p:not(:has(a.internal)) {
+  color: var(--darkgray);
+  opacity: 0.75;
+}
+article .accueil-plan h3:not(:has(a.internal:not([role="anchor"])))::after,
+article .accueil-plan h3:has(a.internal:not([role="anchor"])) ~ ul > li:not(:has(a.internal))::after {
+  content: " (à\A0venir)";
+  font-weight: 400;
+}
