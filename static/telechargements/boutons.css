@@ -286,3 +286,65 @@ article h4 {
 .callout > .callout-title {
   font-size: 0.95em;
 }
+
+/* Page d'accueil d'un cours : plan en blocs de meme taille, deux par ligne,
+ * un seul sur telephone. Couleurs : variables du theme Quartz (clair, sombre).
+ * Page validee par Baptiste le 2026-12-23 ; reutilisable pour un autre cours. */
+article .accueil-reperes {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.accueil-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.accueil-bloc {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+}
+
+/* Titre, chapitres et glossaire alignes d'un bloc a son voisin. */
+.accueil-plan {
+  grid-auto-rows: auto;
+}
+.accueil-plan > .accueil-bloc {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0.7rem;
+}
+
+article .accueil-bloc h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+article .accueil-bloc > * { margin-top: 0; margin-bottom: 0; }
+article .accueil-bloc > * + * { margin-top: 0.7rem; }
+article .accueil-plan > .accueil-bloc > * { margin-top: 0; }
+article .accueil-bloc li { margin: 0.4rem 0; line-height: 1.45; }
+article .accueil-plan ul { padding-left: 0; list-style: none; }
+
+article .accueil-bloc a.internal { background: none; padding: 0; }
+article .accueil-bloc a.internal:hover { text-decoration: underline; }
+
+.accueil-large { margin: 1rem 0; }
+
+@media (max-width: 640px) {
+  .accueil-grille { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Le titre de la partie domine ; chapitres et glossaire en graisse normale. */
+article .accueil-plan > .accueil-bloc > :not(h3) a.internal { font-weight: 400; }
+
+/* Sur l'accueil d'un cours (page qui porte .accueil-plan), ni encadre
+ * « Properties » ni etiquettes : ils repoussaient le plan. Les autres pages
+ * les gardent. */
+.center:has(.accueil-plan) .page-header .note-properties,
+.center:has(.accueil-plan) .page-header .tags { display: none; }
